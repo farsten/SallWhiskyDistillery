@@ -20,9 +20,6 @@ public class Blanding {
     // fad -> antal liter taget fra fadet
     private final Map<Fad, Double> fade = new LinkedHashMap<>();
 
-    // de flasker, der er tappet fra blandingen (komposition)
-    private final ArrayList<Whisky> whiskyer = new ArrayList<>();
-
     public Blanding(int blandingId, LocalDate dato, String navn, double alkoholprocent,
                     double vandLiter, String vandKilde, String beskrivelse) {
         this.blandingId = blandingId;
@@ -62,7 +59,6 @@ public class Blanding {
         return beskrivelse;
     }
 
-    //Fade-------------
     // Controlleren tjekker, at fadet ikke allerede er med, før denne kaldes
     public void addFad(Fad fad, double liter) {
         fade.put(fad, liter);
@@ -76,7 +72,7 @@ public class Blanding {
         return new ArrayList<>(fade.keySet());
     }
 
-    // Afledt: samlet mængde fra alle fade (før vand)
+    // Samlet mængde fra alle fade (før vand)
     public double getLiter() {
         double sum = 0;
         for (double liter : fade.values()) {
@@ -85,35 +81,9 @@ public class Blanding {
         return sum;
     }
 
-    // Afledt: samlet mængde inkl. vand
+    // Samlet mængde inkl. vand
     public double getTotalLiter() {
         return getLiter() + vandLiter;
-    }
-
-    //Whisky-------------
-    // Opretter én flaske. Flaskerne nummereres fortløbende inden for blandingen.
-    public Whisky opretWhisky(int whiskyId, LocalDate tappeDato, double liter) {
-        Whisky whisky = new Whisky(whiskyId, whiskyer.size() + 1, tappeDato, liter, this);
-        whiskyer.add(whisky);
-        return whisky;
-    }
-
-    public ArrayList<Whisky> getWhiskyer() {
-        return new ArrayList<>(whiskyer);
-    }
-
-    // hvor meget der er tappet på flasker
-    public double getTappetLiter() {
-        double sum = 0;
-        for (Whisky whisky : whiskyer) {
-            sum += whisky.getLiter();
-        }
-        return sum;
-    }
-
-    //hvor meget der er tilbage i blandingen
-    public double getResterendeLiter() {
-        return getTotalLiter() - getTappetLiter();
     }
 
     @Override
@@ -123,8 +93,8 @@ public class Blanding {
                 ", dato=" + dato +
                 ", navn='" + navn + '\'' +
                 ", totalLiter=" + getTotalLiter() +
-                ", resterendeLiter=" + getResterendeLiter() +
                 ", alkoholprocent=" + alkoholprocent +
                 '}';
     }
 }
+

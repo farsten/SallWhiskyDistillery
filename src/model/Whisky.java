@@ -3,15 +3,15 @@ package model;
 import java.time.LocalDate;
 
 
+
 public class Whisky {
-    private final int whiskyId;        // unikt i hele systemet, fx til QR-kode
-    private final int flaskeNr;        // nummer inden for blandingen, fx 249
+    private final int whiskyId;// unikt i hele systemet, fx til QR-kode
+    private final int flaskeNr; // nummer inden for blandingen, fx 249
     private final LocalDate tappeDato;
-    private final double liter;        // flaskens indhold, fx 0.7
+    private final double liter;// flaskens indhold, fx 0.7
     private final Blanding blanding;
 
-    // kun Blanding må oprette whisky (komposition)
-    Whisky(int whiskyId, int flaskeNr, LocalDate tappeDato, double liter, Blanding blanding) {
+    public Whisky(int whiskyId, int flaskeNr, LocalDate tappeDato, double liter, Blanding blanding) {
         this.whiskyId = whiskyId;
         this.flaskeNr = flaskeNr;
         this.tappeDato = tappeDato;
