@@ -4,14 +4,14 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Fad {
-    private int fadId;
-    private int størrelse;        // fadets maksimale indhold i liter
-    private String leverandør;
-    private String tidligereIndhold; // hvad den genbrugte fad har indholdt, f.eks. bourbon osv.
+    private final int fadId;
+    private final double størrelse;        // fadets maksimale indhold i liter
+    private final String leverandør;
+    private final String tidligereIndhold; // hvad den genbrugte fad har indholdt, f.eks. bourbon osv.
     private double slutMængde;    // måles når fadet tømmes, bruges til at beregne fordampning
-    private String type; // træsort
+    private final String type; // træsort
 
-    private ArrayList<Påfyldning> påfyldninger;
+    private final ArrayList<Påfyldning> påfyldninger;
     private Lagerplacering lagerplacering;
 
     public Fad(int fadId, int størrelse, String leverandør, String tidligereIndhold, String type) {
@@ -27,7 +27,7 @@ public class Fad {
         return fadId;
     }
 
-    public int getStørrelse() {
+    public double getStørrelse() {
         return størrelse;
     }
 
