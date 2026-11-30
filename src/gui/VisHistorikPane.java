@@ -48,8 +48,7 @@ public class VisHistorikPane extends GridPane {
     }
 
     private void updateWhiskyComboBox() {
-        cbVælgWhisky.getItems().setAll(Storage.getWhiskyer().stream().map(whisky -> whisky.getProduktId()).toList()
-        );
+       // cbVælgWhisky.getItems().setAll(Storage.getWhiskyer().stream().map(whisky -> whisky.getProduktId()).toList());
 
     }
 }
