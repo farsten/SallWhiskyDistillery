@@ -4,22 +4,20 @@ import controller.Controller;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
+import model.Blanding;
 import model.Fad;
 import storage.Storage;
 
+import java.time.LocalDate;
+
 public class OpretWhiskyproduktPane extends GridPane {
     TextField txfProduktID;
-    TextField txfWhiskyNavn;
-    ComboBox<Fad> cbFad1;
-    ComboBox<Fad> cbFad2;
-    ComboBox<Fad> cbFad3;
-    TextField txfMængde1;
-    TextField txfMængde2;
-    TextField txfMængde3;
-    TextField txfAlkoProcent;
-    TextField txfLiter;
-    TextField txfKilde;
-    TextArea txaBeskrivelse;
+    TextField txfFlaskeNr;
+    DatePicker dpTappeDato;
+    ComboBox<Blanding> cbBlanding;
+    TextField txfLiter; //flaskens kapacitet
+    TextField txfAntalFlaskerProduceres;
+
 
     public OpretWhiskyproduktPane() {
         initContent();
@@ -36,161 +34,106 @@ public class OpretWhiskyproduktPane extends GridPane {
         // Overskriftens farve, tykkelse og størrelse
         lblOpretWhisky.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
-        //Label for produkt-ID, whiskynavn, vælg fad til blanding, mængde fra fad, endelig alkoholprocent
-        Label lblProduktID = new Label("Produkt-ID");
-        Label lblWhiskyNavn = new Label("Whiskynavn");
-        Label lblVælgFad = new Label("Vælg fad(e) til blanding");
-        Label lblFad1 = new Label("Fad 1 (skal udfyldes)");
-        Label lblFad2 = new Label("Fad 2 (kan udfyldes)");
-        Label lblFad3 = new Label("Fad 3 (kan udfyldes)");
-        Label lblMængdeFad1 = new Label("Mængde fra fad 1 (liter)");
-        Label lblMængdeFad2 = new Label("Mængde fra fad 2 (liter)");
-        Label lblMængdeFad3 = new Label("Mængde fra fad 3 (liter)");
-        Label lblAlkoholProcent = new Label("Endelig alkoholprocent (%)");
-        Label lblKilde = new Label ("Kilde");
-        Label lblLiter = new Label("Liter");
-        Label lblBeskrivelse = new Label ("Beskrivelse");
+        //Label for produkt-ID, flaskeNr, dato, blanding, liter
+        Label lblProduktID = new Label("Whisky-ID");
+        Label lblDato = new Label("Dato for tapning");
+        Label lblBlanding = new Label("Vælg blanding");
+        Label lblFlaskeKapacitet = new Label("Ml for flaske");
+        Label lblAntalFlaskerProduceres = new Label("Antal flasker der skal produceres");
+
         add(lblProduktID, 0, 2);
-        add(lblWhiskyNavn, 2, 2);
-        add(lblVælgFad, 0, 5);
-        add(lblFad1, 0, 6);
-        add(lblFad2, 2, 6);
-        add(lblFad3, 4, 6);
-        add(lblMængdeFad1, 0, 8);
-        add(lblMængdeFad2, 2, 8);
-        add(lblMængdeFad3, 4, 8);
-        add(lblAlkoholProcent, 0, 10);
-        add(lblKilde,2,10);
-        add(lblLiter,4,10);
-        add(lblBeskrivelse,0,12);
+        add(lblDato, 2, 2);
+        add(lblBlanding, 0, 4);
+        add(lblFlaskeKapacitet, 2, 4);
+        add(lblAntalFlaskerProduceres, 0, 7);
 
-        /*Textfields og comboboxes produkt-ID, whiskynavn, vælg fad til blanding,
-        mængde fra fad, endelig alkoholprocent */
+        /*Textfields og comboboxes produkt-ID, blanding,
+        flaskekapacitet og Datepicker for tappedato */
         txfProduktID = new TextField();
-        txfWhiskyNavn = new TextField();
-        cbFad1 = new ComboBox<>();
-        cbFad2 = new ComboBox<>();
-        cbFad3 = new ComboBox<>();
-        txfMængde1 = new TextField();
-        txfMængde2 = new TextField();
-        txfMængde3 = new TextField();
-        txfAlkoProcent = new TextField();
-        txfKilde = new TextField();
+        cbBlanding = new ComboBox<>();
         txfLiter = new TextField();
-        txaBeskrivelse = new TextArea();
-
+        dpTappeDato = new DatePicker();
+        txfAntalFlaskerProduceres = new TextField();
         add(txfProduktID, 0, 3);
-        add(txfWhiskyNavn, 2, 3);
-        add(cbFad1, 0, 7, 1, 1);
-        cbFad1.setPrefWidth(250);
-        cbFad2.setPrefWidth(250);
-        cbFad3.setPrefWidth(250);
-        add(cbFad2, 2, 7, 1, 1);
-        add(cbFad3, 4, 7, 1, 1);
-        add(txfMængde1, 0, 9);
-        add(txfMængde2, 2, 9);
-        add(txfMængde3, 4, 9);
-        add(txfAlkoProcent, 0, 11);
-        add(txfKilde,2,11);
-        add(txfLiter,4,11);
-        add(txaBeskrivelse,0,13);
-        txaBeskrivelse.setPrefSize(300,100);
+        add(dpTappeDato, 2, 3);
+        add(cbBlanding, 0, 5);
+        add(txfLiter, 2, 5);
+        add(txfAntalFlaskerProduceres, 0, 8);
 
-        //textfelterne mængde2 og mængde3 kan ikke skrives i før en værdi er valgt i dertilhørende comboboxes
-        txfMængde2.disableProperty().bind(cbFad2.valueProperty().isNull());
-        txfMængde3.disableProperty().bind(cbFad3.valueProperty().isNull());
 
         //Button til oprettelse
-        Button btnOpret = new Button("Opret");
-        add(btnOpret, 6, 15);
-        btnOpret.setOnAction(event -> opretWhiskyAction());
-        updateFadComboBox();
+        Button btnProducer = new Button("Producér");
+        add(btnProducer, 6, 15);
+        btnProducer.setOnAction(event -> producerWhiskyAction());
+
     }
 
-    private void updateFadComboBox() {
-        cbFad1.getItems().setAll(Storage.getFade());
-        cbFad2.getItems().setAll(Storage.getFade());
-        cbFad3.getItems().setAll(Storage.getFade());
+    private void updateBlandingComboBox() {
+        cbBlanding.getItems().setAll(Storage.getBlandinger());
+
     }
 
-    public void opretWhiskyAction() {
-        String produktIDTekst = txfProduktID.getText().trim();
-        String navn = txfWhiskyNavn.getText().trim();
-        Fad fad1 = cbFad1.getValue();
-        Fad fad2 = cbFad2.getValue();
-        Fad fad3 = cbFad3.getValue();
-        String mængde1Tekst = txfMængde1.getText().trim();
-        String mængde2Tekst = txfMængde2.getText().trim();
-        String mængde3Tekst = txfMængde3.getText().trim();
-        String alkoProcentTekst = txfAlkoProcent.getText().trim();
-        int produktID;
-        int mængde1;
-        int mængde2;
-        int mængde3;
-        int alkoProcent;
+    public void producerWhiskyAction() {
+        String whiskyIDTekst = txfProduktID.getText().trim();
+        LocalDate datoForTapning = dpTappeDato.getValue();
+        Blanding blanding = cbBlanding.getValue();
+        String flaskeKapacitetTekst = txfLiter.getText().trim();
+        String antalFlaskerTekst = txfAntalFlaskerProduceres.getText().trim();
+        int id;
+        double flaskeKapacitet;
+        int antalFlasker;
 
-        if (produktIDTekst.isEmpty() || navn.isEmpty() || fad1 == null || mængde1Tekst.isEmpty() || alkoProcentTekst.isEmpty()) {
+        if (whiskyIDTekst.isEmpty() || datoForTapning == null || blanding == null || flaskeKapacitetTekst.isEmpty() || antalFlaskerTekst.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
 
             alert.setTitle("Manglende information");
-            alert.setHeaderText("Husk at udfylde de nødvendige felter");
-            alert.setContentText("Alle felter skal udfyldes");
+            alert.setHeaderText("Husk at udfylde alle felter");
+            alert.setContentText("Udfyld felterne whisky-ID, dato, blanding, ml for flaske og antallet af flasker, der skal produceres");
+            alert.showAndWait();
+            return;
+        }
+
+        try {
+            id = Integer.parseInt(whiskyIDTekst);
+        } catch (NumberFormatException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+
+            alert.setHeaderText("'Whisky-ID' skal være et tal");
 
             alert.showAndWait();
             return;
         }
         try {
-            produktID = Integer.parseInt(produktIDTekst);
+            flaskeKapacitet = Integer.parseInt(flaskeKapacitetTekst);
         } catch (NumberFormatException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
 
-            alert.setHeaderText("'Produkt-ID' skal være et tal");
+            alert.setHeaderText("'ml for flaske' skal være et tal");
 
             alert.showAndWait();
             return;
         }
         try {
-            mængde1 = Integer.parseInt(mængde1Tekst);
+            antalFlasker = Integer.parseInt(antalFlaskerTekst);
         } catch (NumberFormatException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
 
-            alert.setHeaderText("'Mængde 1' skal være et tal");
+            alert.setHeaderText("'Antallet af flasker, der skal produceres' skal angives som tal");
 
             alert.showAndWait();
             return;
         }
-        try {
-            mængde2 = Integer.parseInt(mængde2Tekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-
-            alert.setHeaderText("'Mængde 2' skal være et tal");
-
+        if (antalFlasker > (blanding.getTotalLiter() / flaskeKapacitet)) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Fejlmeddelelse");
+            alert.setHeaderText("Ønskede antal flasker kan ikke produceres");
+            alert.setContentText("Der er ikke nok af valgte blanding til at producere det ønskede antal flasker");
             alert.showAndWait();
             return;
         }
-        try {
-            mængde3 = Integer.parseInt(mængde3Tekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
 
-            alert.setHeaderText("'Mængde 3' skal være et tal");
+        Controller.tapWhisky(blanding, datoForTapning, antalFlasker, flaskeKapacitet);
 
-            alert.showAndWait();
-            return;
-        }
-        try {
-            alkoProcent = Integer.parseInt(alkoProcentTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-
-            alert.setHeaderText("'Alkoholprocenten' skal være et tal");
-
-            alert.showAndWait();
-            return;
-        }
-        //TODO
-        //Snak om felter/attributter
-       // Controller.opretWhisky(produktID, navn, alkoProcent, )
     }
 }
+

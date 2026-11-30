@@ -3,6 +3,7 @@ package gui;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
+import model.Fad;
 
 public class OpretBlandingPane extends GridPane {
     //blandingID, navn, dato, alkoholprocent, vandKilde, vandLiter og beskrivelse
@@ -13,6 +14,9 @@ public class OpretBlandingPane extends GridPane {
     TextField txfVandKilde;
     TextField txfVandLiter;
     TextArea txaBeskrivelse;
+    ComboBox<Fad> cbFad1;
+    TextField txfAntalLiter;
+
 
     public OpretBlandingPane() {
         initContent();
@@ -36,6 +40,8 @@ public class OpretBlandingPane extends GridPane {
         Label lblVandKilde = new Label("Vandkilde");
         Label lblLiterVand = new Label("Antal liter");
         Label lblBeskrivelse = new Label("Beskrivelse");
+        Label lblFade = new Label("Vælg fad");
+        Label lblLiterPrFad = new Label("Antal liter pr. fad");
         add(lblBlandingID,0,1);
         add(lblNavn,2,1);
         add(lblDato,0,3);
@@ -43,6 +49,8 @@ public class OpretBlandingPane extends GridPane {
         add(lblVandKilde, 0, 5);
         add(lblLiterVand, 2,5);
         add(lblBeskrivelse, 0,7);
+        add(lblFade,4,1);
+        add(lblLiterPrFad,4,3,2,1);
 
         // TextFields, DatePicker og TextArea for blandingID, navn, dato, alkoholprocent, vandkilde, vandliter og beskrivelse
         txfBlandingID = new TextField();
@@ -52,6 +60,9 @@ public class OpretBlandingPane extends GridPane {
         txfVandKilde = new TextField();
         txfVandLiter = new TextField();
         txaBeskrivelse = new TextArea();
+        cbFad1 = new ComboBox<>();
+        txfAntalLiter = new TextField();
+
         add(txfBlandingID, 0,2);
         add(txfNavn, 2,2);
         add(dpDato, 0,4);
@@ -60,10 +71,42 @@ public class OpretBlandingPane extends GridPane {
         add(txfVandLiter, 2,6);
         add(txaBeskrivelse,0,8,3,2);
         txaBeskrivelse.setPrefSize(400,150);
+        add(cbFad1, 4,2);
+        cbFad1.setPrefWidth(200);
+        add(txfAntalLiter,4,4);
 
-        //Button for oprettelse
+
+        //Button for tilføjelse af fad og for oprettelse
+        Button btnTilføjFad = new Button("Tilføj");
+        add(btnTilføjFad,10,4);
         Button btnOpretBlanding = new Button("Opret");
-        add(btnOpretBlanding,4,10);
+        add(btnOpretBlanding,10,10);
+
+    }
+    public void tilføjAction(){
+        Fad fad = cbFad1.getValue();
+        String antalLiterTekst = txfAntalLiter.getText().trim();
+        int antalLiter;
+
+        if(cbFad1 == null || antalLiterTekst.isEmpty()){
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+
+            alert.setTitle("Manglende information");
+            alert.setHeaderText("Husk at udfylde alle felter");
+            alert.setContentText("Udfyld felterne fad og antal liter");
+            alert.showAndWait();
+            return;
+        }
+        try{
+            antalLiter = Integer.parseInt(antalLiterTekst);
+        } catch (NumberFormatException e){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+
+            alert.setHeaderText("'Antal liter' skal være et tal");
+
+            alert.showAndWait();
+            return;
+        }
 
     }
 }
