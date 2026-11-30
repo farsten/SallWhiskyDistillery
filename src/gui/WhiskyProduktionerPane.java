@@ -10,19 +10,23 @@ public class WhiskyProduktionerPane extends TabPane {
     }
     private void initContent(){
         //underfaner
-        Tab opretTab = new Tab("Opret whiskyprodukt");
+        Tab opretBlanding = new Tab("Opret blanding");
+        Tab opretWhiskyTab = new Tab("Opret whiskyprodukt");
         Tab visTab = new Tab("Vis whiskyprodukt");
 
-        getTabs().addAll(opretTab, visTab);
+        getTabs().addAll(opretBlanding, opretWhiskyTab, visTab);
         setTabClosingPolicy(TabClosingPolicy.UNAVAILABLE);
 
-        getSelectionModel().select(opretTab);
+        getSelectionModel().select(opretBlanding);
 
         //Indhold i underfanerne
-        opretTab.setContent(new OpretWhiskyproduktPane());
+        opretBlanding.setContent(new OpretBlandingPane());
+        opretWhiskyTab.setContent(new OpretWhiskyproduktPane());
         visTab.setContent(new VisWhiskyproduktPane());
+
         //Styling
-        farverPåTabs(opretTab);
+        farverPåTabs(opretBlanding);
+        farverPåTabs(opretWhiskyTab);
         farverPåTabs(visTab);
 
     }

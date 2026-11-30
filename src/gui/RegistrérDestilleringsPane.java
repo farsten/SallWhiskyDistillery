@@ -21,7 +21,7 @@ public class RegistrérDestilleringsPane extends GridPane {
     TextField txfMængde;
     ListView<Destillering> lvwDestilleringer;
     TextField txfRøgelse;
-    TextField txfKommentar;
+    TextArea txaKommentar;
 
     public RegistrérDestilleringsPane() {
         initContent();
@@ -72,10 +72,11 @@ public class RegistrérDestilleringsPane extends GridPane {
 
         cbBatch = new ComboBox<>();
         add(cbBatch, 0, 4);
+        cbBatch.setPrefWidth(200);
 
         cbAnsvarlig = new ComboBox<>();
         add(cbAnsvarlig, 2, 4);
-
+        cbAnsvarlig.setPrefWidth(200);
         dpStartDato = new DatePicker();
         add(dpStartDato, 0, 6);
 
@@ -91,13 +92,13 @@ public class RegistrérDestilleringsPane extends GridPane {
         txfRøgelse = new TextField();
         add(txfRøgelse, 0, 10);
 
-        txfKommentar = new TextField();
-        add(txfKommentar, 2, 10);
-
+        txaKommentar = new TextArea();
+        add(txaKommentar, 2, 10,1,2);
+        txaKommentar.setPrefSize(200,200);
         //Registrér button
         Button btnRegistrérDestillering = new Button("Registrér");
 
-        add(btnRegistrérDestillering, 3, 11, 2, 1);
+        add(btnRegistrérDestillering, 3, 13, 2, 1);
         btnRegistrérDestillering.setPrefWidth(100);
         btnRegistrérDestillering.setOnAction(event -> registrérDestilleringAction());
 
@@ -137,7 +138,7 @@ public class RegistrérDestilleringsPane extends GridPane {
         String alkoholProcentTekst = txfAlkoProcent.getText().trim();
         String mængdeTekst = txfMængde.getText().trim();
         String rygemateriale = txfRøgelse.getText().trim();
-        String kommentar = txfKommentar.getText().trim();
+        String kommentar = txaKommentar.getText().trim();
         int alkoholprocent;
         int mængde;
 
@@ -183,7 +184,7 @@ public class RegistrérDestilleringsPane extends GridPane {
         txfMængde.clear();
         txfAlkoProcent.clear();
         txfRøgelse.clear();
-        txfKommentar.clear();
+        txaKommentar.clear();
         cbBatch.setValue(null);
         cbAnsvarlig.setValue(null);
     }

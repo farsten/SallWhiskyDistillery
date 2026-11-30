@@ -17,6 +17,9 @@ public class OpretWhiskyproduktPane extends GridPane {
     TextField txfMængde2;
     TextField txfMængde3;
     TextField txfAlkoProcent;
+    TextField txfLiter;
+    TextField txfKilde;
+    TextArea txaBeskrivelse;
 
     public OpretWhiskyproduktPane() {
         initContent();
@@ -44,6 +47,9 @@ public class OpretWhiskyproduktPane extends GridPane {
         Label lblMængdeFad2 = new Label("Mængde fra fad 2 (liter)");
         Label lblMængdeFad3 = new Label("Mængde fra fad 3 (liter)");
         Label lblAlkoholProcent = new Label("Endelig alkoholprocent (%)");
+        Label lblKilde = new Label ("Kilde");
+        Label lblLiter = new Label("Liter");
+        Label lblBeskrivelse = new Label ("Beskrivelse");
         add(lblProduktID, 0, 2);
         add(lblWhiskyNavn, 2, 2);
         add(lblVælgFad, 0, 5);
@@ -54,6 +60,9 @@ public class OpretWhiskyproduktPane extends GridPane {
         add(lblMængdeFad2, 2, 8);
         add(lblMængdeFad3, 4, 8);
         add(lblAlkoholProcent, 0, 10);
+        add(lblKilde,2,10);
+        add(lblLiter,4,10);
+        add(lblBeskrivelse,0,12);
 
         /*Textfields og comboboxes produkt-ID, whiskynavn, vælg fad til blanding,
         mængde fra fad, endelig alkoholprocent */
@@ -66,6 +75,10 @@ public class OpretWhiskyproduktPane extends GridPane {
         txfMængde2 = new TextField();
         txfMængde3 = new TextField();
         txfAlkoProcent = new TextField();
+        txfKilde = new TextField();
+        txfLiter = new TextField();
+        txaBeskrivelse = new TextArea();
+
         add(txfProduktID, 0, 3);
         add(txfWhiskyNavn, 2, 3);
         add(cbFad1, 0, 7, 1, 1);
@@ -78,10 +91,19 @@ public class OpretWhiskyproduktPane extends GridPane {
         add(txfMængde2, 2, 9);
         add(txfMængde3, 4, 9);
         add(txfAlkoProcent, 0, 11);
+        add(txfKilde,2,11);
+        add(txfLiter,4,11);
+        add(txaBeskrivelse,0,13);
+        txaBeskrivelse.setPrefSize(300,100);
+
+        //textfelterne mængde2 og mængde3 kan ikke skrives i før en værdi er valgt i dertilhørende comboboxes
+        txfMængde2.disableProperty().bind(cbFad2.valueProperty().isNull());
+        txfMængde3.disableProperty().bind(cbFad3.valueProperty().isNull());
 
         //Button til oprettelse
         Button btnOpret = new Button("Opret");
-        add(btnOpret, 5, 12);
+        add(btnOpret, 6, 15);
+        btnOpret.setOnAction(event -> opretWhiskyAction());
         updateFadComboBox();
     }
 
@@ -112,7 +134,7 @@ public class OpretWhiskyproduktPane extends GridPane {
 
             alert.setTitle("Manglende information");
             alert.setHeaderText("Husk at udfylde de nødvendige felter");
-            alert.setContentText("Alle felter pånær 'Rygemateriale' og 'kommentar' skal udfyldes");
+            alert.setContentText("Alle felter skal udfyldes");
 
             alert.showAndWait();
             return;

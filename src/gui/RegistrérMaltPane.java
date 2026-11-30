@@ -63,8 +63,8 @@ public class RegistrérMaltPane extends GridPane {
 
         Label lblRegistreredeBatches = new Label("Registrerede maltbatches");
         add(lblRegistreredeBatches, 6, 0);
-        add(lvwBatches, 6, 1, 2, 6);
-        lvwBatches.setPrefHeight(200);
+        add(lvwBatches, 6, 1, 4, 6);
+        lvwBatches.setPrefSize(300,300);
 
         btnRegistrérMalt.setOnAction(event -> registrérBatchAction());
         updateRegistreredeBatches();
