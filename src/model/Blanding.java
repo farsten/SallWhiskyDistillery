@@ -7,7 +7,7 @@ public class Blanding {
     private final int blandingId;
     private final LocalDate dato;
     private final String navn;
-    private int liter;
+    private double liter;
     private double alkoholprocent;
 
     private ArrayList<Fad> fadList;
@@ -33,7 +33,7 @@ public class Blanding {
         return navn;
     }
 
-    public int getLiter() {
+    public double getLiter() {
         return liter;
     }
 
