@@ -1,48 +1,41 @@
 package model;
 
+import java.time.LocalDate;
+
+/**
+ * Én flaske whisky, tappet fra en blanding.
+ * Navn, alkoholprocent og beskrivelse er fælles for alle flasker og ligger derfor på Blanding.
+ */
 public class Whisky {
-    private int produktId;
-    private String navn;
-    private double alkoholprocent;
-    private double vandLiter; //"hvor meget vand den er fortyndet med, hvor vandet kommer fra"
-    private String vandKilde;   // tom hvis der ikke er tilsat vand
-    private String beskrivelse;
+    private final int whiskyId;        // unikt i hele systemet, fx til QR-kode
+    private final int flaskeNr;        // nummer inden for blandingen, fx 249
+    private final LocalDate tappeDato;
+    private final double liter;        // flaskens indhold, fx 0.7
+    private final Blanding blanding;
 
-    private Blanding blanding;
-
-    public Whisky(int produktId, String navn, double alkoholprocent, double vandLiter,
-                  String vandKilde, String beskrivelse, Blanding blanding) {
-        this.produktId = produktId;
-        this.navn = navn;
-        this.alkoholprocent = alkoholprocent;
-        this.vandLiter = vandLiter;
-        this.vandKilde = vandKilde;
-        this.beskrivelse = beskrivelse;
+    // kun Blanding må oprette whisky (komposition)
+    Whisky(int whiskyId, int flaskeNr, LocalDate tappeDato, double liter, Blanding blanding) {
+        this.whiskyId = whiskyId;
+        this.flaskeNr = flaskeNr;
+        this.tappeDato = tappeDato;
+        this.liter = liter;
         this.blanding = blanding;
     }
 
-    public int getProduktId() {
-        return produktId;
+    public int getWhiskyId() {
+        return whiskyId;
     }
 
-    public String getNavn() {
-        return navn;
+    public int getFlaskeNr() {
+        return flaskeNr;
     }
 
-    public double getAlkoholprocent() {
-        return alkoholprocent;
+    public LocalDate getTappeDato() {
+        return tappeDato;
     }
 
-    public double getVandLiter() {
-        return vandLiter;
-    }
-
-    public String getVandKilde() {
-        return vandKilde;
-    }
-
-    public String getBeskrivelse() {
-        return beskrivelse;
+    public double getLiter() {
+        return liter;
     }
 
     public Blanding getBlanding() {
@@ -51,14 +44,6 @@ public class Whisky {
 
     @Override
     public String toString() {
-        return "Whisky{" +
-                "produktId=" + produktId +
-                ", navn='" + navn + '\'' +
-                ", alkoholprocent=" + alkoholprocent +
-                ", vandLiter=" + vandLiter +
-                ", vandKilde='" + vandKilde + '\'' +
-                ", beskrivelse='" + beskrivelse + '\'' +
-                ", blanding=" + blanding +
-                '}';
+        return blanding.getNavn() + ", flaske " + flaskeNr + " (whisky nr. " + whiskyId + ")";
     }
 }

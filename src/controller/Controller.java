@@ -161,8 +161,9 @@ public class Controller {
         fad.setLagerplacering(placering); //Fad afviser selv en optaget plads
     }
 
-    //UC7: Opret whiskyprodukt (blanding + whisky)
-    public static Blanding opretBlanding(int blandingId, LocalDate dato, String navn, int liter, double alkoholprocent) {
+    //UC7: Opret blanding og tap whisky
+    public static Blanding opretBlanding(int blandingId, LocalDate dato, String navn, double alkoholprocent,
+                                         double vandLiter, String vandKilde, String beskrivelse) {
         if (findBlanding(blandingId) != null) {
             throw new IllegalArgumentException("Blanding nr. " + blandingId + " findes allerede");
         }
@@ -172,19 +173,29 @@ public class Controller {
         if (navn == null || navn.isBlank()) {
             throw new IllegalArgumentException("Blandingen skal have et navn");
         }
-        if (liter <= 0) {
-            throw new IllegalArgumentException("Liter kan ikke være 0 eller under");
+        //whisky skal have mindst 40 % alkohol
+        if (alkoholprocent < 40 || alkoholprocent > 100) {
+            throw new IllegalArgumentException("Whisky skal have en alkoholprocent mellem 40 og 100");
         }
-        if (alkoholprocent < 0 || alkoholprocent > 100) {
-            throw new IllegalArgumentException("Alkoholprocent skal være mellem 0 og 100");
+        if (vandLiter < 0) {
+            throw new IllegalArgumentException("Mængden af vand kan ikke være negativ");
+        }
+        if (vandLiter > 0 && (vandKilde == null || vandKilde.isBlank())) {
+            throw new IllegalArgumentException("Angiv hvor vandet kommer fra");
         }
 
-        Blanding blanding = new Blanding(blandingId, dato, navn.trim(), liter, alkoholprocent);
+        //uden vand gemmes kilden som null (= cask strength)
+        if (vandLiter == 0) {
+            vandKilde = null;
+        }
+
+        Blanding blanding = new Blanding(blandingId, dato, navn.trim(), alkoholprocent,
+                vandLiter, vandKilde, beskrivelse);
         Storage.addBlanding(blanding);
         return blanding;
     }
 
-    public static void tilføjFadTilBlanding(Blanding blanding, Fad fad) {
+    public static void tilføjFadTilBlanding(Blanding blanding, Fad fad, double liter) {
         if (blanding == null) {
             throw new IllegalArgumentException("Der skal vælges en blanding");
         }
@@ -200,44 +211,50 @@ public class Controller {
         if (blanding.getFadList().contains(fad)) {
             throw new IllegalArgumentException("Fadet er allerede med i blandingen");
         }
-        blanding.addFad(fad);
+        if (liter <= 0) {
+            throw new IllegalArgumentException("Liter kan ikke være 0 eller under");
+        }
+
+        //man kan ikke tappe mere fra fadet, end der er tilbage
+        double tilbage = fad.getIndholdLiter() - beregnUdtagetLiter(fad);
+        if (liter > tilbage) {
+            throw new IllegalArgumentException("Fad nr. " + fad.getFadId()
+                    + " har kun " + tilbage + " liter tilbage");
+        }
+
+        blanding.addFad(fad, liter);
     }
 
-    public static Whisky opretWhisky(int produktId, String navn, double alkoholprocent, double vandLiter,
-                                     String vandKilde, String beskrivelse, Blanding blanding) {
-        if (findWhisky(produktId) != null) {
-            throw new IllegalArgumentException("Whisky nr. " + produktId + " findes allerede");
-        }
-        if (navn == null || navn.isBlank()) {
-            throw new IllegalArgumentException("Whiskyen skal have et navn");
-        }
-        //whisky skal have mindst 40 % alkohol
-        if (alkoholprocent < 40 || alkoholprocent > 100) {
-            throw new IllegalArgumentException("Whisky skal have en alkoholprocent mellem 40 og 100");
-        }
-        if (vandLiter < 0) {
-            throw new IllegalArgumentException("Mængden af vand kan ikke være negativ");
-        }
-        if (vandLiter > 0 && (vandKilde == null || vandKilde.isBlank())) {
-            throw new IllegalArgumentException("Angiv hvor vandet kommer fra");
-        }
+    //Tapper et antal flasker fra blandingen. Blandingen består med det, der er tilbage.
+    public static ArrayList<Whisky> tapWhisky(Blanding blanding, LocalDate tappeDato, int antal, double literPrFlaske) {
         if (blanding == null) {
             throw new IllegalArgumentException("Der skal vælges en blanding");
         }
         if (blanding.getFadList().isEmpty()) {
             throw new IllegalArgumentException("Der er ingen fad i blandingen");
         }
-        //en blanding bliver til ét whiskyprodukt
-        for (Whisky whisky : Storage.getWhiskyer()) {
-            if (whisky.getBlanding() == blanding) {
-                throw new IllegalArgumentException("Blandingen er allerede brugt til whisky nr. "
-                        + whisky.getProduktId());
-            }
+        if (tappeDato == null) {
+            throw new IllegalArgumentException("Vælg en dato for tapningen");
+        }
+        if (tappeDato.isBefore(blanding.getDato())) {
+            throw new IllegalArgumentException("Tapningen kan ikke ligge før blandingens dato");
+        }
+        if (antal <= 0 || literPrFlaske <= 0) {
+            throw new IllegalArgumentException("Antal flasker og flaskestørrelse skal være større end 0");
+        }
+        double kræves = antal * literPrFlaske;
+        if (kræves > blanding.getResterendeLiter()) {
+            throw new IllegalArgumentException("Blandingen har kun " + blanding.getResterendeLiter()
+                    + " liter tilbage, men " + antal + " flasker kræver " + kræves + " liter");
         }
 
-        Whisky whisky = new Whisky(produktId, navn.trim(), alkoholprocent, vandLiter, vandKilde, beskrivelse, blanding);
-        Storage.addWhisky(whisky);
-        return whisky;
+        ArrayList<Whisky> nyeWhiskyer = new ArrayList<>();
+        for (int i = 0; i < antal; i++) {
+            Whisky whisky = blanding.opretWhisky(næsteWhiskyId(), tappeDato, literPrFlaske);
+            Storage.addWhisky(whisky);
+            nyeWhiskyer.add(whisky);
+        }
+        return nyeWhiskyer;
     }
 
     //Lager og reoler (K14, K16)
@@ -265,26 +282,27 @@ public class Controller {
     }
 
     //UC8: Vis whiskyhistorik
-    public static String visWhiskyHistorik(int produktId) {
-        Whisky whisky = findWhisky(produktId);
+    public static String visWhiskyHistorik(int whiskyId) {
+        Whisky whisky = findWhisky(whiskyId);
         if (whisky == null) {
-            throw new IllegalArgumentException("Whisky nr. " + produktId + " findes ikke");
-        }
-
-        String historik = "Whisky nr. " + whisky.getProduktId() + ": " + whisky.getNavn()
-                + " (" + whisky.getAlkoholprocent() + "%)\n";
-        if (whisky.getVandLiter() > 0) {
-            historik += "Fortyndet med " + whisky.getVandLiter() + " liter vand fra " + whisky.getVandKilde() + "\n";
-        } else {
-            historik += "Ikke fortyndet (cask strength)\n";
-        }
-        if (whisky.getBeskrivelse() != null && !whisky.getBeskrivelse().isBlank()) {
-            historik += "Beskrivelse: " + whisky.getBeskrivelse() + "\n";
+            throw new IllegalArgumentException("Whisky nr. " + whiskyId + " findes ikke");
         }
 
         Blanding blanding = whisky.getBlanding();
-        historik += "\nBlanding: " + blanding.getNavn() + ", " + blanding.getDato()
-                + ", " + blanding.getLiter() + " liter\n";
+        String historik = blanding.getNavn() + " (" + blanding.getAlkoholprocent() + "%)\n";
+        historik += "Flaske " + whisky.getFlaskeNr() + " af " + blanding.getWhiskyer().size()
+                + ", " + whisky.getLiter() + " liter, tappet " + whisky.getTappeDato() + "\n";
+        if (blanding.getBeskrivelse() != null && !blanding.getBeskrivelse().isBlank()) {
+            historik += "Beskrivelse: " + blanding.getBeskrivelse() + "\n";
+        }
+
+        historik += "\nBlanding: " + blanding.getDato() + ", " + blanding.getLiter() + " liter fra fade\n";
+        if (blanding.getVandLiter() > 0) {
+            historik += "Fortyndet med " + blanding.getVandLiter() + " liter vand fra "
+                    + blanding.getVandKilde() + "\n";
+        } else {
+            historik += "Ikke fortyndet (cask strength)\n";
+        }
         if (blanding.getFadList().size() == 1) {
             historik += "Type: single cask (fra ét fad)\n";
         } else {
@@ -292,7 +310,8 @@ public class Controller {
         }
 
         for (Fad fad : blanding.getFadList()) {
-            historik += "  Fad #" + fad.getFadId() + ": " + fad.getType()
+            historik += "  " + blanding.getLiterFraFad(fad) + " liter fra fad #" + fad.getFadId()
+                    + ": " + fad.getType()
                     + ", tidligere " + fad.getTidligereIndhold()
                     + ", fra " + fad.getLeverandør() + "\n";
             historik += "  Placering: " + fad.getPlacering() + "\n";
@@ -343,12 +362,35 @@ public class Controller {
         return destillering.getMængdeLiter() - brugt;
     }
 
+    //Hvor mange liter der er tappet fra et fad til blandinger
+    public static double beregnUdtagetLiter(Fad fad) {
+        if (fad == null) {
+            throw new IllegalArgumentException("Der skal vælges et fad");
+        }
+        double udtaget = 0;
+        for (Blanding blanding : Storage.getBlandinger()) {
+            udtaget += blanding.getLiterFraFad(fad);
+        }
+        return udtaget;
+    }
+
     //Næste ledige New Make-nummer
     public static int næsteNewMakeNr() {
         int højeste = 0;
         for (Destillering d : Storage.getDestilleringer()) {
             if (d.getNewMakeNr() > højeste) {
                 højeste = d.getNewMakeNr();
+            }
+        }
+        return højeste + 1;
+    }
+
+    //Næste ledige whisky-nummer (unikt)
+    public static int næsteWhiskyId() {
+        int højeste = 0;
+        for (Whisky whisky : Storage.getWhiskyer()) {
+            if (whisky.getWhiskyId() > højeste) {
+                højeste = whisky.getWhiskyId();
             }
         }
         return højeste + 1;
@@ -470,9 +512,9 @@ public class Controller {
         return null;
     }
 
-    public static Whisky findWhisky(int produktId) {
+    public static Whisky findWhisky(int whiskyId) {
         for (Whisky whisky : Storage.getWhiskyer()) {
-            if (whisky.getProduktId() == produktId) {
+            if (whisky.getWhiskyId() == whiskyId) {
                 return whisky;
             }
         }
