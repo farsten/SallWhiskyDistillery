@@ -6,15 +6,14 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 //En sammenhældning af indhold fra ét eller flere fade, evt. fortyndet med vand.
-//Indeholder alt, der er fælles for de flasker (whisky), der tappes fra den.
-
+//indeholder det, der er fælles for alle de flasker (whisky), der tappes fra den.
 public class Blanding {
     private final int blandingId;
     private final LocalDate dato;
     private final String navn;
     private final double alkoholprocent; // færdig styrke efter evt. vand
-    private final double vandLiter;      // 0 hvis cask strength
-    private final String vandKilde;      // null hvis der ikke er tilsat vand
+    private final double vandLiter;// nul vand = cask strength
+    private final String vandKilde;// null hvis der ikke er tilsat vand
     private final String beskrivelse;
 
     // fad -> antal liter taget fra fadet
@@ -59,7 +58,7 @@ public class Blanding {
         return beskrivelse;
     }
 
-    // Controlleren tjekker, at fadet ikke allerede er med, før denne kaldes
+    //HUSK controller skal tjekke, at fadet ikke allerede er med, før denne kaldes
     public void addFad(Fad fad, double liter) {
         fade.put(fad, liter);
     }
@@ -97,4 +96,3 @@ public class Blanding {
                 '}';
     }
 }
-
