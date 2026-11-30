@@ -2,10 +2,7 @@ package model;
 
 import java.time.LocalDate;
 
-/**
- * Én flaske whisky, tappet fra en blanding.
- * Navn, alkoholprocent og beskrivelse er fælles for alle flasker og ligger derfor på Blanding.
- */
+
 public class Whisky {
     private final int whiskyId;        // unikt i hele systemet, fx til QR-kode
     private final int flaskeNr;        // nummer inden for blandingen, fx 249
