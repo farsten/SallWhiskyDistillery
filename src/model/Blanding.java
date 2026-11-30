@@ -5,10 +5,9 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * En sammenhældning af indhold fra ét eller flere fade, evt. fortyndet med vand.
- * Indeholder alt, der er fælles for de flasker (whisky), der tappes fra den.
- */
+//En sammenhældning af indhold fra ét eller flere fade, evt. fortyndet med vand.
+//Indeholder alt, der er fælles for de flasker (whisky), der tappes fra den.
+
 public class Blanding {
     private final int blandingId;
     private final LocalDate dato;
@@ -63,8 +62,7 @@ public class Blanding {
         return beskrivelse;
     }
 
-    //Fade
-
+    //Fade-------------
     // Controlleren tjekker, at fadet ikke allerede er med, før denne kaldes
     public void addFad(Fad fad, double liter) {
         fade.put(fad, liter);
@@ -92,8 +90,7 @@ public class Blanding {
         return getLiter() + vandLiter;
     }
 
-    //Whisky (flasker)
-
+    //Whisky-------------
     // Opretter én flaske. Flaskerne nummereres fortløbende inden for blandingen.
     public Whisky opretWhisky(int whiskyId, LocalDate tappeDato, double liter) {
         Whisky whisky = new Whisky(whiskyId, whiskyer.size() + 1, tappeDato, liter, this);
@@ -114,7 +111,7 @@ public class Blanding {
         return sum;
     }
 
-    // Afledt: hvor meget der er tilbage i blandingen
+    //hvor meget der er tilbage i blandingen
     public double getResterendeLiter() {
         return getTotalLiter() - getTappetLiter();
     }
