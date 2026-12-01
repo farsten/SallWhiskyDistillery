@@ -4,6 +4,10 @@ import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import model.Fad;
+import storage.Storage;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class OpretBlandingPane extends GridPane {
     //blandingID, navn, dato, alkoholprocent, vandKilde, vandLiter og beskrivelse
@@ -16,6 +20,9 @@ public class OpretBlandingPane extends GridPane {
     TextArea txaBeskrivelse;
     ComboBox<Fad> cbFad1;
     TextField txfAntalLiter;
+    ListView<String> lvwTilføjedeFade;
+    Label lblSamletLiter;
+    private Map<Fad, Integer> valgteFade = new LinkedHashMap<>();
 
 
     public OpretBlandingPane() {
@@ -41,16 +48,22 @@ public class OpretBlandingPane extends GridPane {
         Label lblLiterVand = new Label("Antal liter");
         Label lblBeskrivelse = new Label("Beskrivelse");
         Label lblFade = new Label("Vælg fad");
-        Label lblLiterPrFad = new Label("Antal liter pr. fad");
-        add(lblBlandingID,0,1);
-        add(lblNavn,2,1);
-        add(lblDato,0,3);
-        add(lblAlkoProcent,2,3);
+        Label lblLiterPrFad = new Label("Antal liter fra fad");
+        Label lblValgteFade = new Label("Tilføjede fade");
+        lblValgteFade.setStyle("-fx-font-weight: bold;");
+        lblSamletLiter = new Label("Samlet: 0 liter");
+        add(lblBlandingID, 0, 1);
+        add(lblNavn, 2, 1);
+        add(lblDato, 0, 3);
+        add(lblAlkoProcent, 2, 3);
         add(lblVandKilde, 0, 5);
-        add(lblLiterVand, 2,5);
-        add(lblBeskrivelse, 0,7);
-        add(lblFade,4,1);
-        add(lblLiterPrFad,4,3,2,1);
+        add(lblLiterVand, 2, 5);
+        add(lblBeskrivelse, 0, 7);
+        add(lblFade, 4, 1);
+        add(lblLiterPrFad, 4, 3, 2, 1);
+        add(lblValgteFade, 4, 5);
+        add(lblSamletLiter, 4, 9);
+
 
         // TextFields, DatePicker og TextArea for blandingID, navn, dato, alkoholprocent, vandkilde, vandliter og beskrivelse
         txfBlandingID = new TextField();
@@ -62,51 +75,86 @@ public class OpretBlandingPane extends GridPane {
         txaBeskrivelse = new TextArea();
         cbFad1 = new ComboBox<>();
         txfAntalLiter = new TextField();
-
-        add(txfBlandingID, 0,2);
-        add(txfNavn, 2,2);
-        add(dpDato, 0,4);
-        add(txfAlkoProcent, 2,4);
-        add(txfVandKilde,0,6);
-        add(txfVandLiter, 2,6);
-        add(txaBeskrivelse,0,8,3,2);
-        txaBeskrivelse.setPrefSize(400,150);
-        add(cbFad1, 4,2);
+        lvwTilføjedeFade = new ListView<>();
+        add(txfBlandingID, 0, 2);
+        add(txfNavn, 2, 2);
+        add(dpDato, 0, 4);
+        add(txfAlkoProcent, 2, 4);
+        add(txfVandKilde, 0, 6);
+        add(txfVandLiter, 2, 6);
+        add(txaBeskrivelse, 0, 8, 3, 2);
+        txaBeskrivelse.setPrefSize(400, 150);
+        add(cbFad1, 4, 2);
         cbFad1.setPrefWidth(200);
-        add(txfAntalLiter,4,4);
+        add(txfAntalLiter, 4, 4);
+        add(lvwTilføjedeFade, 4, 6, 2, 3);
+        lvwTilføjedeFade.setPrefSize(200, 250);
 
 
         //Button for tilføjelse af fad og for oprettelse
         Button btnTilføjFad = new Button("Tilføj");
-        add(btnTilføjFad,10,4);
+        add(btnTilføjFad, 10, 4);
+        btnTilføjFad.setOnAction(event -> tilføjAction());
         Button btnOpretBlanding = new Button("Opret");
-        add(btnOpretBlanding,10,10);
+        add(btnOpretBlanding, 10, 10);
 
+        updateFadComboBox();
     }
-    public void tilføjAction(){
+
+    private void updateFadComboBox() {
+        cbFad1.getItems().setAll(Storage.getFade());
+    }
+
+    private void updateTilføjedeFadeListView() {
+        lvwTilføjedeFade.getItems().clear();
+
+        for (Fad fad : valgteFade.keySet()) {
+            int antalLiter = valgteFade.get(fad);
+
+            lvwTilføjedeFade.getItems().add("Fad-ID: " + fad.getFadId() + "  -  " + antalLiter + " liter");
+        }
+    }
+
+    private void updateSamletLiter() {
+        int samletLiter = 0;
+
+        for (int antalLiter : valgteFade.values()) {
+            samletLiter += antalLiter;
+        }
+
+        lblSamletLiter.setText("Samlet: " + samletLiter + " liter");
+    }
+
+    public void tilføjAction() {
         Fad fad = cbFad1.getValue();
         String antalLiterTekst = txfAntalLiter.getText().trim();
         int antalLiter;
 
-        if(cbFad1 == null || antalLiterTekst.isEmpty()){
+        if (fad == null || antalLiterTekst.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
-
-            alert.setTitle("Manglende information");
             alert.setHeaderText("Husk at udfylde alle felter");
             alert.setContentText("Udfyld felterne fad og antal liter");
             alert.showAndWait();
             return;
         }
-        try{
+
+        try {
             antalLiter = Integer.parseInt(antalLiterTekst);
-        } catch (NumberFormatException e){
+        } catch (NumberFormatException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
-
             alert.setHeaderText("'Antal liter' skal være et tal");
-
             alert.showAndWait();
             return;
         }
+
+        valgteFade.put(fad, antalLiter);
+        updateTilføjedeFadeListView();
+        updateSamletLiter();
+        cbFad1.setValue(null);
+        txfAntalLiter.clear();
+    }
+
+    public void opretAction(){
 
     }
 }
