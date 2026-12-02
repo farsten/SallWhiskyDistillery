@@ -1,11 +1,14 @@
 package gui;
 
+import controller.Controller;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
+import model.Blanding;
 import model.Fad;
 import storage.Storage;
 
+import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -97,6 +100,7 @@ public class OpretBlandingPane extends GridPane {
         btnTilføjFad.setOnAction(event -> tilføjAction());
         Button btnOpretBlanding = new Button("Opret");
         add(btnOpretBlanding, 10, 10);
+        btnOpretBlanding.setOnAction(event -> opretAction());
 
         updateFadComboBox();
     }
@@ -154,7 +158,84 @@ public class OpretBlandingPane extends GridPane {
         txfAntalLiter.clear();
     }
 
-    public void opretAction(){
+    public void opretAction() {
+        String blandingIDTekst = txfBlandingID.getText().trim();
+        LocalDate dato = dpDato.getValue();
+        String navn = txfNavn.getText().trim();
+        int blandingID;
+        String alkoProcentTekst = txfAlkoProcent.getText().trim();
+        double alkoProcent;
+        String vandLiterTekst = txfVandLiter.getText().trim();
+        double vandLiter;
+        String vandkilde = txfVandKilde.getText().trim();
+        String beskrivelse = txaBeskrivelse.getText().trim();
+
+        if (blandingIDTekst.isEmpty() || dato == null || navn.isEmpty() || alkoProcentTekst.isEmpty() || vandLiterTekst.isEmpty() || vandkilde.isEmpty() || beskrivelse.isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+
+            alert.setTitle("Manglende information");
+            alert.setHeaderText("Husk at udfylde alle felter");
+            alert.setContentText("Udfyld felterne whisky-ID, dato, blanding, ml for flaske og antallet af flasker, der skal produceres");
+            alert.showAndWait();
+            return;
+        }
+        try {
+            blandingID = Integer.parseInt(blandingIDTekst);
+        } catch (NumberFormatException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+
+            alert.setHeaderText("'Whisky-ID' skal være et tal");
+
+            alert.showAndWait();
+            return;
+        }
+        try {
+            alkoProcent = Double.parseDouble(alkoProcentTekst);
+        } catch (NumberFormatException e){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+
+            alert.setHeaderText("'Alkoholprocenten' skal være et tal");
+
+            alert.showAndWait();
+            return;
+        }
+        try{
+            vandLiter = Double.parseDouble(vandLiterTekst);
+        } catch (NumberFormatException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+
+            alert.setHeaderText("'Antal liter' skal være et tal");
+
+            alert.showAndWait();
+            return;
+        }
+        if (valgteFade.isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setHeaderText("Ingen fade tilføjet");
+            alert.setContentText("Du skal tilføje mindst ét fad til blandingen");
+            alert.showAndWait();
+            return;
+        }
+        Blanding blanding = new Blanding(blandingID, dato, navn,
+                alkoProcent, vandLiter, vandkilde, beskrivelse);
+
+        for (Fad fad : valgteFade.keySet()) {
+            int antalLiter = valgteFade.get(fad);
+
+            Controller.tilføjFadTilBlanding(blanding, fad, antalLiter);
+        }
+        txfBlandingID.clear();
+        dpDato.setValue(null);
+        txfNavn.clear();
+        txfAlkoProcent.clear();
+        txfVandLiter.clear();
+        txfVandKilde.clear();
+        txaBeskrivelse.clear();
+
+        valgteFade.clear();
+
+        updateTilføjedeFadeListView();
+        updateSamletLiter();
 
     }
 }

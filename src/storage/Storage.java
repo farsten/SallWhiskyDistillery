@@ -3,6 +3,7 @@ package storage;
 import model.*;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Storage {
     private static final ArrayList<Lager> lagre = new ArrayList<>();
@@ -14,6 +15,7 @@ public class Storage {
     private static final ArrayList<Medarbejder>  medarbejdere = new ArrayList<>();
     private static final ArrayList<Blanding> blandinger = new ArrayList<>();
     private static final ArrayList<Påfyldning> påfyldninger = new ArrayList<>();
+    private static final List<Lagerplacering> placeringer = new ArrayList<>();
 
     //KUN TIL TESTS!! Bruges til at rydde
     public static void ryd() {
@@ -106,6 +108,14 @@ public class Storage {
     }
     public static void addPåfyldning(Påfyldning påfyldning){
         påfyldninger.add(påfyldning);
+    }
+
+    //Lagerplaceringer
+    public static ArrayList<Lagerplacering> getPlacering(){
+        return new ArrayList<>(placeringer);
+    }
+    public static void addPlacering (Lagerplacering placering){
+        placeringer.add(placering);
     }
 
 }

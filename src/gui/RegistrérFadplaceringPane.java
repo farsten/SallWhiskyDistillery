@@ -75,8 +75,7 @@ public class RegistrérFadplaceringPane extends GridPane {
         cbLager.getItems().setAll(Storage.getLagre());
     }
     private void updateFadplaceringListView(){
-        //TODO
-        //Mangler getPlacering i storage
+        lvwLagerplaceringer.getItems().setAll(Storage.getPlacering());
 
     }
 

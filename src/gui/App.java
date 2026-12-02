@@ -22,7 +22,10 @@ public class App {
         Lager lager = Controller.opretLager(1, "Sall", 100);
         Controller.opretReol(lager, 3, 2, 2);
         Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry", "Spansk");
+        Fad fad1 = Controller.opretFad(66,130,"Casknolia","Bourbon", "Spanks");
         Controller.placerFad(fad, lager, 3, 2, 1);
+        Controller.placerFad(fad1, lager,3,2,2);
+
 //        Destillering d = Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
 //                LocalDate.of(2021, 2, 22), 400, 68.5, "", "", maltBatch, medarbejder);
 //        Controller.registrerPåfyldning(1, LocalDate.of(2021, 2, 28), 100, 63, fad, d);
