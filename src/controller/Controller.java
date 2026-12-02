@@ -226,7 +226,7 @@ public class Controller {
     }
 
     //Tapper et antal flasker fra blandingen. Blandingen består med det, der er tilbage.
-    public static ArrayList<Whisky> tapWhisky(Blanding blanding, LocalDate tappeDato, int antal, double literPrFlaske) {
+    public static ArrayList<Whisky> opretWhisky(Blanding blanding, LocalDate tappeDato, int antal, double literPrFlaske) {
         if (blanding == null) {
             throw new IllegalArgumentException("Der skal vælges en blanding");
         }
