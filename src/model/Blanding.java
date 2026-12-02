@@ -85,6 +85,20 @@ public class Blanding {
         return getLiter() + vandLiter;
     }
 
+    // ét fad = single cask, flere fade = single malt, uden vand = cask strength
+    public String getType() {
+        String type;
+        if (fade.size() == 1) {
+            type = "Single cask";
+        } else {
+            type = "Single malt";
+        }
+        if (vandLiter == 0) {
+            type += ", cask strength";
+        }
+        return type;
+    }
+
     @Override
     public String toString() {
         return "Blanding{" +

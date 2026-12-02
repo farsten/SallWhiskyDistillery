@@ -7,7 +7,7 @@ public class Destillering {
     private final LocalDate startDato;
     private final LocalDate slutDato;
     private double mængdeLiter;
-    private double alkoholProcent;
+    private double alkoholprocent;
     private String rygemateriale; //kan være null, hvis intet er røget
     private String kommentar;
 
@@ -15,13 +15,13 @@ public class Destillering {
     private final Medarbejder medarbejder;
 
     public Destillering(int newMakeNr, LocalDate startDato, LocalDate slutDato,
-                        double mængdeLiter, double alkoholProcent, String rygemateriale,
+                        double mængdeLiter, double alkoholprocent, String rygemateriale,
                         String kommentar, MaltBatch maltBatch, Medarbejder medarbejder) {
         this.newMakeNr = newMakeNr;
         this.startDato = startDato;
         this.slutDato = slutDato;
         this.mængdeLiter = mængdeLiter;
-        this.alkoholProcent = alkoholProcent;
+        this.alkoholprocent = alkoholprocent;
         this.rygemateriale = rygemateriale;
         this.kommentar = kommentar;
         this.maltBatch = maltBatch;
@@ -44,8 +44,8 @@ public class Destillering {
         return mængdeLiter;
     }
 
-    public double getAlkoholProcent() {
-        return alkoholProcent;
+    public double getAlkoholprocent() {
+        return alkoholprocent;
     }
 
     public String getRygemateriale() {
@@ -65,7 +65,7 @@ public class Destillering {
     }
 
     public void setAlkoholProcent(double alkoholProcent) {
-        this.alkoholProcent = alkoholProcent;
+        this.alkoholprocent = alkoholProcent;
     }
 
     public void setKommentar(String kommentar) {

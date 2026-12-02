@@ -81,7 +81,7 @@ public class Controller {
     }
 
     //UC4: Registrér fad
-    public static Fad opretFad(int fadId, int størrelse, String leverandør, String tidligereIndhold, String type) {
+    public static Fad opretFad(int fadId, int størrelse, String leverandør, String tidligereIndhold) {
         if (findFad(fadId) != null) {
             throw new IllegalArgumentException("Fad nr. " + fadId + " findes allerede");
         }
@@ -91,12 +91,9 @@ public class Controller {
         if (leverandør == null || leverandør.isBlank()) {
             throw new IllegalArgumentException("Angiv fadets leverandør");
         }
-        if (type == null || type.isBlank()) {
-            throw new IllegalArgumentException("Angiv fadets type (træsort)");
-        }
-        //tidligereIndhold må godt være null, hvis fadet er nyt
 
-        Fad fad = new Fad(fadId, størrelse, leverandør, tidligereIndhold, type);
+        //tidligereIndhold må godt være null, hvis fadet er nyt - det er dog ofte genbrugt
+        Fad fad = new Fad(fadId, størrelse, leverandør, tidligereIndhold);
         Storage.addFad(fad);
         return fad;
     }
@@ -309,15 +306,10 @@ public class Controller {
         } else {
             historik += "Ikke fortyndet (cask strength)\n";
         }
-        if (blanding.getFadList().size() == 1) {
-            historik += "Type: single cask (fra ét fad)\n";
-        } else {
-            historik += "Type: single malt (fra " + blanding.getFadList().size() + " fade)\n";
-        }
+        historik += "Type: " + blanding.getType() + " (fra " + blanding.getFadList().size() + " fad)\n";
 
         for (Fad fad : blanding.getFadList()) {
             historik += "  " + blanding.getLiterFraFad(fad) + " liter fra fad #" + fad.getFadId()
-                    + ": " + fad.getType()
                     + ", tidligere " + fad.getTidligereIndhold()
                     + ", fra " + fad.getLeverandør() + "\n";
             historik += "  Placering: " + fad.getPlacering() + "\n";

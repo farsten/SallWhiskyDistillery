@@ -5,21 +5,19 @@ import java.util.ArrayList;
 
 public class Fad {
     private final int fadId;
-    private final double størrelse;        // fadets maksimale indhold i liter
+    private final double størrelse; // fadets maksimale indhold i liter
     private final String leverandør;
-    private final String tidligereIndhold; // hvad den genbrugte fad har indholdt, f.eks. bourbon osv.
-    private double slutMængde;    // måles når fadet tømmes, bruges til at beregne fordampning
-    private final String type; // træsort
+    private final String tidligereIndhold; //hvad det genbrugte fad har indeholdt, f.eks. bourbon osv.
+    private double slutMængde; //måles når fadet tømmes, bruges til at beregne fordampning eller leaks
 
     private final ArrayList<Påfyldning> påfyldninger;
     private Lagerplacering lagerplacering;
 
-    public Fad(int fadId, int størrelse, String leverandør, String tidligereIndhold, String type) {
+    public Fad(int fadId, int størrelse, String leverandør, String tidligereIndhold) {
         this.fadId = fadId;
         this.størrelse = størrelse;
         this.leverandør = leverandør;
         this.tidligereIndhold = tidligereIndhold;
-        this.type = type;
         this.påfyldninger = new ArrayList<>();
     }
 
@@ -45,10 +43,6 @@ public class Fad {
 
     public void setSlutMængde(double slutMængde) {
         this.slutMængde = slutMængde;
-    }
-
-    public String getType() {
-        return type;
     }
 
     public ArrayList<Påfyldning> getPåfyldninger() {
@@ -119,7 +113,6 @@ public class Fad {
         return "FadID: " + fadId +
                 ", " + størrelse +
                 " liter, " + "leveret af " + leverandør +
-                ", tidligere indhold: " + tidligereIndhold +
-                ", type: " + type;
+                ", tidligere indhold: " + tidligereIndhold;
     }
 }
