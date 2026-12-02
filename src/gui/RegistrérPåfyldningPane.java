@@ -70,8 +70,8 @@ public class RegistrérPåfyldningPane extends GridPane {
         add(dpPåfyldningsdato, 1, 8);
         add(txfAntalLiter, 0, 8);
         add(txfAlkoProcent, 0, 10);
-        add(lvwRegisteredePåfyldninger, 4, 1, 2, 12);
-        lvwRegisteredePåfyldninger.setPrefHeight(400);
+        add(lvwRegisteredePåfyldninger, 4, 1, 3, 12);
+        lvwRegisteredePåfyldninger.setPrefSize(300,300);
 
 
         //Button for registrering

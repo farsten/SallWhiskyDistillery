@@ -12,9 +12,9 @@ public class WhiskyProduktionerPane extends TabPane {
         //underfaner
         Tab opretBlanding = new Tab("Opret blanding");
         Tab opretWhiskyTab = new Tab("Opret whiskyprodukt");
-        Tab visTab = new Tab("Vis whiskyprodukt");
 
-        getTabs().addAll(opretBlanding, opretWhiskyTab, visTab);
+
+        getTabs().addAll(opretBlanding, opretWhiskyTab);
         setTabClosingPolicy(TabClosingPolicy.UNAVAILABLE);
 
         getSelectionModel().select(opretBlanding);
@@ -22,12 +22,12 @@ public class WhiskyProduktionerPane extends TabPane {
         //Indhold i underfanerne
         opretBlanding.setContent(new OpretBlandingPane());
         opretWhiskyTab.setContent(new OpretWhiskyproduktPane());
-        visTab.setContent(new VisWhiskyproduktPane());
+
 
         //Styling
         farverPåTabs(opretBlanding);
         farverPåTabs(opretWhiskyTab);
-        farverPåTabs(visTab);
+
 
     }
     private void farverPåTabs(Tab tab) {

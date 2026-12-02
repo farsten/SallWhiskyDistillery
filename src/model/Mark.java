@@ -19,7 +19,7 @@ public class Mark {
 
     @Override
     public String toString() {
-        return "Mark (" + markId +
+        return "Mark (" + "ID: " + markId +
                 ", " + navn + ")";
     }
 }

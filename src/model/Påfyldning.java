@@ -42,12 +42,10 @@ public class Påfyldning {
 
     @Override
     public String toString() {
-        return "Påfyldning{" +
-                "påfyldningId=" + påfyldningId +
-                ", dato=" + dato +
-                ", liter=" + liter +
-                ", alkoholprocent=" + alkoholprocent +
-                ", destillering=" + destillering +
-                '}';
+        return "PåfyldningsId: " + påfyldningId +
+                ", dato: " + dato +
+                ", liter: " + liter +
+                ", alkoholprocent: " + alkoholprocent +
+                ", destillering: " + destillering;
     }
 }

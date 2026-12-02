@@ -4,6 +4,7 @@ import controller.Controller;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
+import javafx.util.StringConverter;
 import model.Blanding;
 import model.Fad;
 import storage.Storage;
@@ -77,6 +78,20 @@ public class OpretBlandingPane extends GridPane {
         txfVandLiter = new TextField();
         txaBeskrivelse = new TextArea();
         cbFad1 = new ComboBox<>();
+        cbFad1.setConverter(new StringConverter<Fad>() {
+            @Override
+            public String toString(Fad fad) {
+                if (fad == null) {
+                    return "";
+                }
+                return String.valueOf("Fad-ID: " + fad.getFadId());
+            }
+
+            @Override
+            public Fad fromString(String string) {
+                return null;
+            }
+        });
         txfAntalLiter = new TextField();
         lvwTilføjedeFade = new ListView<>();
         add(txfBlandingID, 0, 2);
@@ -191,7 +206,7 @@ public class OpretBlandingPane extends GridPane {
         }
         try {
             alkoProcent = Double.parseDouble(alkoProcentTekst);
-        } catch (NumberFormatException e){
+        } catch (NumberFormatException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
 
             alert.setHeaderText("'Alkoholprocenten' skal være et tal");
@@ -199,7 +214,7 @@ public class OpretBlandingPane extends GridPane {
             alert.showAndWait();
             return;
         }
-        try{
+        try {
             vandLiter = Double.parseDouble(vandLiterTekst);
         } catch (NumberFormatException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);

@@ -19,9 +19,7 @@ public class Medarbejder {
 
     @Override
     public String toString() {
-        return "Medarbejder{" +
-                "medarbejderId=" + medarbejderId +
-                ", navn='" + navn + '\'' +
-                '}';
+        return "ID: " + medarbejderId +
+                ", navn: " + navn ;
     }
 }
