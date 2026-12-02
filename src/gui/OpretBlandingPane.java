@@ -26,6 +26,7 @@ public class OpretBlandingPane extends GridPane {
     TextField txfAntalLiter;
     ListView<String> lvwTilføjedeFade;
     Label lblSamletLiter;
+    ComboBox<String> cbFadType;
     private Map<Fad, Integer> valgteFade = new LinkedHashMap<>();
 
 
@@ -50,6 +51,7 @@ public class OpretBlandingPane extends GridPane {
         Label lblAlkoProcent = new Label("Alkoholprocent");
         Label lblVandKilde = new Label("Vandkilde");
         Label lblLiterVand = new Label("Antal liter");
+        Label lblFadType = new Label("Type");
         Label lblBeskrivelse = new Label("Beskrivelse");
         Label lblFade = new Label("Vælg fad");
         Label lblLiterPrFad = new Label("Antal liter fra fad");
@@ -62,11 +64,12 @@ public class OpretBlandingPane extends GridPane {
         add(lblAlkoProcent, 2, 3);
         add(lblVandKilde, 0, 5);
         add(lblLiterVand, 2, 5);
-        add(lblBeskrivelse, 0, 7);
-        add(lblFade, 4, 1);
-        add(lblLiterPrFad, 4, 3, 2, 1);
-        add(lblValgteFade, 4, 5);
-        add(lblSamletLiter, 4, 9);
+        add(lblFadType,0,7);
+        add(lblBeskrivelse, 0, 9);
+        add(lblFade, 6, 1);
+        add(lblLiterPrFad, 6, 3, 2, 1);
+        add(lblValgteFade, 6, 5);
+        add(lblSamletLiter, 6, 9);
 
 
         // TextFields, DatePicker og TextArea for blandingID, navn, dato, alkoholprocent, vandkilde, vandliter og beskrivelse
@@ -94,27 +97,29 @@ public class OpretBlandingPane extends GridPane {
         });
         txfAntalLiter = new TextField();
         lvwTilføjedeFade = new ListView<>();
+        cbFadType = new ComboBox<>();
         add(txfBlandingID, 0, 2);
         add(txfNavn, 2, 2);
         add(dpDato, 0, 4);
         add(txfAlkoProcent, 2, 4);
         add(txfVandKilde, 0, 6);
         add(txfVandLiter, 2, 6);
-        add(txaBeskrivelse, 0, 8, 3, 2);
-        txaBeskrivelse.setPrefSize(400, 150);
-        add(cbFad1, 4, 2);
+        add(cbFadType,0,8);
+        add(txaBeskrivelse, 0, 10, 3, 1);
+        txaBeskrivelse.setPrefSize(400, 100);
+        add(cbFad1, 6, 2);
         cbFad1.setPrefWidth(200);
-        add(txfAntalLiter, 4, 4);
-        add(lvwTilføjedeFade, 4, 6, 2, 3);
+        add(txfAntalLiter, 6, 4);
+        add(lvwTilføjedeFade, 6, 6, 2, 5);
         lvwTilføjedeFade.setPrefSize(200, 250);
 
 
         //Button for tilføjelse af fad og for oprettelse
         Button btnTilføjFad = new Button("Tilføj");
-        add(btnTilføjFad, 10, 4);
+        add(btnTilføjFad, 12, 4);
         btnTilføjFad.setOnAction(event -> tilføjAction());
         Button btnOpretBlanding = new Button("Opret");
-        add(btnOpretBlanding, 10, 10);
+        add(btnOpretBlanding, 12, 11);
         btnOpretBlanding.setOnAction(event -> opretAction());
 
         updateFadComboBox();
