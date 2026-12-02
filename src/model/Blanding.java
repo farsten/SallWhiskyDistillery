@@ -58,7 +58,7 @@ public class Blanding {
         return beskrivelse;
     }
 
-    //HUSK controller skal tjekke, at fadet ikke allerede er med, før denne kaldes
+    //HUSK controller skal tjekke   , at fadet ikke allerede er med, før denne kaldes
     public void addFad(Fad fad, double liter) {
         fade.put(fad, liter);
     }

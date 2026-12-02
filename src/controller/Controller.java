@@ -184,7 +184,7 @@ public class Controller {
             throw new IllegalArgumentException("Angiv hvor vandet kommer fra");
         }
 
-        //uden vand gemmes kilden som null (= cask strength)
+        //uden vand gemmes kilden som null = cask strength
         if (vandLiter == 0) {
             vandKilde = null;
         }
