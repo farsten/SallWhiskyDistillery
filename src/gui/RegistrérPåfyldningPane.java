@@ -84,7 +84,6 @@ public class RegistrérPåfyldningPane extends GridPane {
     }
 
     private void updatePåfyldningListView() {
-        //der er ikke .getPåfyldninger i storage, så kan ikke lave et listview over disse
         lvwRegisteredePåfyldninger.getItems().setAll(Storage.getPåfyldninger());
     }
 

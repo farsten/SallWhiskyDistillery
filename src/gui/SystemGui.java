@@ -78,7 +78,15 @@ public class SystemGui extends Application {
                 fadeLagerPane.updatePåfyldningPane();
             }
         });
-        whiskyTab.setContent(new WhiskyProduktionerPane());
+        WhiskyProduktionerPane whiskyProduktionerPane =
+                new WhiskyProduktionerPane();
+
+        whiskyTab.setContent(whiskyProduktionerPane);
+        whiskyTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
+            if (isSelected) {
+                whiskyProduktionerPane.updateOpretBlandingPane();
+            }
+        });
         historikTab.setContent(new HistorikPane());
 
 

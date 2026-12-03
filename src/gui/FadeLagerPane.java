@@ -24,6 +24,7 @@ public class FadeLagerPane extends TabPane {
 
         //Indhold i underfanerne
         fadTab.setContent(new RegistrérFadPane());
+
         påfyldningPane = new RegistrérPåfyldningPane();
         påfyldningTab.setContent(påfyldningPane);
         påfyldningTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
