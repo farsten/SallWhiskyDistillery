@@ -31,6 +31,8 @@ public class Lager {
         return kapacitet;
     }
 
+
+
     // K16: Opret en reol med et antal hylder, hvor hver hylde har et antal pladser.
 // Alle pladser oprettes som ledige.
     public void opretReol(int reol, int antalHylder, int pladserPrHylde) {
@@ -92,5 +94,14 @@ public class Lager {
             }
         }
         return ledige;
+    }
+    @Override
+    public String toString() {
+        return "Lager{" +
+                "lagerId=" + lagerId +
+                ", adresse='" + adresse + '\'' +
+                ", kapacitet=" + kapacitet +
+                ", reoler=" + reoler +
+                '}';
     }
 }

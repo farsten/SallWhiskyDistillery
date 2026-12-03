@@ -88,12 +88,17 @@ public class RegistrérPåfyldningPane extends GridPane {
         lvwRegisteredePåfyldninger.getItems().setAll(Storage.getPåfyldninger());
     }
 
-    private void updateDestilleringComboBox() {
+    public void updateDestilleringComboBox() {
         cbDestillering.getItems().setAll(Storage.getDestilleringer());
     }
 
-    private void updateFadComboBox() {
+    public void updateFadComboBox() {
         cbFad.getItems().setAll(Storage.getFade());
+    }
+
+    public void updateAlleComboBoxes(){
+        updateFadComboBox();
+        updateDestilleringComboBox();
     }
 
     public void registrérPåfyldningAction() {

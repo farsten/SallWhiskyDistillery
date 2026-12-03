@@ -5,6 +5,8 @@ import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 
 public class FadeLagerPane extends TabPane {
+    private RegistrérPåfyldningPane påfyldningPane;
+    private RegistrérFadplaceringPane fadplaceringPane;
     public FadeLagerPane() {
         initContent();
     }
@@ -22,14 +24,36 @@ public class FadeLagerPane extends TabPane {
 
         //Indhold i underfanerne
         fadTab.setContent(new RegistrérFadPane());
-        påfyldningTab.setContent(new RegistrérPåfyldningPane());
-        fadplaceringTab.setContent(new RegistrérFadplaceringPane());
+        påfyldningPane = new RegistrérPåfyldningPane();
+        påfyldningTab.setContent(påfyldningPane);
+        påfyldningTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
+            if (isSelected) {
+                påfyldningPane.updateAlleComboBoxes();
+            }
+        });
+
+        fadplaceringPane = new RegistrérFadplaceringPane();
+        fadplaceringTab.setContent(fadplaceringPane);
+        fadplaceringTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
+            if (isSelected) {
+                fadplaceringPane.updateAlleComboBoxes();
+            }
+        });
+
+
         //Styling
         farverPåTabs(fadTab);
         farverPåTabs(påfyldningTab);
         farverPåTabs(fadplaceringTab);
     }
 
+    public void updatePåfyldningPane() {
+        påfyldningPane.updateAlleComboBoxes();
+    }
+
+    public void updateFadplaceringPane(){
+        fadplaceringPane.updateAlleComboBoxes();
+    }
     private void farverPåTabs(Tab tab) {
 
         Label label = new Label(tab.getText());

@@ -121,7 +121,7 @@ public class RegistrérDestilleringsPane extends GridPane {
         lvwDestilleringer.getItems().setAll(Storage.getDestilleringer());
     }
 
-    private void updateMaltBatchComboBox() {
+    public void updateMaltBatchComboBox() {
         cbBatch.getItems().setAll(Storage.getMaltBatch());
     }
 
@@ -187,6 +187,7 @@ public class RegistrérDestilleringsPane extends GridPane {
         txaKommentar.clear();
         cbBatch.setValue(null);
         cbAnsvarlig.setValue(null);
+        txfNMNummer.clear();
     }
 
 

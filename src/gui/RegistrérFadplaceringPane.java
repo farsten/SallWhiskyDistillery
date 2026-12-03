@@ -67,12 +67,17 @@ public class RegistrérFadplaceringPane extends GridPane {
         updateFadplaceringListView();
     }
 
-    private void updateFadComboBox() {
+    public void updateFadComboBox() {
         cbFad.getItems().setAll(Storage.getFade());
     }
 
-    private void updateLagerComboBox() {
+    public void updateLagerComboBox() {
         cbLager.getItems().setAll(Storage.getLagre());
+    }
+
+    public void updateAlleComboBoxes(){
+        updateLagerComboBox();
+        updateFadComboBox();
     }
     private void updateFadplaceringListView(){
         lvwLagerplaceringer.getItems().setAll(Storage.getPlacering());

@@ -77,7 +77,7 @@ public class RegistrérMaltPane extends GridPane {
         lvwBatches.getItems().setAll(Storage.getMaltBatch());
     }
 
-    private void updateVælgMarkComboBox() {
+    public void updateVælgMarkComboBox() {
         cbMarker.getItems().setAll(Storage.getMarker());
     }
 

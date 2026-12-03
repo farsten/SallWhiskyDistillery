@@ -71,7 +71,13 @@ public class SystemGui extends Application {
 
         // INDHOLD FRA SEPARATE KLASSER
         produktionTab.setContent(new ProduktionsPane());
-        fadeTab.setContent(new FadeLagerPane());
+        FadeLagerPane fadeLagerPane = new FadeLagerPane();
+        fadeTab.setContent(fadeLagerPane);
+        fadeTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
+            if (isSelected) {
+                fadeLagerPane.updatePåfyldningPane();
+            }
+        });
         whiskyTab.setContent(new WhiskyProduktionerPane());
         historikTab.setContent(new HistorikPane());
 
