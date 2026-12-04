@@ -6,6 +6,7 @@ import javafx.scene.control.TabPane;
 
 public class FadeLagerPane extends TabPane {
     private RegistrérPåfyldningPane påfyldningPane;
+    private OpretLagerPane opretLagerPane;
     private RegistrérFadplaceringPane fadplaceringPane;
     public FadeLagerPane() {
         initContent();
@@ -15,9 +16,10 @@ public class FadeLagerPane extends TabPane {
         //Underfaner
         Tab fadTab = new Tab("Registrér fad");
         Tab påfyldningTab = new Tab("Registrér påfyldning");
+        Tab lagerTab = new Tab("Opret lager");
         Tab fadplaceringTab = new Tab("Registrér fadplacering");
 
-        getTabs().addAll(fadTab, påfyldningTab, fadplaceringTab);
+        getTabs().addAll(fadTab, påfyldningTab, lagerTab, fadplaceringTab);
         setTabClosingPolicy(TabClosingPolicy.UNAVAILABLE);
 
         getSelectionModel().select(fadTab);
@@ -33,6 +35,9 @@ public class FadeLagerPane extends TabPane {
             }
         });
 
+        opretLagerPane = new OpretLagerPane();
+        lagerTab.setContent(opretLagerPane);
+
         fadplaceringPane = new RegistrérFadplaceringPane();
         fadplaceringTab.setContent(fadplaceringPane);
         fadplaceringTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
@@ -45,6 +50,7 @@ public class FadeLagerPane extends TabPane {
         //Styling
         farverPåTabs(fadTab);
         farverPåTabs(påfyldningTab);
+        farverPåTabs(lagerTab);
         farverPåTabs(fadplaceringTab);
     }
 
