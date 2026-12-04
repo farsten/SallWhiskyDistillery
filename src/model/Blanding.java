@@ -102,7 +102,7 @@ public class Blanding {
     @Override
     public String toString() {
         return "ID: " + blandingId +
-                ", navn: " + navn +
-                ", alkoholprocent: " + alkoholprocent;
+                ", '" + navn +
+                "', " + alkoholprocent + "%";
     }
 }

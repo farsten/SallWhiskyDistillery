@@ -10,6 +10,7 @@ import model.Fad;
 import storage.Storage;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -51,7 +52,6 @@ public class OpretBlandingPane extends GridPane {
         Label lblAlkoProcent = new Label("Alkoholprocent");
         Label lblVandKilde = new Label("Vandkilde");
         Label lblLiterVand = new Label("Antal liter");
-        Label lblFadType = new Label("Type");
         Label lblBeskrivelse = new Label("Beskrivelse");
         Label lblFade = new Label("Vælg fad");
         Label lblLiterPrFad = new Label("Antal liter fra fad");
@@ -64,8 +64,7 @@ public class OpretBlandingPane extends GridPane {
         add(lblAlkoProcent, 2, 3);
         add(lblVandKilde, 0, 5);
         add(lblLiterVand, 2, 5);
-        add(lblFadType,0,7);
-        add(lblBeskrivelse, 0, 9);
+        add(lblBeskrivelse, 0, 7);
         add(lblFade, 6, 1);
         add(lblLiterPrFad, 6, 3, 2, 1);
         add(lblValgteFade, 6, 5);
@@ -104,9 +103,8 @@ public class OpretBlandingPane extends GridPane {
         add(txfAlkoProcent, 2, 4);
         add(txfVandKilde, 0, 6);
         add(txfVandLiter, 2, 6);
-        add(cbFadType,0,8);
-        add(txaBeskrivelse, 0, 10, 3, 1);
-        txaBeskrivelse.setPrefSize(400, 100);
+        add(txaBeskrivelse, 0, 8, 3, 3);
+        txaBeskrivelse.setPrefSize(400, 300);
         add(cbFad1, 6, 2);
         cbFad1.setPrefWidth(200);
         add(txfAntalLiter, 6, 4);
@@ -114,10 +112,15 @@ public class OpretBlandingPane extends GridPane {
         lvwTilføjedeFade.setPrefSize(200, 250);
 
 
-        //Button for tilføjelse af fad og for oprettelse
-        Button btnTilføjFad = new Button("Tilføj");
+        //Button for tilføjelse af fad, fjernelse af fad og for oprettelse
+        Button btnTilføjFad = new Button("Tilføj fad");
         add(btnTilføjFad, 12, 4);
         btnTilføjFad.setOnAction(event -> tilføjAction());
+
+        Button btnFjern = new Button("Fjern fad");
+        add(btnFjern,12,6);
+        btnFjern.setOnAction(event -> fjernAction());
+
         Button btnOpretBlanding = new Button("Opret");
         add(btnOpretBlanding, 12, 11);
         btnOpretBlanding.setOnAction(event -> opretAction());
@@ -147,6 +150,23 @@ public class OpretBlandingPane extends GridPane {
         }
 
         lblSamletLiter.setText("Samlet: " + samletLiter + " liter");
+    }
+
+    public void fjernAction() {
+        int index = lvwTilføjedeFade.getSelectionModel().getSelectedIndex();
+
+        if (index == -1) {
+            return;
+        }
+
+        ArrayList<Fad> fade = new ArrayList<>(valgteFade.keySet());
+
+        Fad fad = fade.get(index);
+
+        valgteFade.remove(fad);
+
+        updateTilføjedeFadeListView();
+        updateSamletLiter();
     }
 
     public void tilføjAction() {
