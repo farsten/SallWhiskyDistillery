@@ -346,7 +346,7 @@ public class Controller {
 
                 historik += "- " + påfyldning.getLiter() + " liter påfyldt " + påfyldning.getDato()
                         + " fra NM " + d.getNewMakeNr() + "\n";
-                historik += "- Destilleret af " + d.getMedarbejder().getNavn()
+                historik += "   Destilleret af " + d.getMedarbejder().getNavn()
                         + " af " + batch.getKornsort()
                         + " fra marken " + batch.getMark().getNavn() + "\n";
                 if (d.getRygemateriale() != null) {
