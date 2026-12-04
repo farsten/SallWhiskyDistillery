@@ -12,7 +12,7 @@ class LagerTest {
 
     @BeforeEach
     void setUp() {
-        lager = new Lager(1, "Havnevej 1", 10);
+        lager = new Lager(1, "Havnevej 1");
     }
 
 

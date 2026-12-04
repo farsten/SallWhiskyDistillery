@@ -261,18 +261,15 @@ public class Controller {
     }
 
     //Lager og reoler (K14, K16)
-    public static Lager opretLager(int lagerId, String adresse, int kapacitet) {
+    public static Lager opretLager(int lagerId, String adresse) {
         if (findLager(lagerId) != null) {
             throw new IllegalArgumentException("Lager nr. " + lagerId + " findes allerede");
         }
         if (adresse == null || adresse.isBlank()) {
             throw new IllegalArgumentException("Angiv lagerets adresse");
         }
-        if (kapacitet <= 0) {
-            throw new IllegalArgumentException("Kapaciteten skal være større end 0");
-        }
 
-        Lager lager = new Lager(lagerId, adresse.trim(), kapacitet);
+        Lager lager = new Lager(lagerId, adresse.trim());
         Storage.addLager(lager);
         return lager;
     }

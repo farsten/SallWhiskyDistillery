@@ -18,11 +18,11 @@ class FadTest {
 
     @BeforeEach
     void setup(){
-        f1 = new Fad(1, 200, "leverandør", "burbon", "eg");
-        f2 = new Fad(2, 200, "leverandør", "burbon", "eg");
-        f3 = new Fad(3, 200, "leverandør", "burbon", "eg");
+        f1 = new Fad(1, 200, "leverandør", "burbon");
+        f2 = new Fad(2, 200, "leverandør", "burbon");
+        f3 = new Fad(3, 200, "leverandør", "burbon");
 
-        lager = new Lager(1, "havnevej 1", 10);
+        lager = new Lager(1, "havnevej 1");
 
         lager.opretReol(1, 1, 3);
 

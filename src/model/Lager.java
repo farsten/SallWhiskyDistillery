@@ -7,15 +7,13 @@ import java.util.TreeMap;
 public class Lager {
     private final int lagerId;
     private final String adresse;
-    private final int kapacitet;
 
     // reolnummer -> (hyldenummer -> (pladsnummer -> lagerplacering))
     private final Map<Integer, Map<Integer, Map<Integer, Lagerplacering>>> reoler;
 
-    public Lager(int lagerId, String adresse, int kapacitet) {
+    public Lager(int lagerId, String adresse) {
         this.lagerId = lagerId;
         this.adresse = adresse;
-        this.kapacitet = kapacitet;
         this.reoler = new TreeMap<>();
     }
 
@@ -27,26 +25,14 @@ public class Lager {
         return adresse;
     }
 
-    public int getKapacitet() {
-        return kapacitet;
-    }
-
-
-
     // K16: Opret en reol med et antal hylder, hvor hver hylde har et antal pladser.
-// Alle pladser oprettes som ledige.
+    // Alle pladser oprettes som ledige.
     public void opretReol(int reol, int antalHylder, int pladserPrHylde) {
         if (reoler.containsKey(reol)) {
             throw new IllegalArgumentException("Reol " + reol + " findes allerede");
         }
         if (antalHylder <= 0 || pladserPrHylde <= 0) {
             throw new IllegalArgumentException("Antal hylder og pladser skal være større end 0");
-        }
-
-        int nyePladser = antalHylder * pladserPrHylde;
-        if (getAntalPladser() + nyePladser > kapacitet) {
-            int ledigKapacitet = kapacitet - getAntalPladser();
-            throw new IllegalStateException("Lageret har kun plads til " + ledigKapacitet + " pladser mere");
         }
 
         Map<Integer, Map<Integer, Lagerplacering>> hylder = new TreeMap<>();
@@ -72,6 +58,7 @@ public class Lager {
         return pladser.get(plads);
     }
 
+    // Lagerets kapacitet: summen af pladserne på alle oprettede reoler
     public int getAntalPladser() {
         int antal = 0;
         for (Map<Integer, Map<Integer, Lagerplacering>> hylder : reoler.values()) {
@@ -95,13 +82,9 @@ public class Lager {
         }
         return ledige;
     }
+
     @Override
     public String toString() {
-        return "Lager{" +
-                "lagerId=" + lagerId +
-                ", adresse='" + adresse + '\'' +
-                ", kapacitet=" + kapacitet +
-                ", reoler=" + reoler +
-                '}';
+        return "Lager " + lagerId + " (" + adresse + ", " + getAntalPladser() + " pladser)";
     }
 }

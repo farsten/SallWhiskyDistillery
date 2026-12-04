@@ -17,7 +17,7 @@ public class App {
         MaltBatch maltBatch = Controller.opretMaltBatch(1, "Evergreen", LocalDate.of(2020, 8, 15), mark);
         Medarbejder medarbejder = Controller.opretMedarbejder(1, "Snævar");
 //
-        Lager lager = Controller.opretLager(1, "Sall", 100);
+        Lager lager = Controller.opretLager(1, "Sall");
         Controller.opretReol(lager, 3, 2, 2);
         Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry");
         Fad fad1 = Controller.opretFad(66, 130, "Casknolia", "Bourbon");

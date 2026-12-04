@@ -105,27 +105,27 @@ class ControllerTest {
     //Fad
     @Test
     void opretFad() {
-        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry", "Egetræ - spansk");
+        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry");
         assertEquals(fad, Controller.findFad(65));
     }
 
     @Test
     void opretFadMedEksisterendeIdAfvises() {
-        Controller.opretFad(65, 130, "Casknolia", "Sherry", "Egetræ - fransk");
+        Controller.opretFad(65, 130, "Casknolia", "Sherry");
         assertThrows(IllegalArgumentException.class, () ->
-                Controller.opretFad(65, 94, "Andet", "Bourbon", "Egetræ - fransk"));
+                Controller.opretFad(65, 94, "Andet", "Bourbon"));
     }
 
     @Test
     void fadMedStørrelse0Afvises() {
         assertThrows(IllegalArgumentException.class, () ->
-                Controller.opretFad(65, 0, "Casknolia", "Sherry", "Egetræ - spansk"));
+                Controller.opretFad(65, 0, "Casknolia", "Sherry"));
     }
 
     //Påfyldning
     @Test
     void registrerPåfyldning() {
-        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry", "Egetræ - spansk");
+        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry");
         Destillering d = Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
                 LocalDate.of(2021, 2, 22), 400, 68.5, "", "", maltBatch, medarbejder);
 
@@ -136,7 +136,7 @@ class ControllerTest {
 
     @Test
     void påfyldningStørreEndFadetAfvises() {
-        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry", "Egetræ - spansk");
+        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry");
         Destillering d = Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
                 LocalDate.of(2021, 2, 22), 400, 68.5, "", "", maltBatch, medarbejder);
 
@@ -146,7 +146,7 @@ class ControllerTest {
 
     @Test
     void flerePåfyldningerOverStørrelsenAfvises() {
-        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry", "Egetræ - spansk");
+        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry");
         Destillering d = Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
                 LocalDate.of(2021, 2, 22), 400, 68.5, "", "", maltBatch, medarbejder);
         Controller.registrerPåfyldning(1, LocalDate.of(2021, 2, 28), 100, 63, fad, d);
@@ -158,7 +158,7 @@ class ControllerTest {
 
     @Test
     void påfyldningTilPræcisFuldtFadAccepteres() {
-        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry", "Egetræ - spansk");
+        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry");
         Destillering d = Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
                 LocalDate.of(2021, 2, 22), 400, 68.5, "", "", maltBatch, medarbejder);
         Controller.registrerPåfyldning(1, LocalDate.of(2021, 2, 28), 100, 63, fad, d);
@@ -169,7 +169,7 @@ class ControllerTest {
 
     @Test
     void påfyldningFørDestilleringensSlutdatoAfvises() {
-        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry", "Egetræ - spansk");
+        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry");
         Destillering d = Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
                 LocalDate.of(2021, 2, 22), 400, 68.5, "", "", maltBatch, medarbejder);
 
@@ -179,7 +179,7 @@ class ControllerTest {
 
     @Test
     void påfyldningUdenDatoAfvises() {
-        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry", "Egetræ - spansk");
+        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry");
         Destillering d = Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
                 LocalDate.of(2021, 2, 22), 400, 68.5, "", "", maltBatch, medarbejder);
 
@@ -189,13 +189,19 @@ class ControllerTest {
 
     //Lager og reoler
     @Test
-    void opretLagerMedKapacitet0Afvises() {
-        assertThrows(IllegalArgumentException.class, () -> Controller.opretLager(1, "Sall", 0));
+    void opretLagerMedTomAdresseAfvises() {
+        assertThrows(IllegalArgumentException.class, () -> Controller.opretLager(1, " "));
+    }
+
+    @Test
+    void opretLagerMedEksisterendeIdAfvises() {
+        Controller.opretLager(1, "Sall");
+        assertThrows(IllegalArgumentException.class, () -> Controller.opretLager(1, "Aarhus"));
     }
 
     @Test
     void opretReolGiverAllePladserSomLedige() {
-        Lager lager = Controller.opretLager(1, "Sall", 100);
+        Lager lager = Controller.opretLager(1, "Sall");
         Controller.opretReol(lager, 1, 3, 4);
 
         assertEquals(12, Controller.findLedigePladser(lager).size());
@@ -203,23 +209,15 @@ class ControllerTest {
 
     @Test
     void opretSammeReolToGangeAfvises() {
-        Lager lager = Controller.opretLager(1, "Sall", 100);
+        Lager lager = Controller.opretLager(1, "Sall");
         Controller.opretReol(lager, 1, 3, 4);
 
         assertThrows(IllegalArgumentException.class, () -> Controller.opretReol(lager, 1, 2, 2));
     }
 
     @Test
-    void reolOverKapacitetAfvises() {
-        Lager lager = Controller.opretLager(1, "Sall", 10);
-
-        assertThrows(IllegalStateException.class, () -> Controller.opretReol(lager, 1, 3, 4));
-        assertEquals(0, lager.getAntalPladser());
-    }
-
-    @Test
     void reolMed0HylderAfvises() {
-        Lager lager = Controller.opretLager(1, "Sall", 100);
+        Lager lager = Controller.opretLager(1, "Sall");
         assertThrows(IllegalArgumentException.class, () -> Controller.opretReol(lager, 1, 0, 4));
     }
 
@@ -231,9 +229,9 @@ class ControllerTest {
     //Fadplacering
     @Test
     void placerFad() {
-        Lager lager = Controller.opretLager(1, "Sall", 100);
+        Lager lager = Controller.opretLager(1, "Sall");
         Controller.opretReol(lager, 3, 2, 1);
-        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry", "Egetræ - spansk");
+        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry");
 
         Controller.placerFad(fad, lager, 3, 2, 1);
 
@@ -242,18 +240,18 @@ class ControllerTest {
 
     @Test
     void placerFadPåIkkeEksisterendePladsAfvises() {
-        Lager lager = Controller.opretLager(1, "Sall", 100);
-        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry", "Egetræ - spansk");
+        Lager lager = Controller.opretLager(1, "Sall");
+        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry");
 
         assertThrows(IllegalArgumentException.class, () -> Controller.placerFad(fad, lager, 9, 9, 9));
     }
 
     @Test
     void toFadePåSammePladsAfvises() {
-        Lager lager = Controller.opretLager(1, "Sall", 100);
+        Lager lager = Controller.opretLager(1, "Sall");
         Controller.opretReol(lager, 1, 1, 1);
-        Fad fad1 = Controller.opretFad(1, 130, "A", "Sherry", "Egetræ - spansk");
-        Fad fad2 = Controller.opretFad(2, 130, "B", "Bourbon", "Egetræ - fransk");
+        Fad fad1 = Controller.opretFad(1, 130, "A", "Sherry");
+        Fad fad2 = Controller.opretFad(2, 130, "B", "Bourbon");
         Controller.placerFad(fad1, lager, 1, 1, 1);
 
         assertThrows(IllegalArgumentException.class, () -> Controller.placerFad(fad2, lager, 1, 1, 1));
@@ -261,10 +259,10 @@ class ControllerTest {
 
     @Test
     void flereFadePåSammeHylde() {
-        Lager lager = Controller.opretLager(1, "Sall", 100);
+        Lager lager = Controller.opretLager(1, "Sall");
         Controller.opretReol(lager, 1, 1, 2);
-        Fad fad1 = Controller.opretFad(1, 130, "A", "Sherry", "Egetræ - spansk");
-        Fad fad2 = Controller.opretFad(2, 130, "B", "Bourbon", "Egetræ - fransk");
+        Fad fad1 = Controller.opretFad(1, 130, "A", "Sherry");
+        Fad fad2 = Controller.opretFad(2, 130, "B", "Bourbon");
 
         Controller.placerFad(fad1, lager, 1, 1, 1);
         Controller.placerFad(fad2, lager, 1, 1, 2);
@@ -275,9 +273,9 @@ class ControllerTest {
 
     @Test
     void flytFadFrigørGammelPlads() {
-        Lager lager = Controller.opretLager(1, "Sall", 100);
+        Lager lager = Controller.opretLager(1, "Sall");
         Controller.opretReol(lager, 1, 1, 2);
-        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry", "Egetræ - spansk");
+        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry");
 
         Controller.placerFad(fad, lager, 1, 1, 1);
         Controller.placerFad(fad, lager, 1, 1, 2);
@@ -289,9 +287,9 @@ class ControllerTest {
     //Søgninger
     @Test
     void ledigePladserFalderNårFadPlaceres() {
-        Lager lager = Controller.opretLager(1, "Sall", 100);
+        Lager lager = Controller.opretLager(1, "Sall");
         Controller.opretReol(lager, 1, 1, 4);
-        Fad fad = Controller.opretFad(1, 130, "A", "Sherry", "Egetræ - spansk");
+        Fad fad = Controller.opretFad(1, 130, "A", "Sherry");
 
         Controller.placerFad(fad, lager, 1, 1, 2);
 
@@ -307,15 +305,15 @@ class ControllerTest {
 
     @Test
     void søgningIgnorererStoreOgSmåBogstaver() {
-        Fad sherry = Controller.opretFad(1, 130, "A", "Sherry", "Egetræ - spansk");
+        Fad sherry = Controller.opretFad(1, 130, "A", "Sherry");
 
         assertTrue(Controller.findFadeEfterTidligereIndhold("sherry").contains(sherry));
     }
 
     @Test
     void søgningFinderDelvistMatch() {
-        Fad exSherry = Controller.opretFad(1, 130, "A", "Ex-sherry", "Egetræ - spansk");
-        Fad bourbon = Controller.opretFad(2, 130, "B", "Bourbon", "Egetræ - fransk");
+        Fad exSherry = Controller.opretFad(1, 130, "A", "Ex-sherry");
+        Fad bourbon = Controller.opretFad(2, 130, "B", "Bourbon");
 
         ArrayList<Fad> resultat = Controller.findFadeEfterTidligereIndhold("sherry");
 
@@ -325,14 +323,14 @@ class ControllerTest {
 
     @Test
     void søgningUdenTrefferGiverTomListe() {
-        Controller.opretFad(1, 130, "A", "Sherry", "Egetræ - spansk");
+        Controller.opretFad(1, 130, "A", "Sherry");
         assertTrue(Controller.findFadeEfterTidligereIndhold("rødvin").isEmpty());
     }
 
     @Test
     void søgningCrasherIkkeVedFadUdenTidligereIndhold() {
-        Controller.opretFad(1, 130, "A", null, "Egetræ - spansk");
-        Fad sherry = Controller.opretFad(2, 130, "B", "Sherry", "Egetræ - fransk");
+        Controller.opretFad(1, 130, "A", null);
+        Fad sherry = Controller.opretFad(2, 130, "B", "Sherry");
 
         assertTrue(Controller.findFadeEfterTidligereIndhold("sherry").contains(sherry));
     }
@@ -345,59 +343,57 @@ class ControllerTest {
     //Blanding og whisky
     @Test
     void tilføjTomtFadTilBlandingAfvises() {
-        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry", "Egetræ - spansk");
-        Blanding b = Controller.opretBlanding(1, LocalDate.of(2026, 11, 1), "A", 500, 52.2);
+        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry");
+        Blanding b = Controller.opretBlanding(1, LocalDate.of(2026, 11, 1), "A", 50, 52.2, "Dal", "Super lækkert");
 
-        assertThrows(IllegalArgumentException.class, () -> Controller.tilføjFadTilBlanding(b, fad));
+        assertThrows(IllegalArgumentException.class, () -> Controller.tilføjFadTilBlanding(b, fad, 10));
     }
 
     @Test
     void opretWhiskyMedTomBlandingAfvises() {
-        Blanding b = Controller.opretBlanding(1, LocalDate.of(2026, 11, 1), "A", 500, 52.2);
+        Blanding b = Controller.opretBlanding(1, LocalDate.of(2026, 11, 1), "A", 52.2, 0, null, "");
         assertThrows(IllegalArgumentException.class, () ->
-                Controller.opretWhisky(1, "A", 52.2, 0, "", "", b));
+                Controller.opretWhisky(b, LocalDate.of(2026, 11, 1), 1, 0.7));
     }
 
     @Test
     void whiskyUdenBlandingAfvises() {
         assertThrows(IllegalArgumentException.class, () ->
-                Controller.opretWhisky(1, "A", 48, 0, "", "", null));
+                Controller.opretWhisky(null, LocalDate.of(2026, 11, 1), 1, 0.7));
     }
 
     @Test
-    void whiskyMedNegativtVandAfvises() {
-        Blanding b = Controller.opretBlanding(1, LocalDate.of(2026, 11, 1), "A", 500, 52.2);
+    void blandingMedNegativtVandAfvises() {
         assertThrows(IllegalArgumentException.class, () ->
-                Controller.opretWhisky(1, "A", 48, -1, "Dal", "", b));
+                Controller.opretBlanding(1, LocalDate.of(2026, 11, 1), "A", 48, -1, "Dal", ""));
     }
 
     @Test
-    void whiskyMedVandUdenKildeAfvises() {
-        Blanding b = Controller.opretBlanding(1, LocalDate.of(2026, 11, 1), "A", 500, 52.2);
+    void blandingMedVandUdenKildeAfvises() {
         assertThrows(IllegalArgumentException.class, () ->
-                Controller.opretWhisky(1, "A", 48, 5, " ", "", b));
+                Controller.opretBlanding(1, LocalDate.of(2026, 11, 1), "A", 48, 5, " ", ""));
     }
 
     //Historik
     @Test
     void visWhiskyHistorik() {
-        Lager lager = Controller.opretLager(1, "Sall", 100);
+        Lager lager = Controller.opretLager(1, "Sall");
         Controller.opretReol(lager, 3, 2, 1);
-        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry", "Egetræ - spansk");
+        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry");
         Controller.placerFad(fad, lager, 3, 2, 1);
         Destillering d = Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
                 LocalDate.of(2021, 2, 22), 400, 68.5, "", "", maltBatch, medarbejder);
         Controller.registrerPåfyldning(1, LocalDate.of(2021, 2, 28), 100, 63, fad, d);
-        Blanding b = Controller.opretBlanding(1, LocalDate.of(2026, 11, 1), "Første udgivelse", 500, 52.2);
-        Controller.tilføjFadTilBlanding(b, fad);
-        Controller.opretWhisky(1, "Første udgivelse", 52.2, 5, "Begravet dal under destilleriet",
-                "Første whisky fra Sall", b);
+        Blanding b = Controller.opretBlanding(1, LocalDate.of(2026, 11, 1), "Første udgivelse", 52.2,
+                20, "Begravet dal under destilleriet", "Første whisky fra Sall");
+        Controller.tilføjFadTilBlanding(b, fad, 100);
+        Controller.opretWhisky(b, LocalDate.of(2026, 11, 1), 5, 0.7);
 
         String historik = Controller.visWhiskyHistorik(1);
 
         assertTrue(historik.contains("Første udgivelse"));
         assertTrue(historik.contains("Begravet dal under destilleriet"));
-        assertTrue(historik.contains("Fad #65"));
+        assertTrue(historik.contains("fad #65"));
         assertTrue(historik.contains("reol 3, hylde 2, plads 1"));
         assertTrue(historik.contains("Snævar"));
         assertTrue(historik.contains("Stadsgård"));
@@ -411,31 +407,31 @@ class ControllerTest {
     //Treårsreglen
     @Test
     void fadPåPræcisTreÅrKanBrugesIBlanding() {
-        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry", "Egetræ - spansk");
+        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry");
         Destillering d = Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
                 LocalDate.of(2021, 2, 22), 400, 68.5, "", "", maltBatch, medarbejder);
         Controller.registrerPåfyldning(1, LocalDate.of(2023, 11, 1), 100, 63, fad, d);
-        Blanding b = Controller.opretBlanding(1, LocalDate.of(2026, 11, 1), "A", 500, 52.2);
+        Blanding b = Controller.opretBlanding(1, LocalDate.of(2026, 11, 1), "A", 52.2, 0, null, "");
 
-        Controller.tilføjFadTilBlanding(b, fad);
+        Controller.tilføjFadTilBlanding(b, fad, 100);
 
         assertTrue(b.getFadList().contains(fad));
     }
 
     @Test
     void fadEnDagUnderTreÅrAfvises() {
-        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry", "Egetræ - spansk");
+        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry");
         Destillering d = Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
                 LocalDate.of(2021, 2, 22), 400, 68.5, "", "", maltBatch, medarbejder);
         Controller.registrerPåfyldning(1, LocalDate.of(2023, 11, 2), 100, 63, fad, d);
-        Blanding b = Controller.opretBlanding(1, LocalDate.of(2026, 11, 1), "A", 500, 52.2);
+        Blanding b = Controller.opretBlanding(1, LocalDate.of(2026, 11, 1), "A", 52.2, 0, null, "");
 
-        assertThrows(IllegalArgumentException.class, () -> Controller.tilføjFadTilBlanding(b, fad));
+        assertThrows(IllegalArgumentException.class, () -> Controller.tilføjFadTilBlanding(b, fad, 100));
     }
 
     @Test
     void senestePåfyldningAfgørOmFadetErKlar() {
-        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry", "Egetræ - spansk");
+        Fad fad = Controller.opretFad(65, 130, "Casknolia", "Sherry");
         Destillering d = Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
                 LocalDate.of(2021, 2, 22), 400, 68.5, "", "", maltBatch, medarbejder);
         Controller.registrerPåfyldning(1, LocalDate.of(2021, 3, 1), 50, 63, fad, d); // gammel
@@ -448,8 +444,8 @@ class ControllerTest {
     void findFadeKlarTilTapning() {
         Destillering d = Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
                 LocalDate.of(2021, 2, 22), 400, 68.5, "", "", maltBatch, medarbejder);
-        Fad gammelt = Controller.opretFad(1, 130, "A", "Sherry", "Egetræ - spansk");
-        Fad nyt = Controller.opretFad(2, 130, "B", "Bourbon", "Egetræ - fransk");
+        Fad gammelt = Controller.opretFad(1, 130, "A", "Sherry");
+        Fad nyt = Controller.opretFad(2, 130, "B", "Bourbon");
         Controller.registrerPåfyldning(1, LocalDate.of(2021, 3, 1), 100, 63, gammelt, d);
         Controller.registrerPåfyldning(2, LocalDate.now(), 100, 63, nyt, d);
 
