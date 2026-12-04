@@ -123,7 +123,7 @@ public class OpretLagerPane extends GridPane {
             return;
         }
 
-        Lager lager = Controller.opretLager(lagerID, adresse);
+        Lager lager = Controller.opretLager( adresse);
 
         for (int i = 1; i <= reol; i++) {
             Controller.opretReol(lager, i, hylde, plads);

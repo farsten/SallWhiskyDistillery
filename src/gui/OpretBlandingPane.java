@@ -259,7 +259,7 @@ public class OpretBlandingPane extends GridPane {
 
         try {
             Blanding blanding = Controller.opretBlanding(
-                    blandingID, dato, navn, alkoProcent,
+                     dato, navn, alkoProcent,
                     vandLiter, vandkilde, beskrivelse);
 
             for (Fad fad : valgteFade.keySet()) {

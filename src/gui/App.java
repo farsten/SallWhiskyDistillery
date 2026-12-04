@@ -19,8 +19,8 @@ public class App {
 //
         Lager lager = Controller.opretLager( "Sall");
         Controller.opretReol(lager, 3, 2, 2);
-        Fad fad = Controller.opretFad(65, "Casknolia", "Sherry");
-        Fad fad1 = Controller.opretFad(66, "Casknolia", "Bourbon");
+        Fad fad = Controller.opretFad(100, "Casknolia", "Sherry");
+        Fad fad1 = Controller.opretFad(100, "Casknolia", "Bourbon");
         Controller.placerFad(fad, lager, 3, 2, 1);
         Controller.placerFad(fad1, lager, 3, 2, 2);
 //

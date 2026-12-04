@@ -85,7 +85,7 @@ public class RegistrérMarkPane extends GridPane {
             return;
 
         }
-        Controller.opretMark(markID, markNavn);
+        Controller.opretMark( markNavn);
         updateMarkListView();
 
         txfMarkNavn.clear();

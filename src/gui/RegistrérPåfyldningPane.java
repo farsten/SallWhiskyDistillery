@@ -152,7 +152,7 @@ public class RegistrérPåfyldningPane extends GridPane {
             alert.showAndWait();
             return;
         }
-        Controller.registrerPåfyldning(påfyldningsID, påfyldningsdato, antalLiter, alkoProcent,  fad, destillering);
+        Controller.registrerPåfyldning( påfyldningsdato, antalLiter, alkoProcent,  fad, destillering);
         updatePåfyldningListView();
 
         txfPåfyldningsID.clear();

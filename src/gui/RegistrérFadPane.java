@@ -115,7 +115,7 @@ public class RegistrérFadPane extends GridPane {
             alert.showAndWait();
             return;
         }
-        Controller.opretFad(fadnummer, kapacitet, leverandør, tidligereIndhold);
+        Controller.opretFad( kapacitet, leverandør, tidligereIndhold);
         updateFadListView();
 
         txfFadnummer.clear();

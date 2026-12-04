@@ -110,7 +110,7 @@ public class RegistrérMaltPane extends GridPane {
             return;
 
         }
-        Controller.opretMaltBatch(batchID, kornsort, høstDato, mark);
+        Controller.opretMaltBatch( kornsort, høstDato, mark);
         updateRegistreredeBatches();
 
         txfBatchID.clear();
