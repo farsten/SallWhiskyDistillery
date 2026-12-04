@@ -344,13 +344,13 @@ public class Controller {
                 Destillering d = påfyldning.getDestillering();
                 MaltBatch batch = d.getMaltBatch();
 
-                historik += "    " + påfyldning.getLiter() + " liter påfyldt " + påfyldning.getDato()
+                historik += "- " + påfyldning.getLiter() + " liter påfyldt " + påfyldning.getDato()
                         + " fra NM " + d.getNewMakeNr() + "\n";
-                historik += "    Destilleret af " + d.getMedarbejder().getNavn()
+                historik += "- Destilleret af " + d.getMedarbejder().getNavn()
                         + " af " + batch.getKornsort()
                         + " fra marken " + batch.getMark().getNavn() + "\n";
                 if (d.getRygemateriale() != null) {
-                    historik += "    Røget med " + d.getRygemateriale() + "\n";
+                    historik += "- Røget med " + d.getRygemateriale() + "\n";
                 }
             }
         }
