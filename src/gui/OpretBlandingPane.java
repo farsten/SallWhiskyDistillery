@@ -125,7 +125,7 @@ public class OpretBlandingPane extends GridPane {
         updateFadComboBox();
     }
 
-    private void updateFadComboBox() {
+    public void updateFadComboBox() {
         cbFad1.getItems().setAll(Storage.getFade());
     }
 
@@ -190,45 +190,45 @@ public class OpretBlandingPane extends GridPane {
         String vandkilde = txfVandKilde.getText().trim();
         String beskrivelse = txaBeskrivelse.getText().trim();
 
-        if (blandingIDTekst.isEmpty() || dato == null || navn.isEmpty() || alkoProcentTekst.isEmpty() || vandLiterTekst.isEmpty() || vandkilde.isEmpty() || beskrivelse.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        if (blandingIDTekst.isEmpty() || dato == null
+                || navn.isEmpty() || alkoProcentTekst.isEmpty()
+                || vandLiterTekst.isEmpty()) {
 
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Manglende information");
-            alert.setHeaderText("Husk at udfylde alle felter");
-            alert.setContentText("Udfyld felterne whisky-ID, dato, blanding, ml for flaske og antallet af flasker, der skal produceres");
+            alert.setHeaderText("Husk at udfylde alle obligatoriske felter");
+            alert.setContentText("Udfyld blanding-ID, dato, navn, alkoholprocent og antal liter vand");
             alert.showAndWait();
             return;
         }
+
         try {
             blandingID = Integer.parseInt(blandingIDTekst);
         } catch (NumberFormatException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
-
-            alert.setHeaderText("'Whisky-ID' skal være et tal");
-
+            alert.setHeaderText("'Blanding-ID' skal være et heltal");
             alert.showAndWait();
             return;
         }
+
         try {
             alkoProcent = Double.parseDouble(alkoProcentTekst);
         } catch (NumberFormatException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
-
             alert.setHeaderText("'Alkoholprocenten' skal være et tal");
-
             alert.showAndWait();
             return;
         }
+
         try {
             vandLiter = Double.parseDouble(vandLiterTekst);
         } catch (NumberFormatException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
-
-            alert.setHeaderText("'Antal liter' skal være et tal");
-
+            alert.setHeaderText("'Antal liter vand' skal være et tal");
             alert.showAndWait();
             return;
         }
+
         if (valgteFade.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setHeaderText("Ingen fade tilføjet");
@@ -236,14 +236,26 @@ public class OpretBlandingPane extends GridPane {
             alert.showAndWait();
             return;
         }
-        Blanding blanding = new Blanding(blandingID, dato, navn,
-                alkoProcent, vandLiter, vandkilde, beskrivelse);
 
-        for (Fad fad : valgteFade.keySet()) {
-            int antalLiter = valgteFade.get(fad);
+        try {
+            Blanding blanding = Controller.opretBlanding(
+                    blandingID, dato, navn, alkoProcent,
+                    vandLiter, vandkilde, beskrivelse);
 
-            Controller.tilføjFadTilBlanding(blanding, fad, antalLiter);
+            for (Fad fad : valgteFade.keySet()) {
+                int antalLiter = valgteFade.get(fad);
+
+                Controller.tilføjFadTilBlanding(blanding, fad, antalLiter);
+            }
+
+        } catch (IllegalArgumentException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setHeaderText("Blandingen kunne ikke oprettes");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
+            return;
         }
+
         txfBlandingID.clear();
         dpDato.setValue(null);
         txfNavn.clear();
@@ -256,6 +268,5 @@ public class OpretBlandingPane extends GridPane {
 
         updateTilføjedeFadeListView();
         updateSamletLiter();
-
     }
 }

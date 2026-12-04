@@ -24,8 +24,24 @@ public class ProduktionsPane extends TabPane {
 
         // INDHOLD I UNDERFANERNE
         markTab.setContent(new RegistrérMarkPane());
-        maltTab.setContent(new RegistrérMaltPane());
-        destilleringTab.setContent(new RegistrérDestilleringsPane());
+
+        RegistrérMaltPane maltPane = new RegistrérMaltPane();
+        maltTab.setContent(maltPane);
+
+        //Efter oprettelse af mark, fremgår ny mark i comboBox på maltTab
+        maltTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
+            if (isSelected) {
+                maltPane.updateVælgMarkComboBox();
+            }
+        });
+
+        RegistrérDestilleringsPane destilleringsPane = new RegistrérDestilleringsPane();
+        destilleringTab.setContent(destilleringsPane);
+        destilleringTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
+            if(isSelected) {
+                destilleringsPane.updateMaltBatchComboBox();
+            }
+        });
 
         // STYLING
         farverPåTabs(markTab);

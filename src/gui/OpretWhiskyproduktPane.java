@@ -99,9 +99,8 @@ public class OpretWhiskyproduktPane extends GridPane {
 
     }
 
-    private void updateBlandingComboBox() {
+    public void updateBlandingComboBox() {
         cbBlanding.getItems().setAll(Storage.getBlandinger());
-
     }
 
     public void producerWhiskyAction() {

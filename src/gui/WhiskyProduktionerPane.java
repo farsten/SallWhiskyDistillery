@@ -5,30 +5,47 @@ import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 
 public class WhiskyProduktionerPane extends TabPane {
+    OpretBlandingPane opretBlandingPane;
     public WhiskyProduktionerPane(){
         initContent();
     }
     private void initContent(){
         //underfaner
-        Tab opretBlanding = new Tab("Opret blanding");
+        Tab opretBlandingTab = new Tab("Opret blanding");
         Tab opretWhiskyTab = new Tab("Opret whiskyprodukt");
 
 
-        getTabs().addAll(opretBlanding, opretWhiskyTab);
+        getTabs().addAll(opretBlandingTab, opretWhiskyTab);
         setTabClosingPolicy(TabClosingPolicy.UNAVAILABLE);
 
-        getSelectionModel().select(opretBlanding);
+        getSelectionModel().select(opretBlandingTab);
 
         //Indhold i underfanerne
-        opretBlanding.setContent(new OpretBlandingPane());
-        opretWhiskyTab.setContent(new OpretWhiskyproduktPane());
+        opretBlandingPane = new OpretBlandingPane();
+        opretBlandingTab.setContent(opretBlandingPane);
+        opretBlandingTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
+            if (isSelected) {
+                opretBlandingPane.updateFadComboBox();
+            }
+        });
+        OpretWhiskyproduktPane opretWhiskyproduktPane = new OpretWhiskyproduktPane();
+        opretWhiskyTab.setContent(opretWhiskyproduktPane);
+        opretWhiskyTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
+            if (isSelected) {
+                IO.println("Whiskyfanen er valgt");
+                opretWhiskyproduktPane.updateBlandingComboBox();
+            }
+        });
 
 
         //Styling
-        farverPåTabs(opretBlanding);
+        farverPåTabs(opretBlandingTab);
         farverPåTabs(opretWhiskyTab);
 
 
+    }
+    public void updateOpretBlandingPane() {
+        opretBlandingPane.updateFadComboBox();
     }
     private void farverPåTabs(Tab tab) {
 

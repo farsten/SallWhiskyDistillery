@@ -77,7 +77,7 @@ public class RegistrérMaltPane extends GridPane {
         lvwBatches.getItems().setAll(Storage.getMaltBatch());
     }
 
-    private void updateVælgMarkComboBox() {
+    public void updateVælgMarkComboBox() {
         cbMarker.getItems().setAll(Storage.getMarker());
     }
 
@@ -111,6 +111,11 @@ public class RegistrérMaltPane extends GridPane {
         }
         Controller.opretMaltBatch(batchID, kornsort, høstDato, mark);
         updateRegistreredeBatches();
+
+        txfBatchID.clear();
+        dpHøstDato.setValue(null);
+        cbMarker.setValue(null);
+        txfKornsort.clear();
 
     }
 

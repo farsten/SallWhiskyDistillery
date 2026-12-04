@@ -84,16 +84,20 @@ public class RegistrérPåfyldningPane extends GridPane {
     }
 
     private void updatePåfyldningListView() {
-        //der er ikke .getPåfyldninger i storage, så kan ikke lave et listview over disse
         lvwRegisteredePåfyldninger.getItems().setAll(Storage.getPåfyldninger());
     }
 
-    private void updateDestilleringComboBox() {
+    public void updateDestilleringComboBox() {
         cbDestillering.getItems().setAll(Storage.getDestilleringer());
     }
 
-    private void updateFadComboBox() {
+    public void updateFadComboBox() {
         cbFad.getItems().setAll(Storage.getFade());
+    }
+
+    public void updateAlleComboBoxes(){
+        updateFadComboBox();
+        updateDestilleringComboBox();
     }
 
     public void registrérPåfyldningAction() {
