@@ -299,32 +299,32 @@ public class Controller {
             historik += "Beskrivelse: " + blanding.getBeskrivelse() + "\n";
         }
 
-        historik += "\nBlanding: " + blanding.getDato() + ", " + blanding.getLiter() + " liter fra fade\n";
+        historik += "\n- Blanding: " + blanding.getDato() + ", " + blanding.getLiter() + " liter fra fade\n";
         if (blanding.getVandLiter() > 0) {
-            historik += "Fortyndet med " + blanding.getVandLiter() + " liter vand fra "
+            historik += "- Fortyndet med " + blanding.getVandLiter() + " liter vand fra "
                     + blanding.getVandKilde() + "\n";
         } else {
-            historik += "Ikke fortyndet (cask strength)\n";
+            historik += "- Ikke fortyndet (cask strength)\n";
         }
-        historik += "Type: " + blanding.getType() + " (fra " + blanding.getFadList().size() + " fad)\n";
+        historik += "- Type: " + blanding.getType() + " (fra " + blanding.getFadList().size() + " fad)\n";
 
         for (Fad fad : blanding.getFadList()) {
-            historik += "  " + blanding.getLiterFraFad(fad) + " liter fra fad #" + fad.getFadId()
+            historik += "- " + blanding.getLiterFraFad(fad) + " liter fra fad #" + fad.getFadId()
                     + ", tidligere " + fad.getTidligereIndhold()
                     + ", fra " + fad.getLeverandør() + "\n";
-            historik += "  Placering: " + fad.getPlacering() + "\n";
+            historik += "- Placering: " + fad.getPlacering() + "\n";
 
             for (Påfyldning påfyldning : fad.getPåfyldninger()) {
                 Destillering d = påfyldning.getDestillering();
                 MaltBatch batch = d.getMaltBatch();
 
-                historik += "    " + påfyldning.getLiter() + " liter påfyldt " + påfyldning.getDato()
-                        + " fra NM " + d.getNewMakeNr() + "\n";
-                historik += "    Destilleret af " + d.getMedarbejder().getNavn()
+                historik += "- " + påfyldning.getLiter() + " liter påfyldt " + påfyldning.getDato()
+                        + " fra NewMakeNr " + d.getNewMakeNr() + "\n";
+                historik += "- Destilleret af " + d.getMedarbejder().getNavn()
                         + " af " + batch.getKornsort()
                         + " fra marken " + batch.getMark().getNavn() + "\n";
                 if (d.getRygemateriale() != null) {
-                    historik += "    Røget med " + d.getRygemateriale() + "\n";
+                    historik += "- Røget med " + d.getRygemateriale() + "\n";
                 }
             }
         }
