@@ -32,7 +32,6 @@ public class WhiskyProduktionerPane extends TabPane {
         opretWhiskyTab.setContent(opretWhiskyproduktPane);
         opretWhiskyTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
             if (isSelected) {
-                IO.println("Whiskyfanen er valgt");
                 opretWhiskyproduktPane.updateBlandingComboBox();
             }
         });

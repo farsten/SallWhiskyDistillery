@@ -62,6 +62,7 @@ public class RegistrérMaltPane extends GridPane {
         add(btnRegistrérMalt, 4, 6);
 
         Label lblRegistreredeBatches = new Label("Registrerede maltbatches");
+        lblRegistreredeBatches.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
         add(lblRegistreredeBatches, 6, 0);
         add(lvwBatches, 6, 1, 4, 6);
         lvwBatches.setPrefSize(300,300);

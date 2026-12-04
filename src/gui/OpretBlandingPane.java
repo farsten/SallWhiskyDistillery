@@ -68,7 +68,7 @@ public class OpretBlandingPane extends GridPane {
         add(lblFade, 6, 1);
         add(lblLiterPrFad, 6, 3, 2, 1);
         add(lblValgteFade, 6, 5);
-        add(lblSamletLiter, 6, 9);
+        add(lblSamletLiter, 6, 11);
 
 
         // TextFields, DatePicker og TextArea for blandingID, navn, dato, alkoholprocent, vandkilde, vandliter og beskrivelse
