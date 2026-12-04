@@ -13,9 +13,14 @@ public class Controller {
         if (findMark(markId) != null) {
             throw new IllegalArgumentException("Mark nr. " + markId + " findes allerede");
         }
+        if (markId < 0) {
+            throw new IllegalArgumentException("Mark nr. " + markId + " er negativt");
+        }
+
         if (navn == null || navn.isBlank()) {
             throw new IllegalArgumentException("Ugyldigt navn angivet");
         }
+
 
         Mark mark = new Mark(markId, navn.trim());
         Storage.addMark(mark);
@@ -27,6 +32,11 @@ public class Controller {
         if (findMaltBatch(batchId) != null) {
             throw new IllegalArgumentException("MaltBatch nr. " + batchId + " findes allerede");
         }
+
+        if (batchId < 0) {
+            throw new IllegalArgumentException("MaltBatch nr. " + batchId + " er negativt");
+        }
+
         if (kornsort == null || kornsort.isBlank()) {
             throw new IllegalArgumentException("Ugyldigt kornsort angivet");
         }
@@ -85,6 +95,10 @@ public class Controller {
         if (findFad(fadId) != null) {
             throw new IllegalArgumentException("Fad nr. " + fadId + " findes allerede");
         }
+        if (fadId < 0) {
+            throw new IllegalArgumentException("Fad nr. " + fadId + " er negativt");
+        }
+
         if (størrelse <= 0) {
             throw new IllegalArgumentException("Fadets størrelse skal være større end 0 liter");
         }
@@ -104,6 +118,10 @@ public class Controller {
         if (fad == null) {
             throw new IllegalArgumentException("Der skal vælges et fad");
         }
+        if (påfyldningId < 0) {
+            throw new IllegalArgumentException("Påfyldnings nr. " + påfyldningId + " er negativt");
+        }
+
         if (destillering == null) {
             throw new IllegalArgumentException("Der skal vælges en destillering");
         }
@@ -163,6 +181,9 @@ public class Controller {
                                          double vandLiter, String vandKilde, String beskrivelse) {
         if (findBlanding(blandingId) != null) {
             throw new IllegalArgumentException("Blanding nr. " + blandingId + " findes allerede");
+        }
+        if (blandingId < 0) {
+            throw new IllegalArgumentException("Blanding nr. " + blandingId + " er negativt");
         }
         if (dato == null) {
             throw new IllegalArgumentException("Vælg en dato for blandingen");
@@ -265,6 +286,10 @@ public class Controller {
         if (findLager(lagerId) != null) {
             throw new IllegalArgumentException("Lager nr. " + lagerId + " findes allerede");
         }
+        if (lagerId < 0) {
+            throw new IllegalArgumentException("Lager nr. " + lagerId + " er negativt");
+        }
+
         if (adresse == null || adresse.isBlank()) {
             throw new IllegalArgumentException("Angiv lagerets adresse");
         }
@@ -286,6 +311,10 @@ public class Controller {
         Whisky whisky = findWhisky(whiskyId);
         if (whisky == null) {
             throw new IllegalArgumentException("Whisky nr. " + whiskyId + " findes ikke");
+        }
+
+        if (whiskyId < 0) {
+            throw new IllegalArgumentException("Whisky nr. " + whiskyId + " er negativt");
         }
 
         Blanding blanding = whisky.getBlanding();
@@ -315,13 +344,13 @@ public class Controller {
                 Destillering d = påfyldning.getDestillering();
                 MaltBatch batch = d.getMaltBatch();
 
-                historik += "- " + påfyldning.getLiter() + " liter påfyldt " + påfyldning.getDato()
-                        + " fra NewMakeNr " + d.getNewMakeNr() + "\n";
-                historik += "- Destilleret af " + d.getMedarbejder().getNavn()
+                historik += "    " + påfyldning.getLiter() + " liter påfyldt " + påfyldning.getDato()
+                        + " fra NM " + d.getNewMakeNr() + "\n";
+                historik += "    Destilleret af " + d.getMedarbejder().getNavn()
                         + " af " + batch.getKornsort()
                         + " fra marken " + batch.getMark().getNavn() + "\n";
                 if (d.getRygemateriale() != null) {
-                    historik += "- Røget med " + d.getRygemateriale() + "\n";
+                    historik += "    Røget med " + d.getRygemateriale() + "\n";
                 }
             }
         }
@@ -333,6 +362,11 @@ public class Controller {
         if (findMedarbejder(medarbejderId) != null) {
             throw new IllegalArgumentException("Medarbejder nr. " + medarbejderId + " findes allerede");
         }
+
+        if (medarbejderId < 0) {
+            throw new IllegalArgumentException("Medarbejder nr. " + medarbejderId + " er negativt");
+        }
+
         if (navn == null || navn.isBlank()) {
             throw new IllegalArgumentException("Ugyldigt navn angivet");
         }

@@ -85,6 +85,6 @@ public class Lager {
 
     @Override
     public String toString() {
-        return "Lager " + lagerId + " (" + adresse + ", " + getAntalPladser() + " pladser)";
+        return "Lager " + lagerId + " (" + adresse + ", " + getAntalPladser() + " pladser), " + getLedigePladser() + " ledige pladser";
     }
 }
