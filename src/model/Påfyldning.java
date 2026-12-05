@@ -1,8 +1,9 @@
 package model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public class Påfyldning {
+public class Påfyldning implements Serializable {
     private int påfyldningId;
     private LocalDate dato;
     private double liter;

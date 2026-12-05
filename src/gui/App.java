@@ -8,34 +8,34 @@ import java.time.LocalDate;
 
 public class App {
     void main() {
-        initStorage();
+        // Testdata oprettes kun første gang, når der ikke er gemt noget
+        if (Controller.erTom()) {
+            initStorage();
+        }
         Application.launch(SystemGui.class);
     }
 
     private void initStorage() {
-        Mark mark = Controller.opretMark( "Stadsgård");
-        MaltBatch maltBatch = Controller.opretMaltBatch( "Evergreen", LocalDate.of(2020, 8, 15), mark);
-        Medarbejder medarbejder = Controller.opretMedarbejder( "Snævar");
-//
-        Lager lager = Controller.opretLager( "Sall");
+        Mark mark = Controller.opretMark("Stadsgård");
+        MaltBatch maltBatch = Controller.opretMaltBatch("Evergreen", LocalDate.of(2020, 8, 15), mark);
+        Medarbejder medarbejder = Controller.opretMedarbejder("Snævar");
+
+        Lager lager = Controller.opretLager("Sall");
         Controller.opretReol(lager, 3, 2, 2);
         Fad fad = Controller.opretFad(100, "Casknolia", "Sherry");
         Fad fad1 = Controller.opretFad(100, "Casknolia", "Bourbon");
         Controller.placerFad(fad, lager, 3, 2, 1);
         Controller.placerFad(fad1, lager, 3, 2, 2);
-//
+
         Destillering d = Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
                 LocalDate.of(2021, 2, 22), 400, 68.5, "", "", maltBatch, medarbejder);
-        Controller.registrerPåfyldning( LocalDate.of(2021, 2, 28), 100, 63, fad, d);
-        Controller.registrerPåfyldning( LocalDate.of(2021, 2, 28), 100, 63, fad1, d);
-        Blanding b = Controller.opretBlanding( LocalDate.of(2026, 11, 1), "Første udgivelse", 50, 52.2, "Begravet dal", "");
+        Controller.registrerPåfyldning(LocalDate.of(2021, 2, 28), 100, 63, fad, d);
+        Controller.registrerPåfyldning(LocalDate.of(2021, 2, 28), 100, 63, fad1, d);
+        Blanding b = Controller.opretBlanding(LocalDate.of(2026, 11, 1), "Første udgivelse", 50, 52.2, "Begravet dal", "");
         Controller.tilføjFadTilBlanding(b, fad, 100);
-        Blanding c = Controller.opretBlanding( LocalDate.of(2026, 11, 1), "Anden udgivelse", 50, 52.2, "Begravet dal", "");
+        Blanding c = Controller.opretBlanding(LocalDate.of(2026, 11, 1), "Anden udgivelse", 50, 52.2, "Begravet dal", "");
         Controller.tilføjFadTilBlanding(c, fad1, 100);
-//
+
         Controller.opretWhisky(c, LocalDate.of(2026, 11, 1), 5, 0.7);
-        IO.println(Controller.visWhiskyHistorik(1));
     }
-
-
 }

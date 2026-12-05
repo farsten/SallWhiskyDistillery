@@ -1,10 +1,11 @@
 package model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.TreeMap;
 
-public class Lager {
+public class Lager implements Serializable {
     private final int lagerId;
     private final String adresse;
 

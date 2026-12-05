@@ -62,7 +62,7 @@ public class Controller {
             throw new IllegalArgumentException("Alkoholprocent skal være mellem 0 og 100");
         }
 
-        //rygemateriale er valgfrit. Et tomt felt fra GUI'en gemmes som null (= ikke røget)
+        //rygemateriale er valgfrit. Et tomt felt fra GUI'en gemmes som null = ikke røget
         if (rygemateriale != null && rygemateriale.isBlank()) {
             rygemateriale = null;
         }
@@ -75,7 +75,6 @@ public class Controller {
 
     //UC4: Registrér fad
     public static Fad opretFad(int størrelse, String leverandør, String tidligereIndhold) {
-
         if (størrelse <= 0) {
             throw new IllegalArgumentException("Fadets størrelse skal være større end 0 liter");
         }
@@ -95,11 +94,9 @@ public class Controller {
         if (fad == null) {
             throw new IllegalArgumentException("Der skal vælges et fad");
         }
-
         if (destillering == null) {
             throw new IllegalArgumentException("Der skal vælges en destillering");
         }
-
         if (liter <= 0) {
             throw new IllegalArgumentException("Liter kan ikke være 0 eller under");
         }
@@ -128,7 +125,7 @@ public class Controller {
 
         Påfyldning påfyldning = new Påfyldning(næstePåfyldningId(), dato, fad, liter, alkoholprocent, destillering);
         fad.addPåfyldning(påfyldning);
-        Storage.addPåfyldning(påfyldning);
+        Storage.addPåfyldning(påfyldning); //gemmer også fadets nye påfyldning
         return påfyldning;
     }
 
@@ -146,6 +143,7 @@ public class Controller {
             throw new IllegalArgumentException("Reol " + reol + ", hylde " + hylde + ", plads " + plads + " findes ikke");
         }
         fad.setLagerplacering(placering); //Fad afviser selv en optaget plads
+        Storage.gem(); //placeringen ændrer eksisterende objekter, så der gemmes her
     }
 
     //UC7: Opret blanding og tap whisky
@@ -207,6 +205,7 @@ public class Controller {
         }
 
         blanding.addFad(fad, liter);
+        Storage.gem(); //blandingen findes allerede i storage, så ændringen gemmes her
     }
 
     //Tapper et antal flasker fra blandingen. Blandingen består med det, der er tilbage.
@@ -263,6 +262,7 @@ public class Controller {
             throw new IllegalArgumentException("Der skal vælges et lager");
         }
         lager.opretReol(reol, antalHylder, pladserPrHylde);
+        Storage.gem(); //lageret findes allerede i storage, så de nye pladser gemmes her
     }
 
     //UC8: Vis whiskyhistorik
@@ -323,6 +323,12 @@ public class Controller {
         return medarbejder;
     }
 
+    //Data
+    // true hvis der ikke er gemt noget endnu (bruges til at oprette testdata ved første opstart)
+    public static boolean erTom() {
+        return Storage.erTom();
+    }
+
     //Beregninger
     //Hvor mange liter der er tilbage af en destillering, som endnu ikke er hældt på fad
     public static double beregnResterendeLiter(Destillering destillering) {
@@ -364,7 +370,7 @@ public class Controller {
         return tappet;
     }
 
-    //Næste ledige New Make-nummer
+    //Næste ledige id'er: højeste eksisterende + 1
     public static int næsteNewMakeNr() {
         int højeste = 0;
         for (Destillering d : Storage.getDestilleringer()) {
@@ -375,7 +381,6 @@ public class Controller {
         return højeste + 1;
     }
 
-    //MARK id
     public static int næsteMarkId() {
         int højeste = 0;
         for (Mark mark : Storage.getMarker()) {
@@ -386,7 +391,7 @@ public class Controller {
         return højeste + 1;
     }
 
-    //Næste ledige whisky-nummer (unikt på tværs af alle blandinger)
+    //unikt på tværs af alle blandinger
     public static int næsteWhiskyId() {
         int højeste = 0;
         for (Whisky whisky : Storage.getWhiskyer()) {
@@ -397,10 +402,9 @@ public class Controller {
         return højeste + 1;
     }
 
-    //BatchId
     public static int næsteBatchId() {
         int højeste = 0;
-        for (MaltBatch batch: Storage.getMaltBatch()) {
+        for (MaltBatch batch : Storage.getMaltBatch()) {
             if (batch.getBatchId() > højeste) {
                 højeste = batch.getBatchId();
             }
@@ -408,51 +412,49 @@ public class Controller {
         return højeste + 1;
     }
 
-    //FadId
     public static int næsteFadId() {
         int højeste = 0;
-        for (Fad fad: Storage.getFade()) {
+        for (Fad fad : Storage.getFade()) {
             if (fad.getFadId() > højeste) {
                 højeste = fad.getFadId();
             }
         }
         return højeste + 1;
     }
-    //PåfyldningID
+
     public static int næstePåfyldningId() {
         int højeste = 0;
-        for (Påfyldning påfyldning: Storage.getPåfyldninger()) {
+        for (Påfyldning påfyldning : Storage.getPåfyldninger()) {
             if (påfyldning.getPåfyldningId() > højeste) {
                 højeste = påfyldning.getPåfyldningId();
             }
         }
         return højeste + 1;
     }
-    //LagerID
+
     public static int næsteLagerId() {
         int højeste = 0;
-        for (Lager lager: Storage.getLagre()) {
+        for (Lager lager : Storage.getLagre()) {
             if (lager.getLagerId() > højeste) {
-                højeste = lager.getLagerId() ;
+                højeste = lager.getLagerId();
             }
         }
         return højeste + 1;
     }
 
-    //BlandingId
     public static int næsteBlandingId() {
         int højeste = 0;
-        for (Blanding blanding: Storage.getBlandinger()) {
+        for (Blanding blanding : Storage.getBlandinger()) {
             if (blanding.getBlandingId() > højeste) {
                 højeste = blanding.getBlandingId();
             }
         }
         return højeste + 1;
     }
-    //BlandingId
+
     public static int næsteMedarbejderId() {
         int højeste = 0;
-        for (Medarbejder medarbejder: Storage.getMedarbejdere()) {
+        for (Medarbejder medarbejder : Storage.getMedarbejdere()) {
             if (medarbejder.getMedarbejderId() > højeste) {
                 højeste = medarbejder.getMedarbejderId();
             }
@@ -495,7 +497,7 @@ public class Controller {
         return resultat;
     }
 
-    //Alle flasker der er tappet fra en blanding
+    //Alle flasker, der er tappet fra en blanding
     public static ArrayList<Whisky> findWhiskyerIBlanding(Blanding blanding) {
         if (blanding == null) {
             throw new IllegalArgumentException("Der skal vælges en blanding");
@@ -515,6 +517,17 @@ public class Controller {
             throw new IllegalArgumentException("Ugyldigt lager");
         }
         return new ArrayList<>(lager.getLedigePladser());
+    }
+
+    //Alle pladser, der er optaget af et fad
+    public static ArrayList<Lagerplacering> findOptagnePladser() {
+        ArrayList<Lagerplacering> optagne = new ArrayList<>();
+        for (Fad fad : Storage.getFade()) {
+            if (fad.getLagerplacering() != null) {
+                optagne.add(fad.getLagerplacering());
+            }
+        }
+        return optagne;
     }
 
     //Find metoder

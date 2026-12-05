@@ -1,9 +1,10 @@
 package model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-public class Fad {
+public class Fad implements Serializable {
     private final int fadId;
     private final double størrelse; // fadets maksimale indhold i liter
     private final String leverandør;

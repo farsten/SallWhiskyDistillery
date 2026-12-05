@@ -45,6 +45,7 @@ public class RegistrérFadplaceringPane extends GridPane {
         add(lblHylde, 1, 5);
         add(lblPlads, 0, 7);
         add(lblRegistreredePlaceringer, 5, 0);
+
         //ComboBoxes og tekstfelter for fad, lager, reol, hylde og plads
         cbFad = new ComboBox<>();
         cbLager = new ComboBox<>();
@@ -62,9 +63,7 @@ public class RegistrérFadplaceringPane extends GridPane {
         Button btnRegistrér = new Button("Registrér");
         add(btnRegistrér, 3, 9);
         btnRegistrér.setOnAction(event -> registrérFadplaceringAction());
-        updateFadComboBox();
-        updateLagerComboBox();
-        updateFadplaceringListView();
+        updateAlleComboBoxes();
     }
 
     public void updateFadComboBox() {
@@ -75,13 +74,14 @@ public class RegistrérFadplaceringPane extends GridPane {
         cbLager.getItems().setAll(Storage.getLagre());
     }
 
-    public void updateAlleComboBoxes(){
+    public void updateAlleComboBoxes() {
         updateLagerComboBox();
         updateFadComboBox();
+        updateFadplaceringListView();
     }
-    private void updateFadplaceringListView(){
-        lvwLagerplaceringer.getItems().setAll(Storage.getPlacering());
 
+    private void updateFadplaceringListView() {
+        lvwLagerplaceringer.getItems().setAll(Controller.findOptagnePladser());
     }
 
     public void registrérFadplaceringAction() {
@@ -96,7 +96,6 @@ public class RegistrérFadplaceringPane extends GridPane {
 
         if (fad == null || lager == null || reolTekst.isEmpty() || hyldeTekst.isEmpty() || pladsTekst.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
-
             alert.setTitle("Manglende information");
             alert.setHeaderText("Husk at udfylde alle felter");
             alert.setContentText("Udfyld felterne vælg fad, vælg lager, reol, hylde og plads");
@@ -107,9 +106,7 @@ public class RegistrérFadplaceringPane extends GridPane {
             reol = Integer.parseInt(reolTekst);
         } catch (NumberFormatException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
-
             alert.setHeaderText("'Reol' skal være et tal");
-
             alert.showAndWait();
             return;
         }
@@ -117,9 +114,7 @@ public class RegistrérFadplaceringPane extends GridPane {
             hylde = Integer.parseInt(hyldeTekst);
         } catch (NumberFormatException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
-
             alert.setHeaderText("'Hylde' skal være et tal");
-
             alert.showAndWait();
             return;
         }
@@ -127,14 +122,24 @@ public class RegistrérFadplaceringPane extends GridPane {
             plads = Integer.parseInt(pladsTekst);
         } catch (NumberFormatException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
-
             alert.setHeaderText("'Plads' skal være et tal");
-
             alert.showAndWait();
             return;
         }
-        Controller.placerFad(fad, lager, reol, hylde, plads);
-        updateFadplaceringListView();
 
+        try {
+            Controller.placerFad(fad, lager, reol, hylde, plads);
+        } catch (IllegalArgumentException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setHeaderText("Fadet kunne ikke placeres");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
+            return;
+        }
+
+        updateFadplaceringListView();
+        txfReol.clear();
+        txfHylde.clear();
+        txfPlads.clear();
     }
 }

@@ -1,5 +1,6 @@
 package model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -7,7 +8,7 @@ import java.util.Map;
 
 //En sammenhældning af indhold fra ét eller flere fade, evt. fortyndet med vand.
 //indeholder det, der er fælles for alle de flasker (whisky), der tappes fra den.
-public class Blanding {
+public class Blanding implements Serializable {
     private final int blandingId;
     private final LocalDate dato;
     private final String navn;

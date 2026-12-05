@@ -20,7 +20,7 @@ class ControllerTest {
 
     @BeforeEach
     void setUp() {
-        Storage.ryd();
+        Storage.ryd(); // rydder og slår saving til fil fra, så testene ikke rører storage.ser
         mark = Controller.opretMark("Stadsgård");  // mark nr. 1
         Controller.opretFad(200, "L", "Vin");  // fad nr. 1 (tomt)
         maltBatch = Controller.opretMaltBatch("Evergreen", LocalDate.of(2020, 8, 15), mark);
@@ -816,6 +816,59 @@ class ControllerTest {
 
         assertEquals("Ugyldigt lager",
                 exception.getMessage());
+    }
+
+    //findOptagnePladser()
+
+    @Test
+    void findOptagnePladser_TC1() {
+        ArrayList<Lagerplacering> resultat = Controller.findOptagnePladser();
+
+        assertTrue(resultat.isEmpty());
+    }
+
+    @Test
+    void findOptagnePladser_TC2() {
+        Lager lager = Controller.opretLager("Sall");
+        Controller.opretReol(lager, 1, 1, 3);
+        Controller.placerFad(Controller.findFad(1), lager, 1, 1, 2);
+
+        ArrayList<Lagerplacering> resultat = Controller.findOptagnePladser();
+
+        assertEquals(1, resultat.size());
+        assertSame(lager.findLagerplacering(1, 1, 2), resultat.get(0));
+    }
+
+    @Test
+    void findOptagnePladser_TC3() {
+        Lager lager = Controller.opretLager("Sall");
+        Controller.opretReol(lager, 1, 1, 3);
+        Fad fad = Controller.findFad(1);
+        Controller.placerFad(fad, lager, 1, 1, 1);
+
+        Controller.placerFad(fad, lager, 1, 1, 3);
+        ArrayList<Lagerplacering> resultat = Controller.findOptagnePladser();
+
+        assertEquals(1, resultat.size());
+        assertSame(lager.findLagerplacering(1, 1, 3), resultat.get(0));
+    }
+
+    //erTom()
+
+    @Test
+    void erTom_TC1() {
+        boolean resultat = Controller.erTom();
+
+        assertFalse(resultat);
+    }
+
+    @Test
+    void erTom_TC2() {
+        Storage.ryd();
+
+        boolean resultat = Controller.erTom();
+
+        assertTrue(resultat);
     }
 
     //findFadeEfterTidligereIndhold()

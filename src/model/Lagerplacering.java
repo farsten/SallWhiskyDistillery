@@ -1,6 +1,8 @@
 package model;
 
-public class Lagerplacering {
+import java.io.Serializable;
+
+public class Lagerplacering implements Serializable {
     private final int reol;
     private final int hylde;
     private final int plads;

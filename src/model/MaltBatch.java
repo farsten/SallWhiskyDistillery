@@ -1,8 +1,9 @@
 package model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public class MaltBatch {
+public class MaltBatch implements Serializable {
     private int batchId;
     private String kornsort;
     private LocalDate høstDato;
