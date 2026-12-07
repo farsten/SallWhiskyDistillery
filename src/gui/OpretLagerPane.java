@@ -31,25 +31,22 @@ public class OpretLagerPane extends GridPane {
         lblOpretLager.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         //Labels for lagerID, Adresse, antal reoler, antal hylder pr. reol og antal pladser pr hylder
-        Label lblLagerID = new Label("Lager-ID");
         Label lblAdresse = new Label("Adresse");
         Label lblReoler = new Label("Antal reoler på lageret");
         Label lblHylderPrReol = new Label("Antal hylder pr reol");
         Label lblPladserPrHylde = new Label("Antal pladser pr hylde");
-        add(lblLagerID, 0, 1);
-        add(lblAdresse, 2, 1);
+        add(lblAdresse, 0, 1);
         add(lblReoler, 0, 3);
         add(lblHylderPrReol, 2, 3);
         add(lblPladserPrHylde, 0, 5);
 
         //TextFields for ovenstående
-        txfLagerID = new TextField();
         txfAdresse = new TextField();
         txfReoler = new TextField();
         txfHylder = new TextField();
         txfPladser = new TextField();
-        add(txfLagerID, 0, 2);
-        add(txfAdresse, 2, 2);
+
+        add(txfAdresse, 0, 2,3,1);
         add(txfReoler, 0, 4);
         add(txfHylder, 2, 4);
         add(txfPladser, 0, 6);
@@ -61,9 +58,10 @@ public class OpretLagerPane extends GridPane {
 
         //Label og ListView over allerede oprettede lagre
         Label lblOprettedeLagre = new Label("Oprettede lagre");
-        add(lblOprettedeLagre, 5, 1);
+        lblOprettedeLagre.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
+        add(lblOprettedeLagre, 5, 0);
         lvwLagre = new ListView<>();
-        add(lvwLagre, 5, 2, 4, 6);
+        add(lvwLagre, 5, 1, 4, 10);
         lvwLagre.setPrefSize(500, 300);
         updateListViewLagre();
     }
@@ -73,28 +71,19 @@ public class OpretLagerPane extends GridPane {
     }
 
     public void opretAction() {
-        String lagerIDTekst = txfLagerID.getText().trim();
         String adresse = txfAdresse.getText().trim();
         String reolTekst = txfReoler.getText().trim();
         String hyldeTekst = txfHylder.getText().trim();
         String pladsTekst = txfPladser.getText().trim();
-        int lagerID;
+
         int reol;
         int hylde;
         int plads;
 
-        if (lagerIDTekst.isEmpty() || adresse.isEmpty() || reolTekst.isEmpty() || hyldeTekst.isEmpty() || pladsTekst.isEmpty()) {
+        if (adresse.isEmpty() || reolTekst.isEmpty() || hyldeTekst.isEmpty() || pladsTekst.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setHeaderText("Husk at udfylde alle felter");
             alert.setContentText("Udfyld felterne fad og antal liter");
-            alert.showAndWait();
-            return;
-        }
-        try {
-            lagerID = Integer.parseInt(lagerIDTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("'Lager-ID' skal være et tal");
             alert.showAndWait();
             return;
         }
@@ -123,10 +112,15 @@ public class OpretLagerPane extends GridPane {
             return;
         }
 
-        Lager lager = Controller.opretLager( adresse);
+        try {
+            Lager lager = Controller.opretLager(adresse);
 
-        for (int i = 1; i <= reol; i++) {
-            Controller.opretReol(lager, i, hylde, plads);
+            for (int i = 1; i <= reol; i++) {
+                Controller.opretReol(lager, i, hylde, plads);
+            }
+        } catch (IllegalArgumentException e) {
+            GuiAlert.visFejl("Lager kunne ikke oprettes", e.getMessage());
+            return;
         }
 
         updateListViewLagre();

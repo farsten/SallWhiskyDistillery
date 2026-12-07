@@ -41,7 +41,6 @@ public class RegistrérPåfyldningPane extends GridPane {
 
         //Labels for destillering, påfyldningsID, fad, påfyldningsdato, antal liter og alkoholprocent samt registrerede påfyldninger
         Label lblDestillering = new Label("Destillering (New Make)");
-        Label lblPåfyldningsID = new Label ("PåfyldningsID");
         Label lblFad = new Label("Fad");
         Label lblPåfyldningsdato = new Label("Påfyldningsdato");
         Label lblAntalLiter = new Label("Antal liter");
@@ -49,7 +48,6 @@ public class RegistrérPåfyldningPane extends GridPane {
         Label lblRegistreredePåfyldnigner = new Label("Registrerede påfyldninger");
         lblRegistreredePåfyldnigner.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
         add(lblDestillering, 0, 3);
-        add(lblPåfyldningsID,1,3);
         add(lblFad, 0, 5);
         add(lblPåfyldningsdato, 1, 7);
         add(lblAntalLiter, 0, 7);
@@ -58,25 +56,25 @@ public class RegistrérPåfyldningPane extends GridPane {
 
         //Textfelter, ComboBoxes og DatePicker for destillering, påfyldningsID, fad, påfyldningsdato, antal liter og alkoholprocent samt listview og registrerede påfyldninger
         cbDestillering = new ComboBox<>();
-        txfPåfyldningsID = new TextField();
         cbFad = new ComboBox<>();
         dpPåfyldningsdato = new DatePicker();
         txfAntalLiter = new TextField();
         txfAlkoProcent = new TextField();
         lvwRegisteredePåfyldninger = new ListView<>();
-        add(cbDestillering, 0, 4);
-        add(txfPåfyldningsID,1,4);
-        add(cbFad, 0, 6,3,1);
+        add(cbDestillering, 0, 4,3,1);
+        cbDestillering.setPrefWidth(300);
+        add(cbFad, 0, 6, 3, 1);
+        cbFad.setPrefWidth(300);
         add(dpPåfyldningsdato, 1, 8);
         add(txfAntalLiter, 0, 8);
         add(txfAlkoProcent, 0, 10);
         add(lvwRegisteredePåfyldninger, 4, 1, 3, 12);
-        lvwRegisteredePåfyldninger.setPrefSize(300,300);
+        lvwRegisteredePåfyldninger.setPrefSize(500, 400);
 
 
         //Button for registrering
         Button btnRegistrér = new Button("Registrér");
-        add(btnRegistrér, 3, 12);
+        add(btnRegistrér, 3, 11);
         btnRegistrér.setOnAction(event -> registrérPåfyldningAction());
         updateDestilleringComboBox();
         updatePåfyldningListView();
@@ -95,7 +93,7 @@ public class RegistrérPåfyldningPane extends GridPane {
         cbFad.getItems().setAll(Storage.getFade());
     }
 
-    public void updateAlleComboBoxes(){
+    public void updateAlleComboBoxes() {
         updateFadComboBox();
         updateDestilleringComboBox();
     }
@@ -110,7 +108,6 @@ public class RegistrérPåfyldningPane extends GridPane {
 
         int antalLiter;
         int alkoProcent;
-        int påfyldningsID;
 
         if (destillering == null || fad == null || antalLiterTekst.isEmpty() || påfyldningsdato == null || alkoProcentTekst.isEmpty() || påfyldningsIDTekst.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -142,17 +139,12 @@ public class RegistrérPåfyldningPane extends GridPane {
             alert.showAndWait();
             return;
         }
-        try{
-            påfyldningsID = Integer.parseInt(påfyldningsIDTekst);
-        }catch(NumberFormatException e ){
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-
-            alert.setHeaderText("'PåfyldningsID' skal være et tal");
-
-            alert.showAndWait();
+        try {
+            Controller.registrerPåfyldning(påfyldningsdato, antalLiter, alkoProcent, fad, destillering);
+        } catch (IllegalArgumentException e) {
+            GuiAlert.visFejl("Påfyldning kunne ikke registreres", e.getMessage());
             return;
         }
-        Controller.registrerPåfyldning( påfyldningsdato, antalLiter, alkoProcent,  fad, destillering);
         updatePåfyldningListView();
 
         txfPåfyldningsID.clear();

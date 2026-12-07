@@ -46,7 +46,6 @@ public class OpretBlandingPane extends GridPane {
         lblOverskrift.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         //Labels for blandingID, navn, dato, alkoholprocent, vandKilde, vandLiter og beskrivelse
-        Label lblBlandingID = new Label("Blanding-ID");
         Label lblNavn = new Label("Navn");
         Label lblDato = new Label("Dato for blanding");
         Label lblAlkoProcent = new Label("Alkoholprocent");
@@ -58,8 +57,7 @@ public class OpretBlandingPane extends GridPane {
         Label lblValgteFade = new Label("Tilføjede fade");
         lblValgteFade.setStyle("-fx-font-weight: bold;");
         lblSamletLiter = new Label("Samlet: 0 liter");
-        add(lblBlandingID, 0, 1);
-        add(lblNavn, 2, 1);
+        add(lblNavn, 0, 1);
         add(lblDato, 0, 3);
         add(lblAlkoProcent, 2, 3);
         add(lblVandKilde, 0, 5);
@@ -72,7 +70,6 @@ public class OpretBlandingPane extends GridPane {
 
 
         // TextFields, DatePicker og TextArea for blandingID, navn, dato, alkoholprocent, vandkilde, vandliter og beskrivelse
-        txfBlandingID = new TextField();
         txfNavn = new TextField();
         dpDato = new DatePicker();
         txfAlkoProcent = new TextField();
@@ -97,8 +94,7 @@ public class OpretBlandingPane extends GridPane {
         txfAntalLiter = new TextField();
         lvwTilføjedeFade = new ListView<>();
         cbFadType = new ComboBox<>();
-        add(txfBlandingID, 0, 2);
-        add(txfNavn, 2, 2);
+        add(txfNavn, 0, 2,3,1);
         add(dpDato, 0, 4);
         add(txfAlkoProcent, 2, 4);
         add(txfVandKilde, 0, 6);
@@ -199,10 +195,8 @@ public class OpretBlandingPane extends GridPane {
     }
 
     public void opretAction() {
-        String blandingIDTekst = txfBlandingID.getText().trim();
         LocalDate dato = dpDato.getValue();
         String navn = txfNavn.getText().trim();
-        int blandingID;
         String alkoProcentTekst = txfAlkoProcent.getText().trim();
         double alkoProcent;
         String vandLiterTekst = txfVandLiter.getText().trim();
@@ -210,7 +204,7 @@ public class OpretBlandingPane extends GridPane {
         String vandkilde = txfVandKilde.getText().trim();
         String beskrivelse = txaBeskrivelse.getText().trim();
 
-        if (blandingIDTekst.isEmpty() || dato == null
+        if (dato == null
                 || navn.isEmpty() || alkoProcentTekst.isEmpty()
                 || vandLiterTekst.isEmpty()) {
 
@@ -218,15 +212,6 @@ public class OpretBlandingPane extends GridPane {
             alert.setTitle("Manglende information");
             alert.setHeaderText("Husk at udfylde alle obligatoriske felter");
             alert.setContentText("Udfyld blanding-ID, dato, navn, alkoholprocent og antal liter vand");
-            alert.showAndWait();
-            return;
-        }
-
-        try {
-            blandingID = Integer.parseInt(blandingIDTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("'Blanding-ID' skal være et heltal");
             alert.showAndWait();
             return;
         }
@@ -269,14 +254,10 @@ public class OpretBlandingPane extends GridPane {
             }
 
         } catch (IllegalArgumentException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("Blandingen kunne ikke oprettes");
-            alert.setContentText(e.getMessage());
-            alert.showAndWait();
+            GuiAlert.visFejl("Blanding kunne ikke oprettes", e.getMessage());
             return;
         }
 
-        txfBlandingID.clear();
         dpDato.setValue(null);
         txfNavn.clear();
         txfAlkoProcent.clear();

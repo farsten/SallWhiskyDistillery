@@ -37,31 +37,25 @@ public class RegistrérFadPane extends GridPane {
         lblRegistrérFad.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         //Labels for fadnummer, fadtype, kapacitet, tidligere indhold og leverandør samt registrerede fade
-        Label lblFadnummer = new Label("Fadnummer");
-
         Label lblKapacitet = new Label("Kapacitet (liter)");
         Label lblTidligereIndhold = new Label("Tidligere indhold");
         Label lblLeverandør = new Label("Leverandør");
         Label lblRegistreredeFade = new Label("Registrerede fade");
         lblRegistreredeFade.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
-        add(lblFadnummer, 0, 1);
-        add(lblKapacitet, 0, 3);
-        add(lblTidligereIndhold, 0, 5);
-        add(lblLeverandør, 3, 3);
+        add(lblKapacitet, 0, 1);
+        add(lblTidligereIndhold, 0, 3);
+        add(lblLeverandør, 3, 1);
         add(lblRegistreredeFade, 6, 0);
 
         //Textfield og ComboBox for fadnummer, fadtype, kapacitet, tidligere indhold og leverandør samt Listview over fade
-        txfFadnummer = new TextField();
         txfKapacitet = new TextField();
         txfTidligereIndhold = new TextField();
         txfLeverandør = new TextField();
         lvwFade = new ListView<>();
-        add(txfFadnummer, 0, 2, 4, 1);
-
-        add(txfKapacitet, 0, 4);
-        add(txfTidligereIndhold, 0, 6);
-        add(txfLeverandør, 3, 4);
-        add(lvwFade, 6, 1, 4, 8);
+        add(txfKapacitet, 0, 2);
+        add(txfTidligereIndhold, 0, 4);
+        add(txfLeverandør, 3, 2);
+        add(lvwFade, 6, 1, 2, 8);
         lvwFade.setPrefSize(500, 500);
 
         //Button for registrering
@@ -81,7 +75,6 @@ public class RegistrérFadPane extends GridPane {
         String kapacitetTekst = txfKapacitet.getText().trim();
         String tidligereIndhold = txfTidligereIndhold.getText().trim();
         String leverandør = txfLeverandør.getText().trim();
-        int fadnummer;
         int kapacitet;
 
         if (fadnummerTekst.isEmpty() || kapacitetTekst.isEmpty() || tidligereIndhold.isEmpty() || leverandør.isEmpty()) {
@@ -95,17 +88,6 @@ public class RegistrérFadPane extends GridPane {
         }
 
         try {
-            fadnummer = Integer.parseInt(fadnummerTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-
-            alert.setHeaderText("'Fadnummer' skal være et tal");
-
-            alert.showAndWait();
-            return;
-
-        }
-        try {
             kapacitet = Integer.parseInt(kapacitetTekst);
         } catch (NumberFormatException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -115,7 +97,12 @@ public class RegistrérFadPane extends GridPane {
             alert.showAndWait();
             return;
         }
-        Controller.opretFad( kapacitet, leverandør, tidligereIndhold);
+        try {
+            Controller.opretFad( kapacitet, leverandør, tidligereIndhold);
+        } catch (IllegalArgumentException e){
+            GuiAlert.visFejl("Fad kunne ikke registreres", e.getMessage());
+            return;
+        }
         updateFadListView();
 
         txfFadnummer.clear();

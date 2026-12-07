@@ -144,10 +144,7 @@ public class OpretWhiskyproduktPane extends GridPane {
         try {
             Controller.opretWhisky(blanding, datoForTapning, antalFlasker, flaskeKapacitet);
         } catch (IllegalArgumentException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("Produktionen kunne ikke gennemføres");
-            alert.setContentText(e.getMessage());
-            alert.showAndWait();
+            GuiAlert.visFejl("Whiskyprodukt kunne ikke oprettes", e.getMessage());
             return;
         }
 

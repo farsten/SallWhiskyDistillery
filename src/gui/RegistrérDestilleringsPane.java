@@ -38,67 +38,61 @@ public class RegistrérDestilleringsPane extends GridPane {
         lblRegistrérDestillering.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         //Labels for newMakeNummer, maltbatch, destilleringsansvarlig, startdato, slutdato, alkoholprocent og mængde samt røgelse og kommentar
-        Label lblNMNummer = new Label("New Make-nummer");
-        add(lblNMNummer, 0, 1);
-
         Label lblMaltBatch = new Label("Vælg maltbatch");
-        add(lblMaltBatch, 0, 3);
+        add(lblMaltBatch, 0, 1);
 
         Label lblDestilleringsAnsvarlig = new Label("Destilleringsansvarlig");
-        add(lblDestilleringsAnsvarlig, 2, 3);
+        add(lblDestilleringsAnsvarlig, 2, 1);
 
         Label lblStartDato = new Label("Startdato");
-        add(lblStartDato, 0, 5);
+        add(lblStartDato, 0, 3);
 
         Label lblSlutdato = new Label("Slutdato");
-        add(lblSlutdato, 2, 5);
+        add(lblSlutdato, 2, 3);
 
         Label lblAlkoProcent = new Label("Alkoholprocent (%)");
-        add(lblAlkoProcent, 0, 7);
+        add(lblAlkoProcent, 0, 5);
 
         Label lblMængde = new Label("Mængde (liter)");
-        add(lblMængde, 2, 7);
+        add(lblMængde, 2, 5);
 
         Label lblRøgelse = new Label("Rygemateriale");
-        add(lblRøgelse, 0, 9);
+        add(lblRøgelse, 0, 7);
 
         Label lblKommentar = new Label("Evt. kommentar");
-        add(lblKommentar, 2, 9);
+        add(lblKommentar, 2, 7);
+
         /*Tekstfelter, ComboBoxes, DatePickers for
           newMakeNummer, maltbatch, destilleringsansvarlig, startdato, slutdato, alkoholprocent og mængde samt røgelse og kommentar*/
-
-        txfNMNummer = new TextField();
-        add(txfNMNummer, 0, 2, 3, 1);
-
         cbBatch = new ComboBox<>();
-        add(cbBatch, 0, 4);
+        add(cbBatch, 0, 2);
         cbBatch.setPrefWidth(200);
 
         cbAnsvarlig = new ComboBox<>();
-        add(cbAnsvarlig, 2, 4);
+        add(cbAnsvarlig, 2, 2);
         cbAnsvarlig.setPrefWidth(200);
         dpStartDato = new DatePicker();
-        add(dpStartDato, 0, 6);
+        add(dpStartDato, 0, 4);
 
         dpSlutDato = new DatePicker();
-        add(dpSlutDato, 2, 6);
+        add(dpSlutDato, 2, 4);
 
         txfAlkoProcent = new TextField();
-        add(txfAlkoProcent, 0, 8);
+        add(txfAlkoProcent, 0, 6);
 
         txfMængde = new TextField();
-        add(txfMængde, 2, 8);
+        add(txfMængde, 2, 6);
 
         txfRøgelse = new TextField();
-        add(txfRøgelse, 0, 10);
+        add(txfRøgelse, 0, 8);
 
         txaKommentar = new TextArea();
-        add(txaKommentar, 2, 10,1,2);
+        add(txaKommentar, 2, 8,1,2);
         txaKommentar.setPrefSize(200,200);
         //Registrér button
         Button btnRegistrérDestillering = new Button("Registrér");
 
-        add(btnRegistrérDestillering, 3, 13, 2, 1);
+        add(btnRegistrérDestillering, 3, 11, 2, 1);
         btnRegistrérDestillering.setPrefWidth(100);
         btnRegistrérDestillering.setOnAction(event -> registrérDestilleringAction());
 
@@ -130,7 +124,6 @@ public class RegistrérDestilleringsPane extends GridPane {
     }
 
     public void registrérDestilleringAction() {
-        String newMake = txfNMNummer.getText().trim();
         MaltBatch batch = cbBatch.getValue();
         Medarbejder ansvarlig = cbAnsvarlig.getValue();
         LocalDate startDato = dpStartDato.getValue();
@@ -142,14 +135,12 @@ public class RegistrérDestilleringsPane extends GridPane {
         int alkoholprocent;
         int mængde;
 
-        if (newMake.isEmpty() || batch == null || ansvarlig == null
+        if (batch == null || ansvarlig == null
                 || startDato == null || slutDato == null || alkoholProcentTekst.isEmpty() || mængdeTekst.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
-
             alert.setTitle("Manglende information");
             alert.setHeaderText("Husk at udfylde alle felter");
             alert.setContentText("Alle felter pånær 'Rygemateriale' og 'kommentar' skal udfyldes");
-
             alert.showAndWait();
             return;
 
@@ -158,11 +149,8 @@ public class RegistrérDestilleringsPane extends GridPane {
             alkoholprocent = Integer.parseInt(alkoholProcentTekst);
 
         } catch (NumberFormatException e) {
-
             Alert alert = new Alert(Alert.AlertType.ERROR);
-
             alert.setHeaderText("'Alkoholprocenten' skal være tal");
-
             alert.showAndWait();
             return;
 
@@ -175,8 +163,12 @@ public class RegistrérDestilleringsPane extends GridPane {
             alert.showAndWait();
             return;
         }
-
-        Controller.registrerDestillering(startDato, slutDato, mængde, alkoholprocent, rygemateriale, kommentar, batch, ansvarlig);
+        try {
+            Controller.registrerDestillering(startDato, slutDato, mængde, alkoholprocent, rygemateriale, kommentar, batch, ansvarlig);
+        } catch (IllegalArgumentException e){
+            GuiAlert.visFejl("Destillering kunne ikke registreres", e.getMessage());
+            return;
+        }
         updateRegistreredeDestilleringer();
 
         dpStartDato.setValue(null);

@@ -1,7 +1,6 @@
 package gui;
 
 import javafx.scene.control.*;
-import javafx.scene.layout.*;
 
 public class ProduktionsPane extends TabPane {
 
@@ -12,24 +11,22 @@ public class ProduktionsPane extends TabPane {
     private void initContent() {
 
         // UNDERFANER
-        Tab markTab = new Tab("Registrér mark");
-        Tab maltTab = new Tab("Registrér maltbatch");
+
+        Tab markOgMaltTab = new Tab("Registrér mark og maltbatch");
         Tab destilleringTab = new Tab("Registrér destillering");
 
-        getTabs().addAll(markTab, maltTab, destilleringTab);
+        getTabs().addAll(markOgMaltTab, destilleringTab);
 
         setTabClosingPolicy(TabClosingPolicy.UNAVAILABLE);
 
-        getSelectionModel().select(markTab);
+        getSelectionModel().select(markOgMaltTab);
 
         // INDHOLD I UNDERFANERNE
-        markTab.setContent(new RegistrérMarkPane());
+        RegistrérMarkOgMaltPane maltPane = new RegistrérMarkOgMaltPane();
+        markOgMaltTab.setContent(maltPane);
 
-        RegistrérMaltPane maltPane = new RegistrérMaltPane();
-        maltTab.setContent(maltPane);
-
-        //Efter oprettelse af mark, fremgår ny mark i comboBox på maltTab
-        maltTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
+        //Efter oprettelse af mark, fremgår ny mark i comboBox på markOgMaltTab
+        markOgMaltTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
             if (isSelected) {
                 maltPane.updateVælgMarkComboBox();
             }
@@ -44,8 +41,7 @@ public class ProduktionsPane extends TabPane {
         });
 
         // STYLING
-        farverPåTabs(markTab);
-        farverPåTabs(maltTab);
+        farverPåTabs(markOgMaltTab);
         farverPåTabs(destilleringTab);
     }
 

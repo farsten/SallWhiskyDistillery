@@ -130,10 +130,7 @@ public class RegistrérFadplaceringPane extends GridPane {
         try {
             Controller.placerFad(fad, lager, reol, hylde, plads);
         } catch (IllegalArgumentException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("Fadet kunne ikke placeres");
-            alert.setContentText(e.getMessage());
-            alert.showAndWait();
+            GuiAlert.visFejl("Fadplacering kunne ikke registreres", e.getMessage());
             return;
         }
 
