@@ -104,12 +104,12 @@ public class RegistrérPåfyldningPane extends GridPane {
         String antalLiterTekst = txfAntalLiter.getText().trim();
         LocalDate påfyldningsdato = dpPåfyldningsdato.getValue();
         String alkoProcentTekst = txfAlkoProcent.getText().trim();
-        String påfyldningsIDTekst = txfPåfyldningsID.getText().trim();
+
 
         int antalLiter;
         int alkoProcent;
 
-        if (destillering == null || fad == null || antalLiterTekst.isEmpty() || påfyldningsdato == null || alkoProcentTekst.isEmpty() || påfyldningsIDTekst.isEmpty()) {
+        if (destillering == null || fad == null || antalLiterTekst.isEmpty() || påfyldningsdato == null || alkoProcentTekst.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
 
             alert.setTitle("Manglende information");
@@ -147,7 +147,6 @@ public class RegistrérPåfyldningPane extends GridPane {
         }
         updatePåfyldningListView();
 
-        txfPåfyldningsID.clear();
         txfAlkoProcent.clear();
         txfAntalLiter.clear();
         cbFad.setValue(null);

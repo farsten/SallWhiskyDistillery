@@ -54,7 +54,9 @@ public class RegistrérFadplaceringPane extends GridPane {
         txfReol = new TextField();
         lvwLagerplaceringer = new ListView<>();
         add(cbFad, 0, 2, 2, 1);
+        cbFad.setPrefWidth(200);
         add(cbLager, 0, 4, 2, 1);
+        cbLager.setPrefWidth(200);
         add(txfReol, 0, 6, 1, 1);
         add(txfHylde, 1, 6);
         add(txfPlads, 0, 8);

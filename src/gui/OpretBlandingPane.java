@@ -57,6 +57,7 @@ public class OpretBlandingPane extends GridPane {
         Label lblValgteFade = new Label("Tilføjede fade");
         lblValgteFade.setStyle("-fx-font-weight: bold;");
         lblSamletLiter = new Label("Samlet: 0 liter");
+
         add(lblNavn, 0, 1);
         add(lblDato, 0, 3);
         add(lblAlkoProcent, 2, 3);
@@ -83,7 +84,7 @@ public class OpretBlandingPane extends GridPane {
                 if (fad == null) {
                     return "";
                 }
-                return String.valueOf("Fad-ID: " + fad.getFadId());
+                return String.valueOf("Fad-ID: " + fad.getFadId() + ", indeholder: " + fad.getIndholdLiter() + " liter");
             }
 
             @Override
@@ -186,7 +187,17 @@ public class OpretBlandingPane extends GridPane {
             alert.showAndWait();
             return;
         }
+        if (antalLiter <= 0) {
+            GuiAlert.visFejl("Ugyldigt antal liter",
+                    "Antal liter skal være større end 0");
+            return;
+        }
 
+        if (antalLiter > fad.getIndholdLiter()) {
+            GuiAlert.visFejl("Utilstrækkeligt indhold",
+                    "Fadet indeholder kun " + fad.getIndholdLiter() + " liter");
+            return;
+        }
         valgteFade.put(fad, antalLiter);
         updateTilføjedeFadeListView();
         updateSamletLiter();
@@ -243,8 +254,7 @@ public class OpretBlandingPane extends GridPane {
         }
 
         try {
-            Blanding blanding = Controller.opretBlanding(
-                     dato, navn, alkoProcent,
+            Blanding blanding = Controller.opretBlanding(dato, navn, alkoProcent,
                     vandLiter, vandkilde, beskrivelse);
 
             for (Fad fad : valgteFade.keySet()) {

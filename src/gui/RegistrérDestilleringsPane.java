@@ -12,7 +12,6 @@ import storage.Storage;
 import java.time.LocalDate;
 
 public class RegistrérDestilleringsPane extends GridPane {
-    TextField txfNMNummer;
     ComboBox<MaltBatch> cbBatch;
     ComboBox<Medarbejder> cbAnsvarlig;
     DatePicker dpStartDato;
@@ -119,7 +118,7 @@ public class RegistrérDestilleringsPane extends GridPane {
         cbBatch.getItems().setAll(Storage.getMaltBatch());
     }
 
-    private void updateDestilleringsAnsvarlig() {
+    public void updateDestilleringsAnsvarlig() {
         cbAnsvarlig.getItems().setAll(Storage.getMedarbejdere());
     }
 
@@ -179,7 +178,7 @@ public class RegistrérDestilleringsPane extends GridPane {
         txaKommentar.clear();
         cbBatch.setValue(null);
         cbAnsvarlig.setValue(null);
-        txfNMNummer.clear();
+
     }
 
 

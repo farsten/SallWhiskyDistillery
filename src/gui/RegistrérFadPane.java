@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RegistrérFadPane extends GridPane {
-    TextField txfFadnummer;
+
     TextField txfKapacitet;
     TextField txfTidligereIndhold;
     TextField txfLeverandør;
@@ -71,13 +71,12 @@ public class RegistrérFadPane extends GridPane {
     }
 
     public void registrérFadAction() {
-        String fadnummerTekst = txfFadnummer.getText().trim();
         String kapacitetTekst = txfKapacitet.getText().trim();
         String tidligereIndhold = txfTidligereIndhold.getText().trim();
         String leverandør = txfLeverandør.getText().trim();
         int kapacitet;
 
-        if (fadnummerTekst.isEmpty() || kapacitetTekst.isEmpty() || tidligereIndhold.isEmpty() || leverandør.isEmpty()) {
+        if (kapacitetTekst.isEmpty() || tidligereIndhold.isEmpty() || leverandør.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
 
             alert.setTitle("Manglende information");
@@ -104,11 +103,8 @@ public class RegistrérFadPane extends GridPane {
             return;
         }
         updateFadListView();
-
-        txfFadnummer.clear();
         txfKapacitet.clear();
         txfLeverandør.clear();
-
         txfTidligereIndhold.clear();
 
 

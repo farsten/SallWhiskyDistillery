@@ -9,7 +9,7 @@ import model.Lager;
 import storage.Storage;
 
 public class OpretLagerPane extends GridPane {
-    TextField txfLagerID;
+
     TextField txfAdresse;
     TextField txfReoler;
     TextField txfHylder;
@@ -124,7 +124,6 @@ public class OpretLagerPane extends GridPane {
         }
 
         updateListViewLagre();
-        txfLagerID.clear();
         txfAdresse.clear();
         txfReoler.clear();
         txfHylder.clear();

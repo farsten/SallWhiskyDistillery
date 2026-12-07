@@ -13,9 +13,10 @@ public class ProduktionsPane extends TabPane {
         // UNDERFANER
 
         Tab markOgMaltTab = new Tab("Registrér mark og maltbatch");
+        Tab medarbejderTab = new Tab("Opret medarbejder");
         Tab destilleringTab = new Tab("Registrér destillering");
 
-        getTabs().addAll(markOgMaltTab, destilleringTab);
+        getTabs().addAll(markOgMaltTab, medarbejderTab, destilleringTab);
 
         setTabClosingPolicy(TabClosingPolicy.UNAVAILABLE);
 
@@ -32,16 +33,28 @@ public class ProduktionsPane extends TabPane {
             }
         });
 
+        OpretMedarbejderPane opretMedarbejderPane = new OpretMedarbejderPane();
+        medarbejderTab.setContent(opretMedarbejderPane);
+
+
         RegistrérDestilleringsPane destilleringsPane = new RegistrérDestilleringsPane();
         destilleringTab.setContent(destilleringsPane);
+
+        //Efter oprettelse af maltbatch, fremgår nyt maltbatch i destilleringsTab
         destilleringTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
             if(isSelected) {
                 destilleringsPane.updateMaltBatchComboBox();
             }
         });
+        destilleringTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
+            if(isSelected) {
+                destilleringsPane.updateDestilleringsAnsvarlig();
+            }
+        });
 
         // STYLING
         farverPåTabs(markOgMaltTab);
+        farverPåTabs(medarbejderTab);
         farverPåTabs(destilleringTab);
     }
 
