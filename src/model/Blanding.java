@@ -106,7 +106,6 @@ public class Blanding implements Serializable {
     public String toString() {
         return "ID: " + blandingId +
                 ", '" + navn +
-                "', " + alkoholprocent + "%" +
-                "', " + Controller.beregnLiterTilbageBlanding(this) + " L";
+                "', " + alkoholprocent + "%";
     }
 }

@@ -31,10 +31,10 @@ public class OpretLagerPane extends GridPane {
         lblOpretLager.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         //Labels for lagerID, Adresse, antal reoler, antal hylder pr. reol og antal pladser pr hylder
-        Label lblAdresse = new Label("Adresse");
-        Label lblReoler = new Label("Antal reoler på lageret");
-        Label lblHylderPrReol = new Label("Antal hylder pr reol");
-        Label lblPladserPrHylde = new Label("Antal pladser pr hylde");
+        Label lblAdresse = new Label("Adresse   (*)");
+        Label lblReoler = new Label("Antal reoler på lageret   (*)");
+        Label lblHylderPrReol = new Label("Antal hylder pr. reol   (*)");
+        Label lblPladserPrHylde = new Label("Antal pladser pr. hylde   (*)");
         add(lblAdresse, 0, 1);
         add(lblReoler, 0, 3);
         add(lblHylderPrReol, 2, 3);
@@ -83,7 +83,7 @@ public class OpretLagerPane extends GridPane {
         if (adresse.isEmpty() || reolTekst.isEmpty() || hyldeTekst.isEmpty() || pladsTekst.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setHeaderText("Husk at udfylde alle felter");
-            alert.setContentText("Udfyld felterne fad og antal liter");
+            alert.setContentText("Udfyld felterne der har (*)");
             alert.showAndWait();
             return;
         }

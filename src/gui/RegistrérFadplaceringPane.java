@@ -32,11 +32,11 @@ public class RegistrérFadplaceringPane extends GridPane {
         add(lblRegistrérFadplacering, 0, 0, 2, 1);
 
         //Labels for fad, lager, reol, hylde og plads
-        Label lblFad = new Label("Vælg fad");
-        Label lblLager = new Label("Vælg lager");
-        Label lblHylde = new Label("Hylde");
-        Label lblReol = new Label("Reol");
-        Label lblPlads = new Label("Plads");
+        Label lblFad = new Label("Vælg fad   (*)");
+        Label lblLager = new Label("Vælg lager   (*)");
+        Label lblHylde = new Label("Hylde   (*)");
+        Label lblReol = new Label("Reol   (*)");
+        Label lblPlads = new Label("Plads   (*)");
         Label lblRegistreredePlaceringer = new Label("Registrerede lagerplaceringer");
         lblRegistreredePlaceringer.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
         add(lblFad, 0, 1);
@@ -100,7 +100,7 @@ public class RegistrérFadplaceringPane extends GridPane {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Manglende information");
             alert.setHeaderText("Husk at udfylde alle felter");
-            alert.setContentText("Udfyld felterne vælg fad, vælg lager, reol, hylde og plads");
+            alert.setContentText("Husk at udfylde alle felter der har (*)");
             alert.showAndWait();
             return;
         }

@@ -41,10 +41,11 @@ public class OpretWhiskyproduktPane extends GridPane {
         Label lblFlaskeKapacitet = new Label("Ml for flaske");
         Label lblAntalFlaskerProduceres = new Label("Antal flasker der skal produceres");
 
+
         add(lblDato, 2, 2);
         add(lblBlanding, 0, 2);
-        add(lblFlaskeKapacitet, 0, 4);
-        add(lblAntalFlaskerProduceres, 2, 4);
+        add(lblFlaskeKapacitet, 0, 5);
+        add(lblAntalFlaskerProduceres, 2, 5);
 
         /*Textfields og comboboxes produkt-ID, blanding,
         flaskekapacitet og Datepicker for tappedato */
@@ -55,8 +56,8 @@ public class OpretWhiskyproduktPane extends GridPane {
         add(dpTappeDato, 2, 3);
         add(cbBlanding, 0, 3, 2, 1);
         cbBlanding.setPrefWidth(200);
-        add(txfLiter, 0, 5);
-        add(txfAntalFlaskerProduceres, 2, 5);
+        add(txfLiter, 0, 6);
+        add(txfAntalFlaskerProduceres, 2, 6);
 
 
         //Button til oprettelse
@@ -90,6 +91,18 @@ public class OpretWhiskyproduktPane extends GridPane {
         updateWhiskyTableView();
         updateBlandingComboBox();
 
+        Label lblSamletAntalLiterIBlanding = new Label("Liter tilbage: -");
+        add(lblSamletAntalLiterIBlanding,0,4);
+
+        cbBlanding.valueProperty().addListener((obs, oldValue, newValue) -> {
+            if (newValue != null) {
+                double liter = Controller.beregnLiterTilbageBlanding(newValue);
+                lblSamletAntalLiterIBlanding.setText("Liter tilbage: " + liter + " L");
+            } else {
+                lblSamletAntalLiterIBlanding.setText("Liter tilbage: -");
+            }
+        });
+
     }
 
     private void updateWhiskyTableView() {
@@ -116,13 +129,10 @@ public class OpretWhiskyproduktPane extends GridPane {
         double flaskeKapacitet;
         int antalFlasker;
 
-        if (datoForTapning == null || blanding == null
-                || flaskeKapacitetTekst.isEmpty()
-                || antalFlaskerTekst.isEmpty()) {
-
+        if (datoForTapning == null || blanding == null || flaskeKapacitetTekst.isEmpty() || antalFlaskerTekst.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Manglende information");
-            alert.setHeaderText("Husk at udfylde alle felter");
+            alert.setHeaderText("Husk at udfylde alle felter med (*)");
             alert.showAndWait();
             return;
         }

@@ -34,7 +34,7 @@ public class RegistrérMarkOgMaltPane extends GridPane {
         lblRegistrérMark.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         //labels for mark-ID og mark-navn
-        Label lblMarkNavn = new Label("Markens navn");
+        Label lblMarkNavn = new Label("Markens navn   (*)");
         add(lblMarkNavn, 0, 1);
 
         //Textfields for mark-ID og mark-navn
@@ -62,11 +62,11 @@ public class RegistrérMarkOgMaltPane extends GridPane {
         lblRegistrérMaltBatch.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         //Labels for høstdato, kornsort og "vælg mark"
-        Label lblHøstDato = new Label("Høstdato");
+        Label lblHøstDato = new Label("Høstdato   (*)");
         add(lblHøstDato, 0, 5);
-        Label lblKortsort = new Label("Kornsort");
+        Label lblKortsort = new Label("Kornsort   (*)");
         add(lblKortsort, 2, 5);
-        Label lblVælgMark = new Label("Vælg mark");
+        Label lblVælgMark = new Label("Vælg mark   (*)");
         add(lblVælgMark, 0, 7);
 
         //Høstdato datepicker, Textfield for kornsort og VælgMark combobox
@@ -106,9 +106,7 @@ public class RegistrérMarkOgMaltPane extends GridPane {
 
 
         if (markNavn.isEmpty()) {
-
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
-
             alert.setTitle("Manglende information");
             alert.setHeaderText("Husk at udfylde alle felter");
             alert.setContentText("Udfyld markens navn");

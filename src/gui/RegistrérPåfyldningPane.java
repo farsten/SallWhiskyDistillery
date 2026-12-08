@@ -40,11 +40,11 @@ public class RegistrérPåfyldningPane extends GridPane {
         lblRegistrérPåfyldning.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         //Labels for destillering, påfyldningsID, fad, påfyldningsdato, antal liter og alkoholprocent samt registrerede påfyldninger
-        Label lblDestillering = new Label("Destillering (New Make)");
-        Label lblFad = new Label("Fad");
-        Label lblPåfyldningsdato = new Label("Påfyldningsdato");
-        Label lblAntalLiter = new Label("Antal liter");
-        Label lblAlkoProcent = new Label("Alkoholprocent (%)");
+        Label lblDestillering = new Label("Destillering (New Make)   (*)");
+        Label lblFad = new Label("Fad   (*)");
+        Label lblPåfyldningsdato = new Label("Påfyldningsdato   (*)");
+        Label lblAntalLiter = new Label("Antal liter   (*)");
+        Label lblAlkoProcent = new Label("Alkoholprocent (%)   (*)");
         Label lblRegistreredePåfyldnigner = new Label("Registrerede påfyldninger");
         lblRegistreredePåfyldnigner.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
         add(lblDestillering, 0, 3);
@@ -114,7 +114,7 @@ public class RegistrérPåfyldningPane extends GridPane {
 
             alert.setTitle("Manglende information");
             alert.setHeaderText("Husk at udfylde alle felter");
-            alert.setContentText("Udfyld felterne destillering, påfyldningsID, fad, antal liter, påfyldningsdato og alkoholprocent");
+            alert.setContentText("Husk at udfylde alle felter der har (*)");
             alert.showAndWait();
             return;
         }

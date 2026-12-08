@@ -37,22 +37,22 @@ public class RegistrérDestilleringsPane extends GridPane {
         lblRegistrérDestillering.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         //Labels for newMakeNummer, maltbatch, destilleringsansvarlig, startdato, slutdato, alkoholprocent og mængde samt røgelse og kommentar
-        Label lblMaltBatch = new Label("Vælg maltbatch");
+        Label lblMaltBatch = new Label("Vælg maltbatch   (*)");
         add(lblMaltBatch, 0, 1);
 
-        Label lblDestilleringsAnsvarlig = new Label("Destilleringsansvarlig");
+        Label lblDestilleringsAnsvarlig = new Label("Destilleringsansvarlig   (*)");
         add(lblDestilleringsAnsvarlig, 2, 1);
 
-        Label lblStartDato = new Label("Startdato");
+        Label lblStartDato = new Label("Startdato   (*)");
         add(lblStartDato, 0, 3);
 
-        Label lblSlutdato = new Label("Slutdato");
+        Label lblSlutdato = new Label("Slutdato   (*)");
         add(lblSlutdato, 2, 3);
 
-        Label lblAlkoProcent = new Label("Alkoholprocent (%)");
+        Label lblAlkoProcent = new Label("Alkoholprocent (%)   (*)");
         add(lblAlkoProcent, 0, 5);
 
-        Label lblMængde = new Label("Mængde (liter)");
+        Label lblMængde = new Label("Mængde (liter)   (*)");
         add(lblMængde, 2, 5);
 
         Label lblRøgelse = new Label("Rygemateriale");
@@ -134,12 +134,12 @@ public class RegistrérDestilleringsPane extends GridPane {
         int alkoholprocent;
         int mængde;
 
-        if (batch == null || ansvarlig == null
-                || startDato == null || slutDato == null || alkoholProcentTekst.isEmpty() || mængdeTekst.isEmpty()) {
+        if (batch == null || ansvarlig == null || startDato == null
+                || slutDato == null || alkoholProcentTekst.isEmpty() || mængdeTekst.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Manglende information");
             alert.setHeaderText("Husk at udfylde alle felter");
-            alert.setContentText("Alle felter pånær 'Rygemateriale' og 'kommentar' skal udfyldes");
+            alert.setContentText("Husk at udfylde alle felter der har (*)");
             alert.showAndWait();
             return;
 

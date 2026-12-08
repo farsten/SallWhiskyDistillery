@@ -215,7 +215,7 @@ public class OpretBlandingPane extends GridPane {
         if (fad == null || antalLiterTekst.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setHeaderText("Husk at udfylde alle felter");
-            alert.setContentText("Udfyld felterne fad og antal liter");
+            alert.setContentText("Udfyld felterne med (*))");
             alert.showAndWait();
             return;
         }
