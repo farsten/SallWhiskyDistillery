@@ -41,6 +41,32 @@ class ControllerTest {
         return fad;
     }
 
+    // Hjælpe metode til registrerPåfyldning()
+    private Fad basisdataPåfyldning() {
+        Storage.ryd();
+
+        mark = Controller.opretMark("Stadsgård");
+        maltBatch = Controller.opretMaltBatch("Evergreen", LocalDate.of(2020, 8, 15), mark);
+        medarbejder = Controller.opretMedarbejder("Snævar");
+
+        return Controller.opretFad(130, "Casknolia", "Sherry");
+    }
+
+    //Hjælpe metode til placerFad
+    private Lager basisdataPlacerFad() {
+        Lager lager = Controller.opretLager("Sall");
+        Controller.opretReol(lager, 2, 3, 2);
+
+        Fad f2 = Controller.opretFad(130, "Casknolia", "Sherry");
+        Controller.placerFad(f2, lager, 2, 3, 2);
+
+        return lager;
+    }
+
+
+    private void påfyldFadMedDato(Fad fad, Destillering d, LocalDate dato) {
+        Controller.registrerPåfyldning(dato, 50, 63, fad, d);
+    }
 
     // opretMark()
 
@@ -706,10 +732,11 @@ class ControllerTest {
 
     @Test
     void registrerPåfyldning_TC1() {
-        Fad fad = Controller.opretFad(130, "Casknolia", "Sherry");
+        Fad fad = basisdataPåfyldning();
         Destillering d = lavDestillering();
 
-        Påfyldning resultat = Controller.registrerPåfyldning(LocalDate.of(2021, 2, 28), 100, 63, fad, d);
+        Påfyldning resultat = Controller.registrerPåfyldning(
+                LocalDate.of(2021, 2, 28), 100, 63, fad, d);
 
         assertNotNull(resultat);
         assertEquals(1, resultat.getPåfyldningId());
@@ -721,166 +748,239 @@ class ControllerTest {
 
     @Test
     void registrerPåfyldning_TC2() {
-        Fad fad = Controller.opretFad(130, "Casknolia", "Sherry");
+        Fad fad = basisdataPåfyldning();
         Destillering d = lavDestillering();
-        Controller.registrerPåfyldning(LocalDate.of(2021, 2, 28), 100, 63, fad, d);
 
-        Controller.registrerPåfyldning(LocalDate.of(2021, 3, 1), 30, 63, fad, d);
+        Controller.registrerPåfyldning(
+                LocalDate.of(2021, 2, 28), 100, 63, fad, d);
 
+        Påfyldning resultat = Controller.registrerPåfyldning(
+                LocalDate.of(2021, 3, 1), 30, 63, fad, d);
+
+        assertNotNull(resultat);
+        assertEquals(2, resultat.getPåfyldningId());
+        assertSame(resultat, Controller.findPåfyldning(2));
         assertEquals(130, fad.getIndholdLiter());
     }
 
     @Test
     void registrerPåfyldning_TC3() {
-        Fad fad = Controller.opretFad(130, "Casknolia", "Sherry");
+        Fad fad = basisdataPåfyldning();
         Destillering d = lavDestillering();
 
-        Påfyldning resultat = Controller.registrerPåfyldning(LocalDate.of(2021, 2, 22), 100, 63, fad, d);
+        Påfyldning resultat = Controller.registrerPåfyldning(
+                LocalDate.of(2021, 2, 22), 100, 63, fad, d);
 
         assertNotNull(resultat);
+        assertSame(resultat, Controller.findPåfyldning(1));
+        assertEquals(100, fad.getIndholdLiter());
     }
 
     @Test
     void registrerPåfyldning_TC4() {
+        Fad fad = basisdataPåfyldning();
         Destillering d = lavDestillering();
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.registrerPåfyldning(LocalDate.of(2021, 2, 28), 100, 63, null, d)
+                () -> Controller.registrerPåfyldning(
+                        LocalDate.of(2021, 2, 28), 100, 63, null, d)
         );
 
         assertEquals("Der skal vælges et fad",
                 exception.getMessage());
+        assertNull(Controller.findPåfyldning(1));
     }
 
     @Test
     void registrerPåfyldning_TC5() {
-        Fad fad = Controller.opretFad(130, "Casknolia", "Sherry");
+        Fad fad = basisdataPåfyldning();
+        Destillering d = lavDestillering();
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.registrerPåfyldning(LocalDate.of(2021, 2, 28), 100, 63, fad, null)
+                () -> Controller.registrerPåfyldning(
+                        LocalDate.of(2021, 2, 28), 100, 63, fad, null)
         );
 
         assertEquals("Der skal vælges en destillering",
                 exception.getMessage());
+        assertNull(Controller.findPåfyldning(1));
+        assertEquals(0, fad.getIndholdLiter());
     }
 
     @Test
     void registrerPåfyldning_TC6() {
-        Fad fad = Controller.opretFad(130, "Casknolia", "Sherry");
+        Fad fad = basisdataPåfyldning();
         Destillering d = lavDestillering();
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.registrerPåfyldning(LocalDate.of(2021, 2, 28), 0, 63, fad, d)
+                () -> Controller.registrerPåfyldning(
+                        LocalDate.of(2021, 2, 28), 0, 63, fad, d)
         );
 
         assertEquals("Liter kan ikke være 0 eller under",
                 exception.getMessage());
+        assertNull(Controller.findPåfyldning(1));
+        assertEquals(0, fad.getIndholdLiter());
     }
 
     @Test
     void registrerPåfyldning_TC7() {
-        Fad fad = Controller.opretFad(130, "Casknolia", "Sherry");
+        Fad fad = basisdataPåfyldning();
         Destillering d = lavDestillering();
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.registrerPåfyldning(null, 100, 63, fad, d)
+                () -> Controller.registrerPåfyldning(
+                        null, 100, 63, fad, d)
         );
 
         assertEquals("Vælg en dato for påfyldningen",
                 exception.getMessage());
+        assertNull(Controller.findPåfyldning(1));
+        assertEquals(0, fad.getIndholdLiter());
     }
 
     @Test
     void registrerPåfyldning_TC8() {
-        Fad fad = Controller.opretFad(130, "Casknolia", "Sherry");
+        Fad fad = basisdataPåfyldning();
         Destillering d = lavDestillering();
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.registrerPåfyldning(LocalDate.of(2021, 2, 21), 100, 63, fad, d)
+                () -> Controller.registrerPåfyldning(
+                        LocalDate.of(2021, 2, 21), 100, 63, fad, d)
         );
 
         assertEquals("Angivet dato er før destilleringens slut dato",
                 exception.getMessage());
+        assertNull(Controller.findPåfyldning(1));
+        assertEquals(0, fad.getIndholdLiter());
     }
 
     @Test
     void registrerPåfyldning_TC9() {
-        Fad fad = Controller.opretFad(130, "Casknolia", "Sherry");
+        Fad fad = basisdataPåfyldning();
         Destillering d = lavDestillering();
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.registrerPåfyldning(LocalDate.of(2021, 2, 28), 140, 63, fad, d)
+                () -> Controller.registrerPåfyldning(
+                        LocalDate.of(2021, 2, 28), 140, 63, fad, d)
         );
 
         assertEquals("Fadet har kun plads til 130.0 liter",
                 exception.getMessage());
         assertEquals(0, fad.getIndholdLiter());
+        assertEquals(400, Controller.beregnResterendeLiterDestillering(d));
+        assertNull(Controller.findPåfyldning(1));
     }
 
     @Test
     void registrerPåfyldning_TC10() {
-        Fad fad = Controller.opretFad(130, "Casknolia", "Sherry");
+        Fad fad = basisdataPåfyldning();
         Destillering d = lavDestillering();
-        Controller.registrerPåfyldning(LocalDate.of(2021, 2, 28), 100, 63, fad, d);
 
-        // 100 +40 = 140 liter i et fad på 130 liter
+        Controller.registrerPåfyldning(
+                LocalDate.of(2021, 2, 28), 100, 63, fad, d);
+
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.registrerPåfyldning(LocalDate.of(2021, 3, 1), 40, 63, fad, d)
+                () -> Controller.registrerPåfyldning(
+                        LocalDate.of(2021, 2, 28), 40, 63, fad, d)
         );
 
         assertEquals("Fadet har kun plads til 30.0 liter",
                 exception.getMessage());
         assertEquals(100, fad.getIndholdLiter());
+        assertEquals(300, Controller.beregnResterendeLiterDestillering(d));
+        assertNull(Controller.findPåfyldning(2));
     }
 
     @Test
     void registrerPåfyldning_TC11() {
-        Fad fad = Controller.opretFad(130, "Casknolia", "Sherry");
-        Destillering lille = Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
-                LocalDate.of(2021, 2, 22), 100, 68.5, "", "", maltBatch, medarbejder);
+        Fad fad = basisdataPåfyldning();
+
+        Destillering d2 = Controller.registrerDestillering(
+                LocalDate.of(2021, 2, 20),
+                LocalDate.of(2021, 2, 22),
+                100, 68.5, "", "", maltBatch, medarbejder);
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.registrerPåfyldning(LocalDate.of(2021, 2, 28), 120, 63, fad, lille)
+                () -> Controller.registrerPåfyldning(
+                        LocalDate.of(2021, 2, 28), 120, 63, fad, d2)
         );
 
         assertEquals("NM 1 har kun 100.0 liter tilbage",
                 exception.getMessage());
         assertEquals(0, fad.getIndholdLiter());
+        assertEquals(100, Controller.beregnResterendeLiterDestillering(d2));
+        assertNull(Controller.findPåfyldning(1));
     }
 
     @Test
     void registrerPåfyldning_TC12() {
-        Fad fad = Controller.opretFad(130, "Casknolia", "Sherry");
-        Destillering d = lavDestillering();
-
-        Påfyldning p1 = Controller.registrerPåfyldning(LocalDate.of(2021, 2, 28), 50, 63, fad, d);
-        Påfyldning p2 = Controller.registrerPåfyldning(LocalDate.of(2021, 3, 1), 50, 63, fad, d);
-
-        assertEquals(1, p1.getPåfyldningId());
-        assertEquals(2, p2.getPåfyldningId());
-    }
-
-    @Test
-    void registrerPåfyldning_TC13() {
-        Fad fad = Controller.opretFad(130, "Casknolia", "Sherry");
+        Fad fad = basisdataPåfyldning();
         Destillering d = lavDestillering();
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.registrerPåfyldning(LocalDate.of(2021, 2, 28), 100, 101, fad, d)
+                () -> Controller.registrerPåfyldning(
+                        LocalDate.of(2021, 2, 28), 100, -1, fad, d)
         );
 
         assertEquals("Alkoholprocent skal være mellem 0 og 100",
                 exception.getMessage());
+        assertEquals(0, fad.getIndholdLiter());
+        assertNull(Controller.findPåfyldning(1));
     }
+
+    @Test
+    void registrerPåfyldning_TC13() {
+        Fad fad = basisdataPåfyldning();
+        Destillering d = lavDestillering();
+
+        Påfyldning resultat = Controller.registrerPåfyldning(
+                LocalDate.of(2021, 2, 28), 100, 0, fad, d);
+
+        assertNotNull(resultat);
+        assertSame(resultat, Controller.findPåfyldning(1));
+        assertEquals(100, fad.getIndholdLiter());
+    }
+
+    @Test
+    void registrerPåfyldning_TC14() {
+        Fad fad = basisdataPåfyldning();
+        Destillering d = lavDestillering();
+
+        Påfyldning resultat = Controller.registrerPåfyldning(
+                LocalDate.of(2021, 2, 28), 100, 100, fad, d);
+
+        assertNotNull(resultat);
+        assertSame(resultat, Controller.findPåfyldning(1));
+        assertEquals(100, fad.getIndholdLiter());
+    }
+
+    @Test
+    void registrerPåfyldning_TC15() {
+        Fad fad = basisdataPåfyldning();
+        Destillering d = lavDestillering();
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.registrerPåfyldning(
+                        LocalDate.of(2021, 2, 28), 100, 101, fad, d)
+        );
+
+        assertEquals("Alkoholprocent skal være mellem 0 og 100",
+                exception.getMessage());
+        assertEquals(0, fad.getIndholdLiter());
+        assertNull(Controller.findPåfyldning(1));
+    }
+
 
     //opretLager()
 
@@ -897,9 +997,23 @@ class ControllerTest {
 
     @Test
     void opretLager_TC2() {
+        Lager l1 = Controller.opretLager("Sall");
+        Lager l2 = Controller.opretLager("Sall");
+
+        assertNotNull(l2);
+        assertEquals(1, l1.getLagerId());
+        assertEquals(2, l2.getLagerId());
+        assertEquals("Sall", l2.getAdresse());
+        assertNotSame(l1, l2);
+        assertSame(l1, Controller.findLager(1));
+        assertSame(l2, Controller.findLager(2));
+    }
+
+    @Test
+    void opretLager_TC3() {
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.opretLager(" ")
+                () -> Controller.opretLager(null)
         );
 
         assertEquals("Angiv lagerets adresse",
@@ -908,13 +1022,39 @@ class ControllerTest {
     }
 
     @Test
-    void opretLager_TC3() {
-        Lager l1 = Controller.opretLager("Sall");
-        Lager l2 = Controller.opretLager("Aarhus");
+    void opretLager_TC4() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.opretLager("")
+        );
 
-        assertEquals(1, l1.getLagerId());
-        assertEquals(2, l2.getLagerId());
+        assertEquals("Angiv lagerets adresse",
+                exception.getMessage());
+        assertNull(Controller.findLager(1));
     }
+
+    @Test
+    void opretLager_TC5() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.opretLager("   ")
+        );
+
+        assertEquals("Angiv lagerets adresse",
+                exception.getMessage());
+        assertNull(Controller.findLager(1));
+    }
+
+    @Test
+    void opretLager_TC6() {
+        Lager resultat = Controller.opretLager("  Sall  ");
+
+        assertNotNull(resultat);
+        assertEquals(1, resultat.getLagerId());
+        assertEquals("Sall", resultat.getAdresse());
+        assertSame(resultat, Controller.findLager(1));
+    }
+
 
     //opretReol()
 
@@ -968,127 +1108,190 @@ class ControllerTest {
         assertEquals(0, lager.getAntalPladser());
     }
 
+    @Test
+    void opretReol_TC5(){
+        Lager lager = Controller.opretLager("Sall");
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.opretReol(lager, 1, 3, 0)
+        );
+
+        assertEquals("Antal reoler, hylder og pladser skal være større end 0",
+                exception.getMessage());
+        assertEquals(0, lager.getAntalPladser());
+    }
+
+    @Test
+    void opretReol_TC6() {
+        Lager lager = Controller.opretLager("Sall");
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.opretReol(lager, 0, 1, 1)
+        );
+
+        assertEquals("Antal reoler, hylder og pladser skal være større end 0",
+                exception.getMessage());
+        assertEquals(0, lager.getAntalPladser());
+    }
+
+    @Test
+    void opretReol_TC7() {
+        Lager lager = Controller.opretLager("Sall");
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.opretReol(lager, -1, 1, 1)
+        );
+
+        assertEquals("Antal reoler, hylder og pladser skal være større end 0",
+                exception.getMessage());
+        assertEquals(0, lager.getAntalPladser());
+    }
+
+
     //placerFad()
 
     @Test
     void placerFad_TC1() {
-        Lager lager = Controller.opretLager("Sall");
-        Controller.opretReol(lager, 3, 2, 1);
-        Fad fad = Controller.opretFad(130, "Casknolia", "Sherry");
+        Lager lager = basisdataPlacerFad();
+        Fad f1 = Controller.findFad(1);
 
-        Controller.placerFad(fad, lager, 3, 2, 1);
+        Controller.placerFad(f1, lager, 2, 3, 1);
 
-        assertEquals("Lager 1 (Sall), reol 3, hylde 2, plads 1",
-                Controller.findFadPlacering(fad.getFadId()));
-        assertSame(lager, fad.getLager());
-        assertFalse(lager.findLagerplacering(3, 2, 1).erLedig());
+
+        assertSame(lager, f1.getLager());
+        assertSame(f1, lager.findLagerplacering(2, 3, 1).getFad());
+        assertFalse(lager.findLagerplacering(2, 3, 1).erLedig());
     }
 
     @Test
     void placerFad_TC2() {
-        Lager lager = Controller.opretLager("Sall");
-        Controller.opretReol(lager, 1, 1, 2);
-        Fad fad1 = Controller.opretFad(130, "A", "Sherry");
-        Fad fad2 = Controller.opretFad(130, "B", "Bourbon");
+        Lager lager = basisdataPlacerFad();
+        Fad f1 = Controller.findFad(1);
 
-        Controller.placerFad(fad1, lager, 1, 1, 1);
-        Controller.placerFad(fad2, lager, 1, 1, 2);
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.placerFad(f1, lager, 9, 3, 1)
+        );
 
-        assertEquals("Lager 1 (Sall), reol 1, hylde 1, plads 1",
-                Controller.findFadPlacering(fad1.getFadId()));
-        assertEquals("Lager 1 (Sall), reol 1, hylde 1, plads 2",
-                Controller.findFadPlacering(fad2.getFadId()));
+        assertEquals("Reol 9, hylde 3, plads 1 findes ikke",
+                exception.getMessage());
+        assertNull(f1.getLagerplacering());
     }
 
     @Test
     void placerFad_TC3() {
-        Lager lager = Controller.opretLager("Sall");
-        Controller.opretReol(lager, 1, 1, 2);
-        Fad fad = Controller.opretFad(130, "Casknolia", "Sherry");
-        Controller.placerFad(fad, lager, 1, 1, 1);
-
-        Controller.placerFad(fad, lager, 1, 1, 2);
-
-        assertTrue(lager.findLagerplacering(1, 1, 1).erLedig());
-        assertFalse(lager.findLagerplacering(1, 1, 2).erLedig());
-    }
-
-    @Test
-    void placerFad_TC4() {
-        Fad fad = Controller.opretFad(130, "Casknolia", "Sherry");
+        Lager lager = basisdataPlacerFad();
+        Fad f1 = Controller.findFad(1);
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.placerFad(fad, null, 1, 1, 1)
+                () -> Controller.placerFad(f1, null, 2, 3, 1)
         );
 
         assertEquals("Der skal vælges et lager",
                 exception.getMessage());
+        assertNull(f1.getLagerplacering());
     }
 
     @Test
-    void placerFad_TC5() {
-        Lager lager = Controller.opretLager("Sall");
-        Controller.opretReol(lager, 1, 1, 1);
+    void placerFad_TC4() {
+        Lager lager = basisdataPlacerFad();
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.placerFad(null, lager, 1, 1, 1)
+                () -> Controller.placerFad(null, lager, 2, 3, 1)
         );
 
         assertEquals("Der skal vælges et fad",
                 exception.getMessage());
+        assertTrue(lager.findLagerplacering(2, 3, 1).erLedig());
+    }
+
+    @Test
+    void placerFad_TC5() {
+        Lager lager = basisdataPlacerFad();
+        Fad f1 = Controller.findFad(1);
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.placerFad(f1, lager, 2, 9, 1)
+        );
+
+        assertEquals("Reol 2, hylde 9, plads 1 findes ikke",
+                exception.getMessage());
+        assertNull(f1.getLagerplacering());
     }
 
     @Test
     void placerFad_TC6() {
-        Lager lager = Controller.opretLager("Sall");
-        Fad fad = Controller.opretFad(130, "Casknolia", "Sherry");
+        Lager lager = basisdataPlacerFad();
+        Fad f1 = Controller.findFad(1);
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.placerFad(fad, lager, 9, 9, 9)
+                () -> Controller.placerFad(f1, lager, 2, 3, 9)
         );
 
-        assertEquals("Reol 9, hylde 9, plads 9 findes ikke",
+        assertEquals("Reol 2, hylde 3, plads 9 findes ikke",
                 exception.getMessage());
-        assertEquals("Fadet er ikke placeret", Controller.findFadPlacering(fad.getFadId()));
+        assertNull(f1.getLagerplacering());
     }
 
     @Test
     void placerFad_TC7() {
-        Lager lager = Controller.opretLager("Sall");
-        Controller.opretReol(lager, 1, 1, 1);
-        Fad fad1 = Controller.opretFad(130, "A", "Sherry");
-        Fad fad2 = Controller.opretFad(130, "B", "Bourbon");
-        Controller.placerFad(fad1, lager, 1, 1, 1);
+        Lager lager = basisdataPlacerFad();
+        Fad f1 = Controller.findFad(1);
+        Fad f2 = Controller.findFad(2);
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.placerFad(fad2, lager, 1, 1, 1)
+                () -> Controller.placerFad(f1, lager, 2, 3, 2)
         );
 
         assertEquals("Pladsen er allerede optaget",
                 exception.getMessage());
-        assertSame(fad1, lager.findLagerplacering(1, 1, 1).getFad());
-        assertNull(fad2.getLagerplacering());
-    }
-
-    //findFadPlacering()
-
-    @Test
-    void findFadPlacering_TC1() {
-        String resultat = Controller.findFadPlacering(1);
-
-        assertEquals("Fadet er ikke placeret", resultat);
+        assertSame(f2, lager.findLagerplacering(2, 3, 2).getFad());
+        assertNull(f1.getLagerplacering());
     }
 
     @Test
-    void findFadPlacering_TC2() {
-        String resultat = Controller.findFadPlacering(99);
+    void placerFad_TC8() {
+        Lager lager = basisdataPlacerFad();
+        Fad f2 = Controller.findFad(2);
 
-        assertEquals("Fad nr. 99 findes ikke", resultat);
+        Controller.placerFad(f2, lager, 2, 3, 1);
+
+        assertTrue(lager.findLagerplacering(2, 3, 2).erLedig());
+        assertFalse(lager.findLagerplacering(2, 3, 1).erLedig());
+        assertSame(f2, lager.findLagerplacering(2, 3, 1).getFad());
+        assertSame(lager.findLagerplacering(2, 3, 1),
+                f2.getLagerplacering());
     }
+
+    @Test
+    void placerFad_TC9() {
+        Lager lager = basisdataPlacerFad();
+        Fad f1 = Controller.findFad(1);
+
+        Controller.placerFad(f1, lager, 2, 3, 1);
+
+        Lagerplacering gammelPlacering = f1.getLagerplacering();
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.placerFad(f1, lager, 2, 3, 1)
+        );
+
+        assertEquals("Pladsen er allerede optaget",
+                exception.getMessage());
+        assertSame(gammelPlacering, f1.getLagerplacering());
+        assertSame(f1, gammelPlacering.getFad());
+        assertFalse(gammelPlacering.erLedig());
+    }
+
 
     //findLedigePladser()
 
@@ -1136,43 +1339,108 @@ class ControllerTest {
 
     @Test
     void findOptagnePladser_TC2() {
-        Lager lager = Controller.opretLager("Sall");
-        Controller.opretReol(lager, 1, 1, 3);
-        Controller.placerFad(Controller.findFad(1), lager, 1, 1, 2);
+        Fad f3 = Controller.findFad(1);
 
-        ArrayList<Lagerplacering> resultat = Controller.findOptagnePladser();
+        ArrayList<Lagerplacering> resultat =
+                Controller.findOptagnePladser();
 
-        assertEquals(1, resultat.size());
-        assertSame(lager.findLagerplacering(1, 1, 2), resultat.get(0));
+        assertNull(f3.getLagerplacering());
+        assertTrue(resultat.isEmpty());
     }
 
     @Test
     void findOptagnePladser_TC3() {
         Lager lager = Controller.opretLager("Sall");
-        Controller.opretReol(lager, 1, 1, 3);
-        Fad fad = Controller.findFad(1);
-        Controller.placerFad(fad, lager, 1, 1, 1);
+        Controller.opretReol(lager, 1, 1, 2);
 
-        Controller.placerFad(fad, lager, 1, 1, 3);
-        ArrayList<Lagerplacering> resultat = Controller.findOptagnePladser();
+        Fad f1 = Controller.findFad(1);
+        Fad f2 = Controller.opretFad(200, "L", "Vin");
+        Fad f3 = Controller.opretFad(200, "L", "Vin");
+
+        Controller.placerFad(f1, lager, 1, 1, 1);
+        Controller.placerFad(f2, lager, 1, 1, 2);
+
+        Lagerplacering p1 = lager.findLagerplacering(1, 1, 1);
+        Lagerplacering p2 = lager.findLagerplacering(1, 1, 2);
+
+        ArrayList<Lagerplacering> resultat =
+                Controller.findOptagnePladser();
+
+        assertEquals(2, resultat.size());
+        assertSame(p1, resultat.get(0));
+        assertSame(p2, resultat.get(1));
+        assertNull(f3.getLagerplacering());
+    }
+
+    @Test
+    void findOptagnePladser_TC4() {
+        Lager lager = Controller.opretLager("Sall");
+        Controller.opretReol(lager, 1, 1, 2);
+
+        Fad f1 = Controller.findFad(1);
+        Controller.opretFad(200, "L", "Vin");
+        Controller.opretFad(200, "L", "Vin");
+
+        Controller.placerFad(f1, lager, 1, 1, 1);
+
+        Lagerplacering p1 = lager.findLagerplacering(1, 1, 1);
+        Lagerplacering p2 = lager.findLagerplacering(1, 1, 2);
+
+        Controller.placerFad(f1, lager, 1, 1, 2);
+
+        ArrayList<Lagerplacering> resultat =
+                Controller.findOptagnePladser();
 
         assertEquals(1, resultat.size());
-        assertSame(lager.findLagerplacering(1, 1, 3), resultat.get(0));
+        assertSame(p2, resultat.get(0));
+        assertFalse(resultat.contains(p1));
+        assertTrue(p1.erLedig());
+        assertFalse(p2.erLedig());
     }
 
     //erTom()
 
     @Test
     void erTom_TC1() {
+        Storage.ryd();
+        boolean resultat = Controller.erTom();
+
+        assertTrue(resultat);
+    }
+
+    @Test
+    void erTom_TC2() {
+        Storage.ryd();
+        Controller.opretMark("stadgård");
+
         boolean resultat = Controller.erTom();
 
         assertFalse(resultat);
     }
 
     @Test
-    void erTom_TC2() {
+    void erTom_TC3(){
+        Storage.ryd();
+        Controller.opretFad(200, "L", "Vin");
+         boolean resultat = Controller.erTom();
+
+         assertFalse(resultat);
+    }
+
+    @Test
+    void erTom_TC4(){
         Storage.ryd();
 
+        Controller.opretLager("Sall");
+        boolean resultat = Controller.erTom();
+
+        assertFalse(resultat);
+    }
+
+    @Test
+    void erTom_TC5(){
+        Storage.ryd();
+        Controller.opretMedarbejder("Snævar");
         boolean resultat = Controller.erTom();
 
         assertTrue(resultat);
@@ -1231,109 +1499,232 @@ class ControllerTest {
                 exception.getMessage());
     }
 
+
     //findFadeKlarTilTapning()
 
     @Test
     void findFadeKlarTilTapning_TC1() {
-        Destillering d = lavDestillering();
-        Fad gammelt = Controller.opretFad(130, "A", "Sherry");
-        Fad nyt = Controller.opretFad(130, "B", "Bourbon");
-        Controller.registrerPåfyldning(LocalDate.of(2021, 3, 1), 100, 63, gammelt, d);
-        Controller.registrerPåfyldning(LocalDate.now(), 100, 63, nyt, d);
+        Storage.ryd();
 
-        ArrayList<Fad> resultat = Controller.findFadeKlarTilTapning();
+        ArrayList<Fad> resultat =
+                Controller.findFadeKlarTilTapning();
 
-        assertTrue(resultat.contains(gammelt));
-        assertFalse(resultat.contains(nyt));
+        assertTrue(resultat.isEmpty());
     }
 
     @Test
     void findFadeKlarTilTapning_TC2() {
-        Fad tomt = Controller.findFad(1);
+        Fad f1 = Controller.findFad(1);
+
+        ArrayList<Fad> resultat =
+                Controller.findFadeKlarTilTapning();
+
+        assertTrue(resultat.isEmpty());
+        assertFalse(resultat.contains(f1));
+    }
+
+    @Test
+    void findFadeKlarTilTapning_TC3() {
+        LocalDate dato = LocalDate.now();
+        Destillering d = lavDestillering();
+        Fad f2 = Controller.findFad(1);
+
+        påfyldFadMedDato(f2, d, dato.minusYears(3).plusDays(1));
+
+        ArrayList<Fad> resultat =
+                Controller.findFadeKlarTilTapning();
+
+        assertTrue(resultat.isEmpty());
+        assertFalse(resultat.contains(f2));
+    }
+
+    @Test
+    void findFadeKlarTilTapning_TC4() {
+        LocalDate dato = LocalDate.now();
+        Destillering d = lavDestillering();
+        Fad f3 = Controller.findFad(1);
+
+        påfyldFadMedDato(f3, d, dato.minusYears(3));
+
+        ArrayList<Fad> resultat =
+                Controller.findFadeKlarTilTapning();
+
+        assertEquals(1, resultat.size());
+        assertSame(f3, resultat.get(0));
+    }
+
+    @Test
+    void findFadeKlarTilTapning_TC5() {
+        LocalDate dato = LocalDate.now();
+        Destillering d = lavDestillering();
+        Fad f4 = Controller.findFad(1);
+
+        påfyldFadMedDato(f4, d, dato.minusYears(3).minusDays(1));
+
+        ArrayList<Fad> resultat =
+                Controller.findFadeKlarTilTapning();
+
+        assertEquals(1, resultat.size());
+        assertSame(f4, resultat.get(0));
+    }
+
+    @Test
+    void findFadeKlarTilTapning_TC6() {
+        LocalDate dato = LocalDate.now();
+        Destillering d = lavDestillering();
+        Fad f5 = Controller.findFad(1);
+
+        påfyldFadMedDato(f5, d, dato.minusYears(4));
+        påfyldFadMedDato(f5, d, dato.minusYears(1));
+
+        ArrayList<Fad> resultat =
+                Controller.findFadeKlarTilTapning();
+
+        assertTrue(resultat.isEmpty());
+        assertFalse(resultat.contains(f5));
+    }
+
+    @Test
+    void findFadeKlarTilTapning_TC7() {
+        LocalDate dato = LocalDate.now();
+        Destillering d = lavDestillering();
+
+        Fad f1 = Controller.findFad(1);
+        Fad f2 = Controller.opretFad(200, "L", "Vin");
+        Fad f3 = Controller.opretFad(200, "L", "Vin");
+        Fad f4 = Controller.opretFad(200, "L", "Vin");
+        Fad f5 = Controller.opretFad(200, "L", "Vin");
+
+        påfyldFadMedDato(f2, d, dato.minusYears(3).plusDays(1));
+        påfyldFadMedDato(f3, d, dato.minusYears(3));
+        påfyldFadMedDato(f4, d, dato.minusYears(3).minusDays(1));
+        påfyldFadMedDato(f5, d, dato.minusYears(4));
+        påfyldFadMedDato(f5, d, dato.minusYears(1));
 
         ArrayList<Fad> resultat = Controller.findFadeKlarTilTapning();
 
-        assertFalse(resultat.contains(tomt));
+        assertEquals(2, resultat.size());
+        assertTrue(resultat.contains(f3));
+        assertTrue(resultat.contains(f4));
+        assertFalse(resultat.contains(f1));
+        assertFalse(resultat.contains(f2));
+        assertFalse(resultat.contains(f5));
     }
+
+
 
     //opretBlanding()
 
     @Test
     void opretBlanding_TC1() {
-        Blanding resultat = Controller.opretBlanding(BLANDINGSDATO, "A", 46, 20, "Dal", "Lækker");
+        Blanding resultat = Controller.opretBlanding(
+                BLANDINGSDATO, "A", 46, 20, "Dal", "Lækker");
 
         assertNotNull(resultat);
         assertEquals(1, resultat.getBlandingId());
+        assertEquals(BLANDINGSDATO, resultat.getDato());
         assertEquals("A", resultat.getNavn());
         assertEquals(46, resultat.getAlkoholprocent());
         assertEquals(20, resultat.getVandLiter());
         assertEquals("Dal", resultat.getVandKilde());
+        assertEquals("Lækker", resultat.getBeskrivelse());
         assertSame(resultat, Controller.findBlanding(1));
     }
 
     @Test
     void opretBlanding_TC2() {
-        Blanding resultat = Controller.opretBlanding(BLANDINGSDATO, "A", 52.2, 0, "Dal", "");
+        Blanding b1 = Controller.opretBlanding(
+                BLANDINGSDATO, "A", 52.2, 0, null, "");
 
-        assertNull(resultat.getVandKilde());
+        Blanding b2 = Controller.opretBlanding(
+                BLANDINGSDATO, "A", 52.2, 0, null, "");
+
+        assertEquals(1, b1.getBlandingId());
+        assertEquals(2, b2.getBlandingId());
+        assertNotSame(b1, b2);
+        assertSame(b1, Controller.findBlanding(1));
+        assertSame(b2, Controller.findBlanding(2));
     }
 
     @Test
     void opretBlanding_TC3() {
-        Blanding resultat = Controller.opretBlanding(BLANDINGSDATO, "A", 40, 0, null, "");
+        Blanding resultat = Controller.opretBlanding(
+                BLANDINGSDATO, "A", 52.2, 0, "Dal", "");
 
         assertNotNull(resultat);
+        assertEquals(0, resultat.getVandLiter());
+        assertNull(resultat.getVandKilde());
+        assertSame(resultat, Controller.findBlanding(1));
     }
 
     @Test
     void opretBlanding_TC4() {
-        IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> Controller.opretBlanding(null, "A", 52.2, 0, null, "")
-        );
+        Blanding resultat = Controller.opretBlanding(
+                BLANDINGSDATO, "A", 40, 0, null, "");
 
-        assertEquals("Vælg en dato for blandingen",
-                exception.getMessage());
+        assertNotNull(resultat);
+        assertEquals(40, resultat.getAlkoholprocent());
+        assertSame(resultat, Controller.findBlanding(1));
     }
 
     @Test
     void opretBlanding_TC5() {
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.opretBlanding(BLANDINGSDATO, " ", 52.2, 0, null, "")
+                () -> Controller.opretBlanding(
+                        null, "A", 52.2, 0, null, "")
         );
 
-        assertEquals("Blandingen skal have et navn",
+        assertEquals("Vælg en dato for blandingen",
                 exception.getMessage());
+        assertNull(Controller.findBlanding(1));
     }
 
     @Test
     void opretBlanding_TC6() {
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.opretBlanding(BLANDINGSDATO, "A", 39.9, 0, null, "")
+                () -> Controller.opretBlanding(
+                        BLANDINGSDATO, " ", 52.2, 0, null, "")
         );
 
-        assertEquals("Whisky skal have en alkoholprocent mellem 40 og 100",
+        assertEquals("Blandingen skal have et navn",
                 exception.getMessage());
+        assertNull(Controller.findBlanding(1));
     }
 
     @Test
     void opretBlanding_TC7() {
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.opretBlanding(BLANDINGSDATO, "A", 48, -1, "Dal", "")
+                () -> Controller.opretBlanding(
+                        BLANDINGSDATO, "A", 39.9, 0, null, "")
         );
 
-        assertEquals("Mængden af vand kan ikke være negativ",
+        assertEquals("Whisky skal have en alkoholprocent mellem 40 og 100",
                 exception.getMessage());
+        assertNull(Controller.findBlanding(1));
     }
 
     @Test
     void opretBlanding_TC8() {
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.opretBlanding(BLANDINGSDATO, "A", 48, 5, " ", "")
+                () -> Controller.opretBlanding(
+                        BLANDINGSDATO, "A", 52.2, -1, null, "")
+        );
+
+        assertEquals("Mængden af vand kan ikke være negativ",
+                exception.getMessage());
+        assertNull(Controller.findBlanding(1));
+    }
+
+    @Test
+    void opretBlanding_TC9() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.opretBlanding(
+                        BLANDINGSDATO, "A", 52.2, 5, " ", "")
         );
 
         assertEquals("Angiv hvor vandet kommer fra",
@@ -1342,13 +1733,28 @@ class ControllerTest {
     }
 
     @Test
-    void opretBlanding_TC9() {
-        Blanding b1 = Controller.opretBlanding(BLANDINGSDATO, "A", 52.2, 0, null, "");
-        Blanding b2 = Controller.opretBlanding(BLANDINGSDATO, "B", 52.2, 0, null, "");
+    void opretBlanding_TC10() {
+        Blanding resultat = Controller.opretBlanding(
+                BLANDINGSDATO, "A", 100, 0, null, "");
 
-        assertEquals(1, b1.getBlandingId());
-        assertEquals(2, b2.getBlandingId());
+        assertNotNull(resultat);
+        assertEquals(100, resultat.getAlkoholprocent());
+        assertSame(resultat, Controller.findBlanding(1));
     }
+
+    @Test
+    void opretBlanding_TC11() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.opretBlanding(
+                        BLANDINGSDATO, "A", 101, 0, null, "")
+        );
+
+        assertEquals("Whisky skal have en alkoholprocent mellem 40 og 100",
+                exception.getMessage());
+        assertNull(Controller.findBlanding(1));
+    }
+
 
     //tilføjFadTilBlanding()
 

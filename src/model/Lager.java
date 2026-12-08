@@ -32,9 +32,10 @@ public class Lager implements Serializable {
         if (reoler.containsKey(reol)) {
             throw new IllegalArgumentException("Reol " + reol + " findes allerede");
         }
-        if (antalHylder <= 0 || pladserPrHylde <= 0) {
-            throw new IllegalArgumentException("Antal hylder og pladser skal være større end 0");
+        if (reol <= 0 || antalHylder <= 0 || pladserPrHylde <= 0 ) {
+            throw new IllegalArgumentException("Antal reoler, hylder og pladser skal være større end 0");
         }
+
 
         Map<Integer, Map<Integer, Lagerplacering>> hylder = new TreeMap<>();
         for (int hylde = 1; hylde <= antalHylder; hylde++) {
