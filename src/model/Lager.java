@@ -83,6 +83,17 @@ public class Lager implements Serializable {
         }
         return ledige;
     }
+    public int getHøjesteReolNr() {
+        int højeste = 0;
+
+        for (int reolNr : reoler.keySet()) {
+            if (reolNr > højeste) {
+                højeste = reolNr;
+            }
+        }
+
+        return højeste;
+    }
 
     @Override
     public String toString() {
