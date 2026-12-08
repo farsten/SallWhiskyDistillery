@@ -1,6 +1,7 @@
 package gui;
 
 import controller.Controller;
+import javafx.beans.binding.Bindings;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
@@ -16,7 +17,6 @@ import java.util.Map;
 
 public class OpretBlandingPane extends GridPane {
     //blandingID, navn, dato, alkoholprocent, vandKilde, vandLiter og beskrivelse
-    TextField txfBlandingID;
     TextField txfNavn;
     DatePicker dpDato;
     TextField txfAlkoProcent;
@@ -28,6 +28,7 @@ public class OpretBlandingPane extends GridPane {
     ListView<String> lvwTilføjedeFade;
     Label lblSamletLiter;
     ComboBox<String> cbFadType;
+    private Button btnOpretBlanding;
     private Map<Fad, Integer> valgteFade = new LinkedHashMap<>();
 
 
@@ -46,14 +47,14 @@ public class OpretBlandingPane extends GridPane {
         lblOverskrift.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         //Labels for blandingID, navn, dato, alkoholprocent, vandKilde, vandLiter og beskrivelse
-        Label lblNavn = new Label("Navn");
-        Label lblDato = new Label("Dato for blanding");
-        Label lblAlkoProcent = new Label("Alkoholprocent");
+        Label lblNavn = new Label("Navn   (*)");
+        Label lblDato = new Label("Dato for blanding   (*)");
+        Label lblAlkoProcent = new Label("Alkoholprocent   (*)");
         Label lblVandKilde = new Label("Vandkilde");
         Label lblLiterVand = new Label("Antal liter");
         Label lblBeskrivelse = new Label("Beskrivelse");
-        Label lblFade = new Label("Vælg fad");
-        Label lblLiterPrFad = new Label("Antal liter fra fad");
+        Label lblFade = new Label("Vælg fad   (*)");
+        Label lblLiterPrFad = new Label("Antal liter fra fad   (*)");
         Label lblValgteFade = new Label("Tilføjede fade");
         lblValgteFade.setStyle("-fx-font-weight: bold;");
         lblSamletLiter = new Label("Samlet: 0 liter");
@@ -95,11 +96,12 @@ public class OpretBlandingPane extends GridPane {
         txfAntalLiter = new TextField();
         lvwTilføjedeFade = new ListView<>();
         cbFadType = new ComboBox<>();
-        add(txfNavn, 0, 2,3,1);
+        add(txfNavn, 0, 2, 3, 1);
         add(dpDato, 0, 4);
         add(txfAlkoProcent, 2, 4);
         add(txfVandKilde, 0, 6);
         add(txfVandLiter, 2, 6);
+
         add(txaBeskrivelse, 0, 8, 3, 3);
         txaBeskrivelse.setPrefSize(400, 300);
         add(cbFad1, 6, 2);
@@ -107,26 +109,64 @@ public class OpretBlandingPane extends GridPane {
         add(txfAntalLiter, 6, 4);
         add(lvwTilføjedeFade, 6, 6, 2, 5);
         lvwTilføjedeFade.setPrefSize(200, 250);
+        txfVandLiter.setDisable(true);
 
-
+        txfVandKilde.textProperty().addListener((obs, oldValue, newValue) -> {
+            txfVandLiter.setDisable(newValue.trim().isEmpty());
+        });
         //Button for tilføjelse af fad, fjernelse af fad og for oprettelse
         Button btnTilføjFad = new Button("Tilføj fad");
         add(btnTilføjFad, 12, 4);
         btnTilføjFad.setOnAction(event -> tilføjAction());
 
         Button btnFjern = new Button("Fjern fad");
-        add(btnFjern,12,6);
+        add(btnFjern, 12, 6);
         btnFjern.setOnAction(event -> fjernAction());
 
-        Button btnOpretBlanding = new Button("Opret");
+        btnOpretBlanding = new Button("Opret");
         add(btnOpretBlanding, 12, 11);
+        btnOpretBlanding.setDisable(true);
+
+        /*Listeners der holder øje med om felterne er udfyldte. Når de er, aktiveres opret-knappen.
+        Tager tilmed højde for, hvis vandkilde udfyldes, men uden at angive liter-antal*/
+        txfNavn.textProperty().addListener((obs, oldValue, newValue) -> {
+            updateOpretKnap();
+        });
+
+        dpDato.valueProperty().addListener((obs, oldValue, newValue) -> {
+            updateOpretKnap();
+        });
+
+        txfAlkoProcent.textProperty().addListener((obs, oldValue, newValue) -> {
+            updateOpretKnap();
+        });
+
+        txfVandKilde.textProperty().addListener((obs, oldValue, newValue) -> {
+            updateOpretKnap();
+        });
+
+        txfVandLiter.textProperty().addListener((obs, oldValue, newValue) -> {
+            updateOpretKnap();
+        });
         btnOpretBlanding.setOnAction(event -> opretAction());
+
 
         updateFadComboBox();
     }
 
+    public void updateOpretKnap() {
+        btnOpretBlanding.setDisable(txfNavn.getText().isBlank() || dpDato.getValue() == null || txfAlkoProcent.getText().isBlank()
+                || valgteFade.isEmpty() || (!txfVandKilde.getText().isBlank() && txfVandLiter.getText().isBlank()));
+    }
+
     public void updateFadComboBox() {
-        cbFad1.getItems().setAll(Storage.getFade());
+        cbFad1.getItems().clear();
+        for (Fad fad : Storage.getFade()) {
+            if (Controller.beregnLiterTilbageFad(fad) > 0) {
+                cbFad1.getItems().add(fad);
+            }
+        }
+
     }
 
     private void updateTilføjedeFadeListView() {
@@ -137,6 +177,7 @@ public class OpretBlandingPane extends GridPane {
 
             lvwTilføjedeFade.getItems().add("Fad-ID: " + fad.getFadId() + "  -  " + antalLiter + " liter");
         }
+        updateOpretKnap();
     }
 
     private void updateSamletLiter() {
@@ -211,13 +252,13 @@ public class OpretBlandingPane extends GridPane {
         String alkoProcentTekst = txfAlkoProcent.getText().trim();
         double alkoProcent;
         String vandLiterTekst = txfVandLiter.getText().trim();
-        double vandLiter;
+        double vandLiter = 0;
         String vandkilde = txfVandKilde.getText().trim();
         String beskrivelse = txaBeskrivelse.getText().trim();
 
+
         if (dato == null
-                || navn.isEmpty() || alkoProcentTekst.isEmpty()
-                || vandLiterTekst.isEmpty()) {
+                || navn.isEmpty() || alkoProcentTekst.isEmpty()) {
 
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Manglende information");
@@ -236,13 +277,15 @@ public class OpretBlandingPane extends GridPane {
             return;
         }
 
-        try {
-            vandLiter = Double.parseDouble(vandLiterTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("'Antal liter vand' skal være et tal");
-            alert.showAndWait();
-            return;
+        if (!vandkilde.isBlank()) {
+            try {
+                vandLiter = Double.parseDouble(vandLiterTekst);
+            } catch (NumberFormatException e) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setHeaderText("'Antal liter vand' skal være et tal");
+                alert.showAndWait();
+                return;
+            }
         }
 
         if (valgteFade.isEmpty()) {

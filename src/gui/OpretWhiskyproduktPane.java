@@ -98,7 +98,13 @@ public class OpretWhiskyproduktPane extends GridPane {
     }
 
     public void updateBlandingComboBox() {
-        cbBlanding.getItems().setAll(Storage.getBlandinger());
+        cbBlanding.getItems().clear();
+        for (Blanding blanding : Storage.getBlandinger()) {
+            if (Controller.beregnLiterTilbageBlanding(blanding) > 0.000001) {
+                cbBlanding.getItems().add(blanding);
+            }
+        }
+
     }
 
     public void producerWhiskyAction() {
@@ -147,7 +153,7 @@ public class OpretWhiskyproduktPane extends GridPane {
         }
 
         updateWhiskyTableView();
-
+        updateBlandingComboBox();
         dpTappeDato.setValue(null);
         cbBlanding.setValue(null);
         txfLiter.clear();

@@ -370,13 +370,7 @@ public class Controller {
             throw new IllegalArgumentException("Der skal vælges en blanding");
         }
 
-        double samlet = 0;
-        for (Fad fad : blanding.getFadList()) {
-            samlet += blanding.getLiterFraFad(fad);
-        }
-
-        return blanding.getVandLiter() + samlet;
-
+        return blanding.getTotalLiter() - beregnTappetLiter(blanding);
 
     }
 
