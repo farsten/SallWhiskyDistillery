@@ -8,11 +8,7 @@ import java.util.ArrayList;
 public class Storage {
     private static final String FILNAVN = "storage.ser";
 
-    // Alle lister samles i ét objekt, så hele datamodellen kan gemmes og hentes i ét hug.
-    // Så bevares referencerne mellem objekterne (fx fad <-> lagerplacering).
     private static class Data implements Serializable {
-        private static final long serialVersionUID = 1L;
-
         private final ArrayList<Lager> lagre = new ArrayList<>();
         private final ArrayList<Fad> fade = new ArrayList<>();
         private final ArrayList<Mark> marker = new ArrayList<>();
