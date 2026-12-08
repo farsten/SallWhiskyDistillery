@@ -13,8 +13,6 @@ import storage.Storage;
 import java.time.LocalDate;
 
 public class OpretWhiskyproduktPane extends GridPane {
-    TextField txfProduktID;
-    TextField txfFlaskeNr;
     DatePicker dpTappeDato;
     ComboBox<Blanding> cbBlanding;
     TextField txfLiter; //flaskens kapacitet

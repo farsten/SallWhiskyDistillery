@@ -356,6 +356,30 @@ public class Controller {
         return udtaget;
     }
 
+    // Hvor meget der er tilbage i et fad efter blanding
+    public static double beregnLiterTilbageFad(Fad fad) {
+        if (fad == null) {
+            throw new IllegalArgumentException("Der skal vælges et fad");
+        }
+        return fad.getIndholdLiter() - beregnUdtagetLiter(fad);
+    }
+
+    //Hvor mange liter der er i en blanding efter tapning
+    public static double beregnLiterTilbageBlanding(Blanding blanding) {
+        if (blanding == null) {
+            throw new IllegalArgumentException("Der skal vælges en blanding");
+        }
+
+        double samlet = 0;
+        for (Fad fad : blanding.getFadList()) {
+            samlet += fad.getStørrelse();
+        }
+
+        return blanding.getVandLiter() + samlet;
+
+
+    }
+
     //Hvor mange liter der er tappet på flasker fra en blanding
     public static double beregnTappetLiter(Blanding blanding) {
         if (blanding == null) {

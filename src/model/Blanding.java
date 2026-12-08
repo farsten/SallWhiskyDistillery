@@ -1,5 +1,7 @@
 package model;
 
+import controller.Controller;
+
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -104,6 +106,7 @@ public class Blanding implements Serializable {
     public String toString() {
         return "ID: " + blandingId +
                 ", '" + navn +
-                "', " + alkoholprocent + "%";
+                "', " + alkoholprocent + "%" +
+                "', " + "Liter tilbage" + Controller.beregnLiterTilbageBlanding(this) + " liter";
     }
 }

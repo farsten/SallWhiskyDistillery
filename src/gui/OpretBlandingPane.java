@@ -84,7 +84,7 @@ public class OpretBlandingPane extends GridPane {
                 if (fad == null) {
                     return "";
                 }
-                return String.valueOf("Fad-ID: " + fad.getFadId() + ", indeholder: " + fad.getIndholdLiter() + " liter");
+                return "Fad-ID: " + fad.getFadId() + ", indeholder: " + Controller.beregnLiterTilbageFad(fad) + " liter";
             }
 
             @Override
@@ -193,7 +193,7 @@ public class OpretBlandingPane extends GridPane {
             return;
         }
 
-        if (antalLiter > fad.getIndholdLiter()) {
+        if (antalLiter > Controller.beregnLiterTilbageFad(fad)) {
             GuiAlert.visFejl("Utilstrækkeligt indhold",
                     "Fadet indeholder kun " + fad.getIndholdLiter() + " liter");
             return;
@@ -278,6 +278,7 @@ public class OpretBlandingPane extends GridPane {
         valgteFade.clear();
 
         updateTilføjedeFadeListView();
+        updateFadComboBox();
         updateSamletLiter();
     }
 }
