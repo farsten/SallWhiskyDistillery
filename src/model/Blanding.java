@@ -107,6 +107,6 @@ public class Blanding implements Serializable {
         return "ID: " + blandingId +
                 ", '" + navn +
                 "', " + alkoholprocent + "%" +
-                "', " + "Liter tilbage" + Controller.beregnLiterTilbageBlanding(this) + " liter";
+                "', " + Controller.beregnLiterTilbageBlanding(this) + " L";
     }
 }

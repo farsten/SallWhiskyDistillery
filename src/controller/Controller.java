@@ -117,7 +117,7 @@ public class Controller {
         }
 
         //pladstjek på destilleringen: man kan ikke hælde mere på fade, end destilleringen gav
-        double resterende = beregnResterendeLiter(destillering);
+        double resterende = beregnResterendeLiterDestillering(destillering);
         if (liter > resterende) {
             throw new IllegalArgumentException("NM " + destillering.getNewMakeNr()
                     + " har kun " + resterende + " liter tilbage");
@@ -198,7 +198,7 @@ public class Controller {
         }
 
         //man kan ikke tappe mere fra fadet, end der er tilbage
-        double tilbage = fad.getIndholdLiter() - beregnUdtagetLiter(fad);
+        double tilbage = fad.getIndholdLiter() - beregnUdtagetLiterFadTilBlanding(fad);
         if (liter > tilbage) {
             throw new IllegalArgumentException("Fad nr. " + fad.getFadId()
                     + " har kun " + tilbage + " liter tilbage");
@@ -331,7 +331,7 @@ public class Controller {
 
     //Beregninger
     //Hvor mange liter der er tilbage af en destillering, som endnu ikke er hældt på fad
-    public static double beregnResterendeLiter(Destillering destillering) {
+    public static double beregnResterendeLiterDestillering(Destillering destillering) {
         if (destillering == null) {
             throw new IllegalArgumentException("Der skal vælges en destillering");
         }
@@ -345,7 +345,7 @@ public class Controller {
     }
 
     //Hvor mange liter der er tappet fra et fad til blandinger
-    public static double beregnUdtagetLiter(Fad fad) {
+    public static double beregnUdtagetLiterFadTilBlanding(Fad fad) {
         if (fad == null) {
             throw new IllegalArgumentException("Der skal vælges et fad");
         }
@@ -361,7 +361,7 @@ public class Controller {
         if (fad == null) {
             throw new IllegalArgumentException("Der skal vælges et fad");
         }
-        return fad.getIndholdLiter() - beregnUdtagetLiter(fad);
+        return fad.getIndholdLiter() - beregnUdtagetLiterFadTilBlanding(fad);
     }
 
     //Hvor mange liter der er i en blanding efter tapning
@@ -372,7 +372,7 @@ public class Controller {
 
         double samlet = 0;
         for (Fad fad : blanding.getFadList()) {
-            samlet += fad.getStørrelse();
+            samlet += blanding.getLiterFraFad(fad);
         }
 
         return blanding.getVandLiter() + samlet;

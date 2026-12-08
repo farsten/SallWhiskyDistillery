@@ -716,7 +716,7 @@ class ControllerTest {
         assertSame(resultat, Controller.findPåfyldning(1));
         assertTrue(fad.getPåfyldninger().contains(resultat));
         assertEquals(100, fad.getIndholdLiter());
-        assertEquals(300, Controller.beregnResterendeLiter(d));
+        assertEquals(300, Controller.beregnResterendeLiterDestillering(d));
     }
 
     @Test
@@ -1388,7 +1388,7 @@ class ControllerTest {
         Controller.tilføjFadTilBlanding(b1, fad, 30);
         Controller.tilføjFadTilBlanding(b2, fad, 20);
 
-        assertEquals(50, Controller.beregnUdtagetLiter(fad));
+        assertEquals(50, Controller.beregnUdtagetLiterFadTilBlanding(fad));
     }
 
     @Test
@@ -1522,7 +1522,7 @@ class ControllerTest {
 
         assertEquals("Fad nr. " + fad.getFadId() + " har kun 50.0 liter tilbage",
                 exception.getMessage());
-        assertEquals(50, Controller.beregnUdtagetLiter(fad));
+        assertEquals(50, Controller.beregnUdtagetLiterFadTilBlanding(fad));
     }
 
     //opretWhisky()
