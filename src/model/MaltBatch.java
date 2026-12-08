@@ -35,7 +35,7 @@ public class MaltBatch implements Serializable {
 
     @Override
     public String toString() {
-        return  batchId +
+        return "ID: " + batchId +
                 ", " + kornsort +
                 ", " + høstDato + ", " + mark;
     }

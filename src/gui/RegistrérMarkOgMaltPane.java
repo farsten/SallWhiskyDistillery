@@ -52,7 +52,7 @@ public class RegistrérMarkOgMaltPane extends GridPane {
         lblMarker.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
         add(lblMarker, 6, 0);
         add(lvwMarker, 6, 1, 4, 3);
-        lvwMarker.setPrefSize(300,200);
+        lvwMarker.setPrefSize(300, 200);
 
         updateMarkListView();
 
@@ -71,7 +71,7 @@ public class RegistrérMarkOgMaltPane extends GridPane {
 
         //Høstdato datepicker, Textfield for kornsort og VælgMark combobox
         dpHøstDato = new DatePicker();
-        add(dpHøstDato, 0,6 );
+        add(dpHøstDato, 0, 6);
 
         txfKornsort = new TextField();
         add(txfKornsort, 2, 6);
@@ -121,7 +121,7 @@ public class RegistrérMarkOgMaltPane extends GridPane {
             return;
         }
         updateMarkListView();
-
+        updateVælgMarkComboBox();
         txfMarkNavn.clear();
     }
 

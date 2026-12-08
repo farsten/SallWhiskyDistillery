@@ -26,7 +26,7 @@ public class VisHistorikPane extends GridPane {
         lblHistorik.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         //Labels for Vælg whiskuprodukt, indtast produkt-id, historik
-        Label lblVælgWhisky = new Label("Vælg whiskyprodukt ud fra whisky-ID");
+        Label lblVælgWhisky = new Label("Angiv whisky-ID");
         add(lblVælgWhisky, 0, 2);
 
         Label lblHistorikTxa = new Label("Produktets historik");
