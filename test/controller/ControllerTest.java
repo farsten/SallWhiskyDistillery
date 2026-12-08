@@ -41,20 +41,39 @@ class ControllerTest {
         return fad;
     }
 
-    //opretMark()
+
+    // opretMark()
 
     @Test
     void opretMark_TC1() {
+        Storage.ryd();
+
         Mark resultat = Controller.opretMark("Mosevang");
 
         assertNotNull(resultat);
+        assertEquals(1, resultat.getMarkId());
+        assertEquals("Mosevang", resultat.getNavn());
+        assertSame(resultat, Controller.findMark(1));
+    }
+
+    @Test
+    void opretMark_TC2() {
+        Storage.ryd();
+        Mark m1 = Controller.opretMark("Mosevang");
+
+        Mark resultat = Controller.opretMark("Mosevang");
+
+        assertNotNull(resultat);
+        assertEquals(1, m1.getMarkId());
         assertEquals(2, resultat.getMarkId());
         assertEquals("Mosevang", resultat.getNavn());
         assertSame(resultat, Controller.findMark(2));
     }
 
     @Test
-    void opretMark_TC2() {
+    void opretMark_TC3() {
+        Storage.ryd();
+
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
                 () -> Controller.opretMark(null)
@@ -62,10 +81,13 @@ class ControllerTest {
 
         assertEquals("Ugyldigt navn angivet",
                 exception.getMessage());
+        assertNull(Controller.findMark(1));
     }
 
     @Test
-    void opretMark_TC3() {
+    void opretMark_TC4() {
+        Storage.ryd();
+
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
                 () -> Controller.opretMark("")
@@ -73,10 +95,13 @@ class ControllerTest {
 
         assertEquals("Ugyldigt navn angivet",
                 exception.getMessage());
+        assertNull(Controller.findMark(1));
     }
 
     @Test
-    void opretMark_TC4() {
+    void opretMark_TC5() {
+        Storage.ryd();
+
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
                 () -> Controller.opretMark("   ")
@@ -84,33 +109,48 @@ class ControllerTest {
 
         assertEquals("Ugyldigt navn angivet",
                 exception.getMessage());
-        assertNull(Controller.findMark(2));
-    }
-
-    @Test
-    void opretMark_TC5() {
-        Mark resultat = Controller.opretMark("  Mosevang  ");
-
-        assertNotNull(resultat);
-        assertEquals("Mosevang", resultat.getNavn());
+        assertNull(Controller.findMark(1));
     }
 
     @Test
     void opretMark_TC6() {
-        Mark m2 = Controller.opretMark("Mosevang");
-        Mark m3 = Controller.opretMark("Engen");
+        Storage.ryd();
 
-        assertEquals(2, m2.getMarkId());
-        assertEquals(3, m3.getMarkId());
+        Mark resultat = Controller.opretMark("  Mosevang  ");
+
+        assertNotNull(resultat);
+        assertEquals("Mosevang", resultat.getNavn());
+        assertEquals(1, resultat.getMarkId());
+        assertSame(resultat, Controller.findMark(1));
     }
 
-    //opretFad()
+
+
+    // opretFad()
 
     @Test
     void opretFad_TC1() {
+        Storage.ryd();
+
         Fad resultat = Controller.opretFad(200, "L", "Vin");
 
         assertNotNull(resultat);
+        assertEquals(1, resultat.getFadId());
+        assertEquals(200, resultat.getStørrelse());
+        assertEquals("L", resultat.getLeverandør());
+        assertEquals("Vin", resultat.getTidligereIndhold());
+        assertSame(resultat, Controller.findFad(1));
+    }
+
+    @Test
+    void opretFad_TC2() {
+        Storage.ryd();
+        Fad f1 = Controller.opretFad(200, "L", "Vin");
+
+        Fad resultat = Controller.opretFad(200, "L", "Vin");
+
+        assertNotNull(resultat);
+        assertEquals(1, f1.getFadId());
         assertEquals(2, resultat.getFadId());
         assertEquals(200, resultat.getStørrelse());
         assertEquals("L", resultat.getLeverandør());
@@ -119,31 +159,37 @@ class ControllerTest {
     }
 
     @Test
-    void opretFad_TC2() {
+    void opretFad_TC3() {
+        Storage.ryd();
+
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
                 () -> Controller.opretFad(0, "L", "Vin")
         );
 
-        assertEquals(
-                "Fadets størrelse skal være større end 0 liter",
+        assertEquals("Fadets størrelse skal være større end 0 liter",
                 exception.getMessage());
+        assertNull(Controller.findFad(1));
     }
 
     @Test
-    void opretFad_TC3() {
+    void opretFad_TC4() {
+        Storage.ryd();
+
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
                 () -> Controller.opretFad(-5, "L", "Vin")
         );
 
-        assertEquals(
-                "Fadets størrelse skal være større end 0 liter",
+        assertEquals("Fadets størrelse skal være større end 0 liter",
                 exception.getMessage());
+        assertNull(Controller.findFad(1));
     }
 
     @Test
-    void opretFad_TC4() {
+    void opretFad_TC5() {
+        Storage.ryd();
+
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
                 () -> Controller.opretFad(200, null, "Vin")
@@ -151,10 +197,13 @@ class ControllerTest {
 
         assertEquals("Angiv fadets leverandør",
                 exception.getMessage());
+        assertNull(Controller.findFad(1));
     }
 
     @Test
-    void opretFad_TC5() {
+    void opretFad_TC6() {
+        Storage.ryd();
+
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
                 () -> Controller.opretFad(200, "", "Vin")
@@ -162,10 +211,13 @@ class ControllerTest {
 
         assertEquals("Angiv fadets leverandør",
                 exception.getMessage());
+        assertNull(Controller.findFad(1));
     }
 
     @Test
-    void opretFad_TC6() {
+    void opretFad_TC7() {
+        Storage.ryd();
+
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
                 () -> Controller.opretFad(200, "   ", "Vin")
@@ -173,35 +225,54 @@ class ControllerTest {
 
         assertEquals("Angiv fadets leverandør",
                 exception.getMessage());
-        assertNull(Controller.findFad(2));
-    }
-
-    @Test
-    void opretFad_TC7() {
-        Fad resultat = Controller.opretFad(200, "L", null);
-
-        assertNotNull(resultat);
-        assertEquals(2, resultat.getFadId());
-        assertNull(resultat.getTidligereIndhold());
-        assertSame(resultat, Controller.findFad(2));
+        assertNull(Controller.findFad(1));
     }
 
     @Test
     void opretFad_TC8() {
-        Fad f2 = Controller.opretFad(200, "L", "Vin");
-        Fad f3 = Controller.opretFad(130, "Casknolia", "Sherry");
+        Storage.ryd();
 
-        assertEquals(2, f2.getFadId());
-        assertEquals(3, f3.getFadId());
+        Fad resultat = Controller.opretFad(200, "L", null);
+
+        assertNotNull(resultat);
+        assertEquals(1, resultat.getFadId());
+        assertEquals(200, resultat.getStørrelse());
+        assertEquals("L", resultat.getLeverandør());
+        assertNull(resultat.getTidligereIndhold());
+        assertSame(resultat, Controller.findFad(1));
     }
 
-    //opretMaltBatch()
+
+    // opretMaltBatch()
 
     @Test
     void opretMaltBatch_TC1() {
-        MaltBatch resultat = Controller.opretMaltBatch("Irina", LocalDate.of(2020, 8, 1), mark);
+        Storage.ryd();
+        Mark mark = Controller.opretMark("Stadsgård");
+
+        MaltBatch resultat = Controller.opretMaltBatch(
+                "Irina", LocalDate.of(2020, 8, 1), mark);
 
         assertNotNull(resultat);
+        assertEquals(1, resultat.getBatchId());
+        assertEquals("Irina", resultat.getKornsort());
+        assertSame(mark, resultat.getMark());
+        assertSame(resultat, Controller.findMaltBatch(1));
+    }
+
+    @Test
+    void opretMaltBatch_TC2() {
+        Storage.ryd();
+        Mark mark = Controller.opretMark("Stadsgård");
+
+        MaltBatch mb1 = Controller.opretMaltBatch(
+                "Irina", LocalDate.of(2020, 8, 1), mark);
+
+        MaltBatch resultat = Controller.opretMaltBatch(
+                "Irina", LocalDate.of(2020, 8, 1), mark);
+
+        assertNotNull(resultat);
+        assertEquals(1, mb1.getBatchId());
         assertEquals(2, resultat.getBatchId());
         assertEquals("Irina", resultat.getKornsort());
         assertSame(mark, resultat.getMark());
@@ -209,191 +280,427 @@ class ControllerTest {
     }
 
     @Test
-    void opretMaltBatch_TC2() {
+    void opretMaltBatch_TC3() {
+        Storage.ryd();
+        Mark mark = Controller.opretMark("Stadsgård");
+
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.opretMaltBatch(" ", LocalDate.of(2020, 8, 1), mark)
+                () -> Controller.opretMaltBatch(
+                        null, LocalDate.of(2020, 8, 1), mark)
         );
 
         assertEquals("Ugyldigt kornsort angivet",
                 exception.getMessage());
-    }
-
-    @Test
-    void opretMaltBatch_TC3() {
-        IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> Controller.opretMaltBatch("Irina", null, mark)
-        );
-
-        assertEquals("Vælg en høst dato",
-                exception.getMessage());
+        assertNull(Controller.findMaltBatch(1));
     }
 
     @Test
     void opretMaltBatch_TC4() {
+        Storage.ryd();
+        Mark mark = Controller.opretMark("Stadsgård");
+
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.opretMaltBatch("Irina", LocalDate.now().plusDays(1), mark)
+                () -> Controller.opretMaltBatch(
+                        " ", LocalDate.of(2020, 8, 1), mark)
         );
 
-        assertEquals("Kan ikke vælge høst dato i fremtiden",
+        assertEquals("Ugyldigt kornsort angivet",
                 exception.getMessage());
+        assertNull(Controller.findMaltBatch(1));
     }
 
     @Test
     void opretMaltBatch_TC5() {
+        Storage.ryd();
+        Mark mark = Controller.opretMark("Stadsgård");
+
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.opretMaltBatch("Irina", LocalDate.of(2020, 8, 1), null)
+                () -> Controller.opretMaltBatch(
+                        "Irina", null, mark)
+        );
+
+        assertEquals("Vælg en høst dato",
+                exception.getMessage());
+        assertNull(Controller.findMaltBatch(1));
+    }
+
+    @Test
+    void opretMaltBatch_TC6() {
+        Storage.ryd();
+        Mark mark = Controller.opretMark("Stadsgård");
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.opretMaltBatch(
+                        "Irina", LocalDate.now().plusDays(1), mark)
+        );
+
+        assertEquals("Kan ikke vælge høst dato i fremtiden",
+                exception.getMessage());
+        assertNull(Controller.findMaltBatch(1));
+    }
+
+    @Test
+    void opretMaltBatch_TC7() {
+        Storage.ryd();
+        Controller.opretMark("Stadsgård");
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.opretMaltBatch(
+                        "Irina", LocalDate.of(2020, 8, 1), null)
         );
 
         assertEquals("Der skal vælges en mark",
                 exception.getMessage());
-        assertNull(Controller.findMaltBatch(2));
+        assertNull(Controller.findMaltBatch(1));
     }
 
-    //opretMedarbejder()
+    @Test
+    void opretMaltBatch_TC8() {
+        Storage.ryd();
+        Mark mark = Controller.opretMark("Stadsgård");
+
+        MaltBatch resultat = Controller.opretMaltBatch(
+                "Irina", LocalDate.now(), mark);
+
+        assertNotNull(resultat);
+        assertEquals(1, resultat.getBatchId());
+        assertEquals("Irina", resultat.getKornsort());
+        assertSame(mark, resultat.getMark());
+        assertSame(resultat, Controller.findMaltBatch(1));
+    }
+
+
+
+    // opretMedarbejder()
 
     @Test
     void opretMedarbejder_TC1() {
+        Storage.ryd();
+
         Medarbejder resultat = Controller.opretMedarbejder("Anders");
 
         assertNotNull(resultat);
+        assertEquals(1, resultat.getMedarbejderId());
+        assertEquals("Anders", resultat.getNavn());
+        assertSame(resultat, Controller.findMedarbejder(1));
+    }
+
+    @Test
+    void opretMedarbejder_TC2() {
+        Storage.ryd();
+        Medarbejder m1 = Controller.opretMedarbejder("Anders");
+
+        Medarbejder resultat = Controller.opretMedarbejder("Anders");
+
+        assertNotNull(resultat);
+        assertEquals(1, m1.getMedarbejderId());
         assertEquals(2, resultat.getMedarbejderId());
         assertEquals("Anders", resultat.getNavn());
         assertSame(resultat, Controller.findMedarbejder(2));
     }
 
     @Test
-    void opretMedarbejder_TC2() {
+    void opretMedarbejder_TC3() {
+        Storage.ryd();
+
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.opretMedarbejder(" ")
+                () -> Controller.opretMedarbejder(null)
         );
 
         assertEquals("Ugyldigt navn angivet",
                 exception.getMessage());
-        assertNull(Controller.findMedarbejder(2));
+        assertNull(Controller.findMedarbejder(1));
     }
 
-    //registrerDestillering()
+    @Test
+    void opretMedarbejder_TC4() {
+        Storage.ryd();
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.opretMedarbejder("")
+        );
+
+        assertEquals("Ugyldigt navn angivet",
+                exception.getMessage());
+        assertNull(Controller.findMedarbejder(1));
+    }
+
+    @Test
+    void opretMedarbejder_TC5() {
+        Storage.ryd();
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.opretMedarbejder("   ")
+        );
+
+        assertEquals("Ugyldigt navn angivet",
+                exception.getMessage());
+        assertNull(Controller.findMedarbejder(1));
+    }
+
+    @Test
+    void opretMedarbejder_TC6() {
+        Storage.ryd();
+
+        Medarbejder resultat = Controller.opretMedarbejder("  Anders  ");
+
+        assertNotNull(resultat);
+        assertEquals(1, resultat.getMedarbejderId());
+        assertEquals("Anders", resultat.getNavn());
+        assertSame(resultat, Controller.findMedarbejder(1));
+    }
+
+
+
+    // registrerDestillering()
 
     @Test
     void registrerDestillering_TC1() {
-        Destillering resultat = Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
-                LocalDate.of(2021, 2, 22), 400, 68.5, "Tørv", "", maltBatch, medarbejder);
+        Destillering resultat = Controller.registrerDestillering(
+                LocalDate.of(2026, 1, 1),
+                LocalDate.of(2026, 1, 2),
+                100, 60, "Tørv", null, maltBatch, medarbejder);
 
         assertNotNull(resultat);
+        assertEquals(1, resultat.getNewMakeNr());
+        assertEquals(LocalDate.of(2026, 1, 1), resultat.getStartDato());
+        assertEquals(LocalDate.of(2026, 1, 2), resultat.getSlutDato());
+        assertEquals(100, resultat.getMængdeLiter());
+        assertEquals(60, resultat.getAlkoholprocent());
         assertEquals("Tørv", resultat.getRygemateriale());
+        assertNull(resultat.getKommentar());
+        assertSame(maltBatch, resultat.getMaltBatch());
+        assertSame(medarbejder, resultat.getMedarbejder());
         assertSame(resultat, Controller.findDestillering(1));
     }
 
     @Test
     void registrerDestillering_TC2() {
-        Destillering resultat = Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
-                LocalDate.of(2021, 2, 22), 400, 68.5, null, "", maltBatch, medarbejder);
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.registrerDestillering(
+                        LocalDate.of(2026, 1, 1),
+                        LocalDate.of(2026, 1, 2),
+                        100, 60, "Tørv", null, null, medarbejder)
+        );
 
-        assertNull(resultat.getRygemateriale());
+        assertEquals("Der skal vælges en maltbatch",
+                exception.getMessage());
+        assertNull(Controller.findDestillering(1));
     }
 
     @Test
     void registrerDestillering_TC3() {
-        Destillering resultat = Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
-                LocalDate.of(2021, 2, 22), 400, 68.5, "  ", "", maltBatch, medarbejder);
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.registrerDestillering(
+                        LocalDate.of(2026, 1, 1),
+                        LocalDate.of(2026, 1, 2),
+                        100, 60, "Tørv", null, maltBatch, null)
+        );
 
-        assertNull(resultat.getRygemateriale());
+        assertEquals("Der skal vælges en medarbejder",
+                exception.getMessage());
+        assertNull(Controller.findDestillering(1));
     }
 
     @Test
     void registrerDestillering_TC4() {
-        Destillering d1 = lavDestillering();
-        Destillering d2 = lavDestillering();
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.registrerDestillering(
+                        null,
+                        LocalDate.of(2026, 1, 2),
+                        100, 60, "Tørv", null, maltBatch, medarbejder)
+        );
 
-        assertEquals(1, d1.getNewMakeNr());
-        assertEquals(2, d2.getNewMakeNr());
+        assertEquals("Start- og slutdato skal udfyldes",
+                exception.getMessage());
+        assertNull(Controller.findDestillering(1));
     }
 
     @Test
     void registrerDestillering_TC5() {
-        Destillering resultat = Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
-                LocalDate.of(2021, 2, 20), 400, 68.5, "", "", maltBatch, medarbejder);
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.registrerDestillering(
+                        LocalDate.of(2026, 1, 1),
+                        null,
+                        100, 60, "Tørv", null, maltBatch, medarbejder)
+        );
 
-        assertNotNull(resultat);
+        assertEquals("Start- og slutdato skal udfyldes",
+                exception.getMessage());
+        assertNull(Controller.findDestillering(1));
     }
 
     @Test
     void registrerDestillering_TC6() {
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
-                        LocalDate.of(2021, 2, 22), 400, 68.5, "", "", null, medarbejder)
+                () -> Controller.registrerDestillering(
+                        LocalDate.of(2026, 1, 1),
+                        LocalDate.of(2025, 12, 31),
+                        100, 60, "Tørv", null, maltBatch, medarbejder)
         );
 
-        assertEquals("Der skal vælges en maltbatch",
+        assertEquals("Slutdato kan ikke ligge før startdato",
                 exception.getMessage());
+        assertNull(Controller.findDestillering(1));
     }
 
     @Test
     void registrerDestillering_TC7() {
-        IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
-                        LocalDate.of(2021, 2, 22), 400, 68.5, "", "", maltBatch, null)
-        );
+        Destillering resultat = Controller.registrerDestillering(
+                LocalDate.of(2026, 1, 1),
+                LocalDate.of(2026, 1, 1),
+                100, 60, "Tørv", null, maltBatch, medarbejder);
 
-        assertEquals("Der skal vælges en medarbejder",
-                exception.getMessage());
+        assertNotNull(resultat);
+        assertEquals(resultat.getStartDato(), resultat.getSlutDato());
+        assertSame(resultat, Controller.findDestillering(1));
     }
 
     @Test
     void registrerDestillering_TC8() {
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.registrerDestillering(null,
-                        LocalDate.of(2021, 2, 22), 400, 68.5, "", "", maltBatch, medarbejder)
+                () -> Controller.registrerDestillering(
+                        LocalDate.of(2026, 1, 1),
+                        LocalDate.of(2026, 1, 2),
+                        0, 60, "Tørv", null, maltBatch, medarbejder)
         );
 
-        assertEquals("Start- og slutdato skal udfyldes",
+        assertEquals("Mængden skal være større end 0 liter",
                 exception.getMessage());
+        assertNull(Controller.findDestillering(1));
     }
 
     @Test
     void registrerDestillering_TC9() {
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.registrerDestillering(LocalDate.of(2021, 2, 22),
-                        LocalDate.of(2021, 2, 20), 400, 68.5, "", "", maltBatch, medarbejder)
+                () -> Controller.registrerDestillering(
+                        LocalDate.of(2026, 1, 1),
+                        LocalDate.of(2026, 1, 2),
+                        -1, 60, "Tørv", null, maltBatch, medarbejder)
         );
 
-        assertEquals("Slutdato kan ikke ligge før startdato",
+        assertEquals("Mængden skal være større end 0 liter",
                 exception.getMessage());
+        assertNull(Controller.findDestillering(1));
     }
 
     @Test
     void registrerDestillering_TC10() {
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
-                        LocalDate.of(2021, 2, 22), 0, 68.5, "", "", maltBatch, medarbejder)
-        );
-
-        assertEquals("Mængden skal være større end 0 liter",
-                exception.getMessage());
-    }
-
-    @Test
-    void registrerDestillering_TC11() {
-        IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
-                        LocalDate.of(2021, 2, 22), 400, 101, "", "", maltBatch, medarbejder)
+                () -> Controller.registrerDestillering(
+                        LocalDate.of(2026, 1, 1),
+                        LocalDate.of(2026, 1, 2),
+                        100, -1, "Tørv", null, maltBatch, medarbejder)
         );
 
         assertEquals("Alkoholprocent skal være mellem 0 og 100",
                 exception.getMessage());
         assertNull(Controller.findDestillering(1));
     }
+
+    @Test
+    void registrerDestillering_TC11() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.registrerDestillering(
+                        LocalDate.of(2026, 1, 1),
+                        LocalDate.of(2026, 1, 2),
+                        100, 101, "Tørv", null, maltBatch, medarbejder)
+        );
+
+        assertEquals("Alkoholprocent skal være mellem 0 og 100",
+                exception.getMessage());
+        assertNull(Controller.findDestillering(1));
+    }
+
+    @Test
+    void registrerDestillering_TC12() {
+        Destillering resultat = Controller.registrerDestillering(
+                LocalDate.of(2026, 1, 1),
+                LocalDate.of(2026, 1, 2),
+                100, 0, "Tørv", null, maltBatch, medarbejder);
+
+        assertNotNull(resultat);
+        assertEquals(0, resultat.getAlkoholprocent());
+        assertSame(resultat, Controller.findDestillering(1));
+    }
+
+    @Test
+    void registrerDestillering_TC13() {
+        Destillering resultat = Controller.registrerDestillering(
+                LocalDate.of(2026, 1, 1),
+                LocalDate.of(2026, 1, 2),
+                100, 100, "Tørv", null, maltBatch, medarbejder);
+
+        assertNotNull(resultat);
+        assertEquals(100, resultat.getAlkoholprocent());
+        assertSame(resultat, Controller.findDestillering(1));
+    }
+
+    @Test
+    void registrerDestillering_TC14() {
+        Destillering resultat = Controller.registrerDestillering(
+                LocalDate.of(2026, 1, 1),
+                LocalDate.of(2026, 1, 2),
+                100, 60, null, null, maltBatch, medarbejder);
+
+        assertNotNull(resultat);
+        assertNull(resultat.getRygemateriale());
+        assertSame(resultat, Controller.findDestillering(1));
+    }
+
+    @Test
+    void registrerDestillering_TC15() {
+        Destillering resultat = Controller.registrerDestillering(
+                LocalDate.of(2026, 1, 1),
+                LocalDate.of(2026, 1, 2),
+                100, 60, "", null, maltBatch, medarbejder);
+
+        assertNotNull(resultat);
+        assertNull(resultat.getRygemateriale());
+        assertSame(resultat, Controller.findDestillering(1));
+    }
+
+    @Test
+    void registrerDestillering_TC16() {
+        Destillering resultat = Controller.registrerDestillering(
+                LocalDate.of(2026, 1, 1),
+                LocalDate.of(2026, 1, 2),
+                100, 60, "   ", null, maltBatch, medarbejder);
+
+        assertNotNull(resultat);
+        assertNull(resultat.getRygemateriale());
+        assertSame(resultat, Controller.findDestillering(1));
+    }
+
+    @Test
+    void registrerDestillering_TC17() {
+        Destillering resultat = Controller.registrerDestillering(
+                LocalDate.of(2026, 1, 1),
+                LocalDate.of(2026, 1, 2),
+                100, 60, "Tørv", null, maltBatch, medarbejder);
+
+        assertNotNull(resultat);
+        assertEquals("Tørv", resultat.getRygemateriale());
+        assertSame(resultat, Controller.findDestillering(1));
+    }
+
 
     //registrerPåfyldning()
 
