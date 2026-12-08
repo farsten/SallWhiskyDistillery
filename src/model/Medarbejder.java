@@ -3,8 +3,8 @@ package model;
 import java.io.Serializable;
 
 public class Medarbejder implements Serializable {
-    private int medarbejderId;
-    private String navn;
+    private final int medarbejderId;
+    private final String navn;
 
     public Medarbejder(int medarbejderId, String navn) {
         this.medarbejderId = medarbejderId;

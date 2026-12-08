@@ -3,8 +3,8 @@ package model;
 import java.io.Serializable;
 
 public class Mark implements Serializable {
-    private int markId;
-    private String navn;
+    private final int markId;
+    private final String navn;
 
     public Mark(int markId, String navn) {
         this.markId = markId;

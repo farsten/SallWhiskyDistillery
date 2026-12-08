@@ -9,7 +9,7 @@ public class Destillering implements Serializable {
     private final LocalDate slutDato;
     private double mængdeLiter;
     private double alkoholprocent;
-    private String rygemateriale; //kan være null, hvis intet er røget
+    private final String rygemateriale; //kan være null, hvis intet er røget
     private String kommentar;
 
     private final MaltBatch maltBatch;

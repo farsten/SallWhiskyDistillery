@@ -4,12 +4,12 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 public class Påfyldning implements Serializable {
-    private int påfyldningId;
-    private LocalDate dato;
-    private double liter;
-    private double alkoholprocent;
-    private Fad fad;
-    private Destillering destillering;
+    private final int påfyldningId;
+    private final LocalDate dato;
+    private final double liter;
+    private final double alkoholprocent;
+    private final Fad fad;
+    private final Destillering destillering;
 
     public Påfyldning(int påfyldningId, LocalDate dato, Fad fad, double liter,
                       double alkoholprocent, Destillering destillering) {
@@ -39,6 +39,10 @@ public class Påfyldning implements Serializable {
 
     public Destillering getDestillering() {
         return destillering;
+    }
+
+    public Fad getFad() {
+        return fad;
     }
 
     @Override

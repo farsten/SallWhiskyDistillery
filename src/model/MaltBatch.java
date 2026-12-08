@@ -4,11 +4,11 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 public class MaltBatch implements Serializable {
-    private int batchId;
-    private String kornsort;
-    private LocalDate høstDato;
+    private final int batchId;
+    private final String kornsort;
+    private final LocalDate høstDato;
 
-    private Mark mark;
+    private final Mark mark;
 
     public MaltBatch(int batchId, String kornsort, LocalDate høstDato, Mark mark) {
         this.batchId = batchId;
