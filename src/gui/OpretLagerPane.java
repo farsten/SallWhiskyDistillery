@@ -37,12 +37,14 @@ public class OpretLagerPane extends GridPane {
         Label lblHylderPrReol = new Label("Antal hylder pr. reol   (*)");
         Label lblPladserPrHylde = new Label("Antal pladser pr. hylde   (*)");
         Label lblTilføjReolTilLager = new Label("Tilføj reoler til et lager");
+        Label lblVælgLager = new Label("Vælg lager");
         add(lblTilføjReolTilLager, 0, 4, 3, 1);
         lblTilføjReolTilLager.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
+        add(lblVælgLager,0,6);
         add(lblAdresse, 0, 1);
-        add(lblReoler, 0, 6);
-        add(lblHylderPrReol, 2, 6);
-        add(lblPladserPrHylde, 0, 8);
+        add(lblReoler, 0, 8);
+        add(lblHylderPrReol, 2, 8);
+        add(lblPladserPrHylde, 0, 10);
 
         //TextFields for ovenstående
         txfAdresse = new TextField();
@@ -51,10 +53,10 @@ public class OpretLagerPane extends GridPane {
         txfPladser = new TextField();
         cbLagre = new ComboBox<>();
         add(txfAdresse, 0, 2, 3, 1);
-        add(txfReoler, 0, 7);
-        add(txfHylder, 2, 7);
-        add(txfPladser, 0, 9);
-        add(cbLagre, 0, 5,1,1);
+        add(txfReoler, 0, 9);
+        add(txfHylder, 2, 9);
+        add(txfPladser, 0, 11);
+        add(cbLagre, 0, 7,1,1);
         cbLagre.setPrefWidth(200);
 
 
@@ -72,7 +74,7 @@ public class OpretLagerPane extends GridPane {
         lblOprettedeLagre.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
         add(lblOprettedeLagre, 5, 0);
         lvwLagre = new ListView<>();
-        add(lvwLagre, 5, 1, 4, 10);
+        add(lvwLagre, 5, 1, 4, 11);
         lvwLagre.setPrefSize(500, 300);
         updateLagerComboBox();
         updateListViewLagre();
