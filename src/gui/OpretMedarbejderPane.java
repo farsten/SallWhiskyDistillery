@@ -28,7 +28,7 @@ public class OpretMedarbejderPane extends GridPane {
         lblOpretMedarbejder.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         //Labels for oprettelse og registrerede navne
-        Label lblNavn = new Label("Navn");
+        Label lblNavn = new Label("Navn   (*)");
         Label lblMedarbejdere = new Label("Registrerede medarbejdere");
         add(lblNavn,0,1);
         add(lblMedarbejdere,6,0);

@@ -37,9 +37,9 @@ public class RegistrérFadPane extends GridPane {
         lblRegistrérFad.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         //Labels for fadnummer, fadtype, kapacitet, tidligere indhold og leverandør samt registrerede fade
-        Label lblKapacitet = new Label("Kapacitet (liter)");
-        Label lblTidligereIndhold = new Label("Tidligere indhold");
-        Label lblLeverandør = new Label("Leverandør");
+        Label lblKapacitet = new Label("Kapacitet (liter)   (*)");
+        Label lblTidligereIndhold = new Label("Tidligere indhold   (*)");
+        Label lblLeverandør = new Label("Leverandør   (*)");
         Label lblRegistreredeFade = new Label("Registrerede fade");
         lblRegistreredeFade.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
         add(lblKapacitet, 0, 1);
@@ -81,7 +81,7 @@ public class RegistrérFadPane extends GridPane {
 
             alert.setTitle("Manglende information");
             alert.setHeaderText("Husk at udfylde alle felter");
-            alert.setContentText("Udfyld felterne fadnummer, fadtype, kapacitet, tidligere indhold og leverandør");
+            alert.setContentText("Husk at udfylde alle felter der har (*)");
             alert.showAndWait();
             return;
         }
