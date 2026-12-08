@@ -33,7 +33,7 @@ public class OpretLagerPane extends GridPane {
 
         //Labels for lagerID, Adresse, antal reoler, antal hylder pr. reol og antal pladser pr hylder
         Label lblAdresse = new Label("Adresse   (*)");
-        Label lblReoler = new Label("Antal reoler på lageret   (*)");
+        Label lblReoler = new Label("Antal reoler til lageret   (*)");
         Label lblHylderPrReol = new Label("Antal hylder pr. reol   (*)");
         Label lblPladserPrHylde = new Label("Antal pladser pr. hylde   (*)");
         Label lblTilføjReolTilLager = new Label("Tilføj reoler til et lager");
