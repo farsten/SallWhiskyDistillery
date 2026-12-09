@@ -26,7 +26,6 @@ public class Lager implements Serializable {
         return adresse;
     }
 
-    // K16: Opret en reol med et antal hylder, hvor hver hylde har et antal pladser.
     // Alle pladser oprettes som ledige.
     public void opretReol(int reol, int antalHylder, int pladserPrHylde) {
         if (reoler.containsKey(reol)) {
@@ -98,6 +97,6 @@ public class Lager implements Serializable {
 
     @Override
     public String toString() {
-        return "Lager " + lagerId + " (" + adresse + ", " + getAntalPladser() + " pladser), " + getLedigePladser() + " ledige pladser";
+        return "Lager " + lagerId + " (" + adresse + ", " + getAntalPladser() + " pladser), " + getLedigePladser().size() + " ledige pladser";
     }
 }
