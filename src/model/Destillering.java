@@ -65,14 +65,6 @@ public class Destillering implements Serializable {
         return medarbejder;
     }
 
-    public void setAlkoholProcent(double alkoholProcent) {
-        this.alkoholprocent = alkoholProcent;
-    }
-
-    public void setKommentar(String kommentar) {
-        this.kommentar = kommentar;
-    }
-
     @Override
     public String toString() {
         return "NM " + newMakeNr + " (" + startDato + " - " + slutDato + ")";

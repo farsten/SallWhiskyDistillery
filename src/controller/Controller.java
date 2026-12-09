@@ -481,14 +481,6 @@ public class Controller {
     }
 
     //Søgninger
-    public static String findFadPlacering(int fadId) {
-        Fad fad = findFad(fadId);
-        if (fad == null) {
-            return "Fad nr. " + fadId + " findes ikke";
-        }
-        return fad.getPlacering();
-    }
-
     public static ArrayList<Fad> findFadeKlarTilTapning() {
         ArrayList<Fad> klar = new ArrayList<>();
         for (Fad fad : Storage.getFade()) {

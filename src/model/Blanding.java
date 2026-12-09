@@ -1,7 +1,5 @@
 package model;
 
-import controller.Controller;
-
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -20,7 +18,7 @@ public class Blanding implements Serializable {
     private final String beskrivelse;
 
     // fad -> antal liter taget fra fadet
-    private final Map<Fad, Double> fade = new LinkedHashMap<>();
+    private final Map<Fad, Double> fade;
 
     public Blanding(int blandingId, LocalDate dato, String navn, double alkoholprocent,
                     double vandLiter, String vandKilde, String beskrivelse) {
@@ -31,6 +29,7 @@ public class Blanding implements Serializable {
         this.vandLiter = vandLiter;
         this.vandKilde = vandKilde;
         this.beskrivelse = beskrivelse;
+        this.fade = new LinkedHashMap<>();
     }
 
     public int getBlandingId() {
@@ -66,10 +65,12 @@ public class Blanding implements Serializable {
         fade.put(fad, liter);
     }
 
+    //Her får man det individuelle fads liter, som er i blandingen
     public double getLiterFraFad(Fad fad) {
         return fade.getOrDefault(fad, 0.0);
     }
 
+    //her får man kun fadene
     public ArrayList<Fad> getFadList() {
         return new ArrayList<>(fade.keySet());
     }
