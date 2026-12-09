@@ -16,7 +16,7 @@ public class Blanding implements Serializable {
     private final String navn;
     private final double alkoholprocent; // færdig styrke efter evt. vand
     @Nullable
-    private final double vandLiter;// nul vand = cask strength
+    private final Double vandLiter;// nul vand = cask strength
     @Nullable
     private final String vandKilde;// null hvis der ikke er tilsat vand
     @Nullable
@@ -26,7 +26,7 @@ public class Blanding implements Serializable {
     private final Map<Fad, Double> fade;
 
     public Blanding(int blandingId, LocalDate dato, String navn, double alkoholprocent,
-                    double vandLiter, @Nullable String vandKilde, @Nullable String beskrivelse) {
+                    @Nullable Double vandLiter, @Nullable String vandKilde, @Nullable String beskrivelse) {
         this.blandingId = blandingId;
         this.dato = dato;
         this.navn = navn;
@@ -53,15 +53,16 @@ public class Blanding implements Serializable {
         return alkoholprocent;
     }
 
-    public double getVandLiter() {
+
+    public @Nullable Double getVandLiter() {
         return vandLiter;
     }
 
-    public String getVandKilde() {
+    public @Nullable String getVandKilde() {
         return vandKilde;
     }
 
-    public String getBeskrivelse() {
+    public @Nullable String getBeskrivelse() {
         return beskrivelse;
     }
 
@@ -91,6 +92,9 @@ public class Blanding implements Serializable {
 
     // Samlet mængde inkl. vand
     public double getTotalLiter() {
+        if (vandLiter == null) {
+            return getLiter();
+        }
         return getLiter() + vandLiter;
     }
 
@@ -102,7 +106,7 @@ public class Blanding implements Serializable {
         } else {
             type = "Single malt";
         }
-        if (vandLiter == 0) {
+        if (vandLiter == null || vandLiter == 0) {
             type += ", cask strength";
         }
         return type;

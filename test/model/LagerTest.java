@@ -16,6 +16,18 @@ class LagerTest {
         lager = new Lager(1, "Havnevej 1");
     }
 
+
+
+    //Lager Constructor
+    @Test
+    void LagerConctructor_TC1() {
+        Lager resultat = new Lager(1, "Erhvervsakademi");
+
+        assertEquals(1, resultat.getLagerId());
+        assertEquals("Erhvervsakademi", resultat.getAdresse());
+    }
+
+
     //opretReol()
 
     @Test

@@ -9,8 +9,7 @@ public class Lagerplacering implements Serializable {
     private final int hylde;
     private final int plads;
     private final Lager lager;
-    @Nullable
-    private Fad fad; // null hvis pladsen er ledig
+    private @Nullable Fad fad; // null hvis pladsen er ledig
 
     public Lagerplacering(int reol, int hylde, int plads, Lager lager) {
         this.reol = reol;
@@ -35,7 +34,7 @@ public class Lagerplacering implements Serializable {
         return lager;
     }
 
-    public Fad getFad() {
+    public @Nullable Fad getFad() {
         return fad;
     }
 
@@ -43,7 +42,7 @@ public class Lagerplacering implements Serializable {
         return fad == null;
     }
 
-    public void setFad(Fad fad) {
+    public void setFad(@Nullable Fad fad) {
         this.fad = fad;
     }
 

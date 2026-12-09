@@ -10,8 +10,7 @@ public class Fad implements Serializable {
     private final int fadId;
     private final double størrelse; // fadets maksimale indhold i liter
     private final String leverandør;
-    @Nullable
-    private final String tidligereIndhold; //hvad det genbrugte fad har indeholdt, f.eks. bourbon osv.
+    private final @Nullable String tidligereIndhold; //hvad det genbrugte fad har indeholdt, f.eks. bourbon osv.
     private double slutMængde; //måles når fadet tømmes, bruges til at beregne fordampning eller leaks
 
     private final ArrayList<Påfyldning> påfyldninger;
@@ -37,7 +36,7 @@ public class Fad implements Serializable {
         return leverandør;
     }
 
-    public String getTidligereIndhold() {
+    public @Nullable String getTidligereIndhold() {
         return tidligereIndhold;
     }
 

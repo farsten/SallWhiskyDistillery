@@ -21,7 +21,7 @@ class BlandingTest {
         f2 = new Fad(2, 200, "L", "Bourbon");
         f3 = new Fad(3, 200, "L", "Bourbon");
         b1 = new Blanding(1, LocalDate.of(2004, 7, 11),
-                "Muld", 42, 10, "Baghave", "Lækker whisky");
+                "Muld", 42, 10.0, "Baghave", "Lækker whisky");
 
     }
 
@@ -30,7 +30,7 @@ class BlandingTest {
     @Test
     void opretBlandingConstructor_TC1() {
         Blanding blanding = new Blanding(1, LocalDate.of(2004, 7, 11),
-                "Muld", 42, 10, "Baghave", "Lækker whisky");
+                "Muld", 42, 10.0, "Baghave", "Lækker whisky");
 
         assertEquals(1, blanding.getBlandingId());
         assertEquals("Muld", blanding.getNavn());
@@ -41,6 +41,37 @@ class BlandingTest {
         assertEquals("Lækker whisky", blanding.getBeskrivelse());
         assertTrue(true, String.valueOf(blanding.getFadList().isEmpty()));
     }
+
+    @Test
+    void opretBlandingConstructor_TC2() {
+        Blanding blanding = new Blanding(1, LocalDate.of(2004, 7, 11),
+                "Muld", 42, 10.0, "Baghave", null);
+
+        assertNull(blanding.getBeskrivelse());
+    }
+
+    @Test
+    void opretBlandingConstructor_TC3() {
+        Blanding blanding = new Blanding(1, LocalDate.of(2004, 7, 11),
+                "Muld", 42, null, "Baghave", "Lækker whisky");
+        assertNull(blanding.getVandLiter());
+    }
+
+    @Test
+    void opretBlandingConstructor_TC4() {
+        Blanding blanding = new Blanding(1, LocalDate.of(2004, 7, 11),
+                "Muld", 42, 10.0, null, "Lækker whisky");
+        assertNull(blanding.getVandKilde());
+    }
+    @Test
+    void opretBlandingConstructor_TC5() {
+        Blanding blanding = new Blanding(1, LocalDate.of(2004, 7, 11),
+                "Muld", 42, null, null, null);
+        assertNull(blanding.getBeskrivelse());
+        assertNull(blanding.getVandLiter());
+        assertNull(blanding.getVandKilde());
+    }
+
 
     //addFad()
     @Test
@@ -107,7 +138,7 @@ class BlandingTest {
     @Test
     void getType_TC2() {
         Blanding b2 = new Blanding(2, LocalDate.of(2004, 7, 11),
-                "Muld", 42, 0, null, "Stærk whisky");
+                "Muld", 42, 0.0, null, "Stærk whisky");
         b2.addFad(f1, 15);
         assertEquals("Single cask, cask strength",  b2.getType());
         b2.addFad(f2, 10);

@@ -23,7 +23,7 @@ class FadTest {
     void setUp() {
         f1 = new Fad(1, 200, "L", "Bourbon");  // ingen placering
         f2 = new Fad(2, 200, "L", "Bourbon");  // står på p1
-        f3 = new Fad(3, 200, "L", "Bourbon");  // står på p3
+        f3 = new Fad(3, 200, "L", null);  // står på p3
 
         lager = new Lager(1, "Havnevej 1");
         lager.opretReol(1, 1, 3);
@@ -264,5 +264,17 @@ class FadTest {
         String resultat = f2.getPlacering();
 
         assertEquals("Lager 1 (Havnevej 1), reol 1, hylde 1, plads 1", resultat);
+    }
+
+    //getTidligereIndhold()
+
+    @Test
+    void getTidligereIndhold_TC1() {
+        assertEquals("Bourbon",  f1.getTidligereIndhold());
+    }
+
+    @Test
+    void getTidligereIndhold_TC2() {
+        assertNull(f3.getTidligereIndhold());
     }
 }

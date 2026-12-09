@@ -9,12 +9,10 @@ public class Destillering implements Serializable {
     private final int newMakeNr;
     private final LocalDate startDato;
     private final LocalDate slutDato;
-    private double mængdeLiter;
-    private double alkoholprocent;
-    @Nullable
-    private final String rygemateriale; //null, hvis intet er røget
-    @Nullable
-    private String kommentar; //valgfri
+    private final double mængdeLiter;
+    private final double alkoholprocent;
+    private final @Nullable String rygemateriale; //null, hvis intet er røget
+    private final @Nullable String kommentar; //valgfri
 
     private final MaltBatch maltBatch;
     private final Medarbejder medarbejder;
@@ -53,13 +51,11 @@ public class Destillering implements Serializable {
         return alkoholprocent;
     }
 
-    @Nullable
-    public String getRygemateriale() {
+    public @Nullable String getRygemateriale() {
         return rygemateriale;
     }
 
-    @Nullable
-    public String getKommentar() {
+    public @Nullable String getKommentar() {
         return kommentar;
     }
 
