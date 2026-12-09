@@ -485,7 +485,7 @@ public class Controller {
     public static ArrayList<Fad> findFadeKlarTilTapning() {
         ArrayList<Fad> klar = new ArrayList<>();
         for (Fad fad : Storage.getFade()) {
-            if (fad.erKlarTilTapning(LocalDate.now())) {
+            if (fad.erKlarTilTapning(LocalDate.now()) && beregnLiterTilbageFad(fad) > 0) {
                 klar.add(fad);
             }
         }
