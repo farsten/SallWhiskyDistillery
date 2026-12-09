@@ -622,4 +622,40 @@ public class Controller {
         }
         return null;
     }
+
+    public static ArrayList<Lager> getLagre() {
+        return Storage.getLagre();
+    }
+
+    public static ArrayList<Fad> getFade() {
+        return Storage.getFade();
+    }
+
+    public static ArrayList<Mark> getMarker() {
+        return Storage.getMarker();
+    }
+
+    public static ArrayList<MaltBatch> getMaltBatch() {
+        return Storage.getMaltBatch();
+    }
+
+    public static ArrayList<Destillering> getDestilleringer() {
+        return Storage.getDestilleringer();
+    }
+
+    public static ArrayList<Whisky> getWhiskyer() {
+        return Storage.getWhiskyer();
+    }
+
+    public static ArrayList<Medarbejder> getMedarbejdere() {
+        return Storage.getMedarbejdere();
+    }
+
+    public static ArrayList<Blanding> getBlandinger() {
+        return Storage.getBlandinger();
+    }
+
+    public static ArrayList<Påfyldning> getPåfyldninger() {
+        return Storage.getPåfyldninger();
+    }
 }
