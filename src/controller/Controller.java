@@ -40,7 +40,7 @@ public class Controller {
         return maltBatch;
     }
 
-    //UC3: Registrér destillering
+    //UC4: Registrér destillering
     public static Destillering registrerDestillering(LocalDate startDato, LocalDate slutDato, double mængdeLiter,
                                                      double alkoholProcent, @Nullable String rygemateriale,
                                                      @Nullable String kommentar, MaltBatch maltBatch, Medarbejder medarbejder) {
@@ -74,7 +74,7 @@ public class Controller {
         return destillering;
     }
 
-    //UC4: Registrér fad
+    //UC5: Registrér fad
     public static Fad opretFad(int størrelse, String leverandør, @Nullable String tidligereIndhold) {
         if (størrelse <= 0) {
             throw new IllegalArgumentException("Fadets størrelse skal være større end 0 liter");
@@ -89,7 +89,7 @@ public class Controller {
         return fad;
     }
 
-    //UC5: Registrér påfyldning på fad
+    //UC6: Registrér påfyldning på fad
     public static Påfyldning registrerPåfyldning(LocalDate dato, double liter, double alkoholprocent,
                                                  Fad fad, Destillering destillering) {
         if (fad == null) {
@@ -130,7 +130,7 @@ public class Controller {
         return påfyldning;
     }
 
-    //UC6: Registrér fadplacering
+    //UC9: Registrér fadplacering
     public static void placerFad(Fad fad, Lager lager, int reol, int hylde, int plads) {
         if (lager == null) {
             throw new IllegalArgumentException("Der skal vælges et lager");
@@ -147,7 +147,7 @@ public class Controller {
         Storage.gem(); //placeringen ændrer eksisterende objekter, så der gemmes her
     }
 
-    //UC7: Opret blanding og tap whisky
+    //UC10: Opret blanding
     public static Blanding opretBlanding(LocalDate dato, String navn, double alkoholprocent,
                                          double vandLiter, String vandKilde, String beskrivelse) {
         if (dato == null) {
@@ -209,6 +209,7 @@ public class Controller {
         Storage.gem(); //blandingen findes allerede i storage, så ændringen gemmes her
     }
 
+    //UC11: Opret whiskyprodukt
     //Tapper et antal flasker fra blandingen. Blandingen består med det, der er tilbage.
     public static ArrayList<Whisky> opretWhisky(Blanding blanding, LocalDate tappeDato, int antal, double literPrFlaske) {
         if (blanding == null) {
@@ -247,7 +248,7 @@ public class Controller {
         return nyeWhiskyer;
     }
 
-    //Lager og reoler (K14, K16)
+    //UC7: Opret lager
     public static Lager opretLager(String adresse) {
         if (adresse == null || adresse.isBlank()) {
             throw new IllegalArgumentException("Angiv lagerets adresse");
@@ -258,6 +259,7 @@ public class Controller {
         return lager;
     }
 
+    //UC8: Tilføj reol til lager
     public static void opretReol(Lager lager, int reol, int antalHylder, int pladserPrHylde) {
         if (lager == null) {
             throw new IllegalArgumentException("Der skal vælges et lager");
@@ -266,7 +268,7 @@ public class Controller {
         Storage.gem(); //lageret findes allerede i storage, så de nye pladser gemmes her
     }
 
-    //UC8: Vis whiskyhistorik
+    //UC12: Vis whiskyhistorik
     public static String visWhiskyHistorik(int whiskyId) {
         Whisky whisky = findWhisky(whiskyId);
         if (whisky == null) {
@@ -313,7 +315,7 @@ public class Controller {
         return historik;
     }
 
-    //Medarbejder
+    //UC3: Opret medarbejder
     public static Medarbejder opretMedarbejder(String navn) {
         if (navn == null || navn.isBlank()) {
             throw new IllegalArgumentException("Ugyldigt navn angivet");
@@ -491,7 +493,6 @@ public class Controller {
         }
         return klar;
     }
-
     public static ArrayList<Fad> findFadeEfterTidligereIndhold(String søgeord) {
         if (søgeord == null || søgeord.isBlank()) {
             throw new IllegalArgumentException("Ugyldigt søgeord indtastet");
@@ -522,7 +523,7 @@ public class Controller {
         return resultat;
     }
 
-    //K15: ledige pladser på et lager
+    //K14: ledige pladser på et lager
     public static ArrayList<Lagerplacering> findLedigePladser(Lager lager) {
         if (lager == null) {
             throw new IllegalArgumentException("Ugyldigt lager");
