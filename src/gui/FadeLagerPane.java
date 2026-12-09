@@ -8,6 +8,7 @@ public class FadeLagerPane extends TabPane {
     private RegistrérPåfyldningPane påfyldningPane;
     private OpretLagerPane opretLagerPane;
     private RegistrérFadplaceringPane fadplaceringPane;
+    private SøgFadePane søgFadePane;
     public FadeLagerPane() {
         initContent();
     }
@@ -18,8 +19,9 @@ public class FadeLagerPane extends TabPane {
         Tab påfyldningTab = new Tab("Registrér påfyldning");
         Tab lagerTab = new Tab("Administrer lager");
         Tab fadplaceringTab = new Tab("Registrér fadplacering");
+        Tab søgFadeTab = new Tab("Søg fade");
 
-        getTabs().addAll(fadTab, påfyldningTab, lagerTab, fadplaceringTab);
+        getTabs().addAll(fadTab, påfyldningTab, lagerTab, fadplaceringTab, søgFadeTab);
         setTabClosingPolicy(TabClosingPolicy.UNAVAILABLE);
 
         getSelectionModel().select(fadTab);
@@ -46,12 +48,21 @@ public class FadeLagerPane extends TabPane {
             }
         });
 
+        søgFadePane = new SøgFadePane();
+        søgFadeTab.setContent(søgFadePane);
+        søgFadeTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
+            if (isSelected) {
+                søgFadePane.updateLagerComboBox();
+            }
+        });
+
 
         //Styling
         farverPåTabs(fadTab);
         farverPåTabs(påfyldningTab);
         farverPåTabs(lagerTab);
         farverPåTabs(fadplaceringTab);
+        farverPåTabs(søgFadeTab);
     }
 
     public void updatePåfyldningPane() {
