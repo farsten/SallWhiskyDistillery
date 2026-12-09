@@ -9,7 +9,7 @@ public class Whisky implements Serializable {
     private final int whiskyId; // unikt i hele systemet
     private final int flaskeNr; // nummer inden for blandingen, fx 249
     private final LocalDate tappeDato;
-    private final double liter;// flaskens indhold, fx 0.7 = 700 ml = 70 cl osv
+    private final double liter;// flaskens indhold, fx 0.7
     private final Blanding blanding;
 
     public Whisky(int whiskyId, int flaskeNr, LocalDate tappeDato, double liter, Blanding blanding) {

@@ -10,10 +10,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class BlandingTest {
 
-    private Fad f1;
-    private Fad f2;
-    private Fad f3;
-    private Blanding b1;
+    Fad f1;
+    Fad f2;
+    Fad f3;
+    Blanding b1;
+    LocalDate tid = LocalDate.of(2004, 7, 11);
+
 
     @BeforeEach
     void setUp() {
@@ -29,7 +31,7 @@ class BlandingTest {
     // Blanding()
     @Test
     void opretBlandingConstructor_TC1() {
-        Blanding blanding = new Blanding(1, LocalDate.of(2004, 7, 11),
+        Blanding blanding = new Blanding(1, tid,
                 "Muld", 42, 10.0, "Baghave", "Lækker whisky");
 
         assertEquals(1, blanding.getBlandingId());
@@ -44,7 +46,7 @@ class BlandingTest {
 
     @Test
     void opretBlandingConstructor_TC2() {
-        Blanding blanding = new Blanding(1, LocalDate.of(2004, 7, 11),
+        Blanding blanding = new Blanding(1, tid,
                 "Muld", 42, 10.0, "Baghave", null);
 
         assertNull(blanding.getBeskrivelse());
@@ -52,20 +54,21 @@ class BlandingTest {
 
     @Test
     void opretBlandingConstructor_TC3() {
-        Blanding blanding = new Blanding(1, LocalDate.of(2004, 7, 11),
+        Blanding blanding = new Blanding(1, tid,
                 "Muld", 42, null, "Baghave", "Lækker whisky");
         assertNull(blanding.getVandLiter());
     }
 
     @Test
     void opretBlandingConstructor_TC4() {
-        Blanding blanding = new Blanding(1, LocalDate.of(2004, 7, 11),
+        Blanding blanding = new Blanding(1, tid,
                 "Muld", 42, 10.0, null, "Lækker whisky");
         assertNull(blanding.getVandKilde());
     }
+
     @Test
     void opretBlandingConstructor_TC5() {
-        Blanding blanding = new Blanding(1, LocalDate.of(2004, 7, 11),
+        Blanding blanding = new Blanding(1, tid,
                 "Muld", 42, null, null, null);
         assertNull(blanding.getBeskrivelse());
         assertNull(blanding.getVandLiter());
@@ -130,9 +133,9 @@ class BlandingTest {
     void getType_TC1() {
         b1.addFad(f1, 15);
 
-        assertEquals("Single cask",  b1.getType());
+        assertEquals("Single cask", b1.getType());
         b1.addFad(f2, 10);
-        assertEquals("Single malt",  b1.getType());
+        assertEquals("Single malt", b1.getType());
     }
 
     @Test
@@ -140,8 +143,8 @@ class BlandingTest {
         Blanding b2 = new Blanding(2, LocalDate.of(2004, 7, 11),
                 "Muld", 42, 0.0, null, "Stærk whisky");
         b2.addFad(f1, 15);
-        assertEquals("Single cask, cask strength",  b2.getType());
+        assertEquals("Single cask, cask strength", b2.getType());
         b2.addFad(f2, 10);
-        assertEquals("Single malt, cask strength",  b2.getType());
+        assertEquals("Single malt, cask strength", b2.getType());
     }
 }
