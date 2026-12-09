@@ -1,5 +1,7 @@
 package model;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -13,15 +15,18 @@ public class Blanding implements Serializable {
     private final LocalDate dato;
     private final String navn;
     private final double alkoholprocent; // færdig styrke efter evt. vand
+    @Nullable
     private final double vandLiter;// nul vand = cask strength
+    @Nullable
     private final String vandKilde;// null hvis der ikke er tilsat vand
+    @Nullable
     private final String beskrivelse;
 
     // fad -> antal liter taget fra fadet
     private final Map<Fad, Double> fade;
 
     public Blanding(int blandingId, LocalDate dato, String navn, double alkoholprocent,
-                    double vandLiter, String vandKilde, String beskrivelse) {
+                    double vandLiter, @Nullable String vandKilde, @Nullable String beskrivelse) {
         this.blandingId = blandingId;
         this.dato = dato;
         this.navn = navn;

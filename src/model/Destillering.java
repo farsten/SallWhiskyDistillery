@@ -1,5 +1,7 @@
 package model;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.io.Serializable;
 import java.time.LocalDate;
 
@@ -9,15 +11,17 @@ public class Destillering implements Serializable {
     private final LocalDate slutDato;
     private double mængdeLiter;
     private double alkoholprocent;
-    private final String rygemateriale; //kan være null, hvis intet er røget
-    private String kommentar;
+    @Nullable
+    private final String rygemateriale; //null, hvis intet er røget
+    @Nullable
+    private String kommentar; //valgfri
 
     private final MaltBatch maltBatch;
     private final Medarbejder medarbejder;
 
     public Destillering(int newMakeNr, LocalDate startDato, LocalDate slutDato,
-                        double mængdeLiter, double alkoholprocent, String rygemateriale,
-                        String kommentar, MaltBatch maltBatch, Medarbejder medarbejder) {
+                        double mængdeLiter, double alkoholprocent, @Nullable String rygemateriale,
+                        @Nullable String kommentar, MaltBatch maltBatch, Medarbejder medarbejder) {
         this.newMakeNr = newMakeNr;
         this.startDato = startDato;
         this.slutDato = slutDato;
@@ -49,10 +53,12 @@ public class Destillering implements Serializable {
         return alkoholprocent;
     }
 
+    @Nullable
     public String getRygemateriale() {
         return rygemateriale;
     }
 
+    @Nullable
     public String getKommentar() {
         return kommentar;
     }
@@ -69,7 +75,4 @@ public class Destillering implements Serializable {
     public String toString() {
         return "NM " + newMakeNr + " (" + startDato + " - " + slutDato + ")";
     }
-
-
-
 }

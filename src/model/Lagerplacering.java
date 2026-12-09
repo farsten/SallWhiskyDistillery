@@ -1,5 +1,7 @@
 package model;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.io.Serializable;
 
 public class Lagerplacering implements Serializable {
@@ -7,6 +9,7 @@ public class Lagerplacering implements Serializable {
     private final int hylde;
     private final int plads;
     private final Lager lager;
+    @Nullable
     private Fad fad; // null hvis pladsen er ledig
 
     public Lagerplacering(int reol, int hylde, int plads, Lager lager) {

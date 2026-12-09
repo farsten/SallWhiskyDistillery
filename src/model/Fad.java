@@ -1,5 +1,7 @@
 package model;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -8,13 +10,14 @@ public class Fad implements Serializable {
     private final int fadId;
     private final double størrelse; // fadets maksimale indhold i liter
     private final String leverandør;
+    @Nullable
     private final String tidligereIndhold; //hvad det genbrugte fad har indeholdt, f.eks. bourbon osv.
     private double slutMængde; //måles når fadet tømmes, bruges til at beregne fordampning eller leaks
 
     private final ArrayList<Påfyldning> påfyldninger;
     private Lagerplacering lagerplacering;
 
-    public Fad(int fadId, int størrelse, String leverandør, String tidligereIndhold) {
+    public Fad(int fadId, int størrelse, String leverandør, @Nullable String tidligereIndhold) {
         this.fadId = fadId;
         this.størrelse = størrelse;
         this.leverandør = leverandør;

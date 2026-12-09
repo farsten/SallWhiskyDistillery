@@ -1,6 +1,7 @@
 package controller;
 
 import model.*;
+import org.jetbrains.annotations.Nullable;
 import storage.Storage;
 
 import java.time.LocalDate;
@@ -41,8 +42,8 @@ public class Controller {
 
     //UC3: Registrér destillering
     public static Destillering registrerDestillering(LocalDate startDato, LocalDate slutDato, double mængdeLiter,
-                                                     double alkoholProcent, String rygemateriale,
-                                                     String kommentar, MaltBatch maltBatch, Medarbejder medarbejder) {
+                                                     double alkoholProcent, @Nullable String rygemateriale,
+                                                     @Nullable String kommentar, MaltBatch maltBatch, Medarbejder medarbejder) {
         if (maltBatch == null) {
             throw new IllegalArgumentException("Der skal vælges en maltbatch");
         }
@@ -74,7 +75,7 @@ public class Controller {
     }
 
     //UC4: Registrér fad
-    public static Fad opretFad(int størrelse, String leverandør, String tidligereIndhold) {
+    public static Fad opretFad(int størrelse, String leverandør, @Nullable String tidligereIndhold) {
         if (størrelse <= 0) {
             throw new IllegalArgumentException("Fadets størrelse skal være større end 0 liter");
         }
