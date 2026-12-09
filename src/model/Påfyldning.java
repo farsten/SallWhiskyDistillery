@@ -48,6 +48,7 @@ public class Påfyldning implements Serializable {
     @Override
     public String toString() {
         return "PåfyldningsId: " + påfyldningId +
+                ", fad: " + fad.getFadId() +
                 ", dato: " + dato +
                 ", liter: " + liter +
                 ", alkoholprocent: " + alkoholprocent +
