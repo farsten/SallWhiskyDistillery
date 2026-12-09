@@ -16,7 +16,7 @@ public class FadeLagerPane extends TabPane {
         //Underfaner
         Tab fadTab = new Tab("Registrér fad");
         Tab påfyldningTab = new Tab("Registrér påfyldning");
-        Tab lagerTab = new Tab("Opret lager");
+        Tab lagerTab = new Tab("Administrer lager");
         Tab fadplaceringTab = new Tab("Registrér fadplacering");
 
         getTabs().addAll(fadTab, påfyldningTab, lagerTab, fadplaceringTab);

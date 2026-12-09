@@ -58,6 +58,7 @@ public class OpretBlandingPane extends GridPane {
         Label lblValgteFade = new Label("Tilføjede fade");
         lblValgteFade.setStyle("-fx-font-weight: bold;");
         lblSamletLiter = new Label("Samlet: 0 liter");
+        Label lblBlandFade = new Label("Vælg fadindhold til blanding");
 
         add(lblNavn, 0, 1);
         add(lblDato, 0, 3);
@@ -69,6 +70,8 @@ public class OpretBlandingPane extends GridPane {
         add(lblLiterPrFad, 6, 3, 2, 1);
         add(lblValgteFade, 6, 5);
         add(lblSamletLiter, 6, 11);
+        add(lblBlandFade,6,0,4,1);
+        lblBlandFade.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
 
         // TextFields, DatePicker og TextArea for blandingID, navn, dato, alkoholprocent, vandkilde, vandliter og beskrivelse
