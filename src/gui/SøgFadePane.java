@@ -31,7 +31,7 @@ public class SøgFadePane extends GridPane {
 
         lblSøgFade.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
-        Label lblTidligereIndhold = new Label("Tidligere indhold, f.eks. sherry");
+        Label lblTidligereIndhold = new Label("Tidligere indhold");
         Label lblKlarTilTapning = new Label("Fade, der har lagret i mindst 3 år");
         Label lblLager = new Label("Vælg lager");
         lblResultat = new Label("Resultat");
