@@ -1148,6 +1148,52 @@ class ControllerTest {
         assertNull(Controller.findPåfyldning(1));
     }
 
+    @Test
+    void registrerPåfyldning_TC16() {
+        Fad fad = basisdataPåfyldning();
+        Destillering d = lavDestillering();
+
+        Controller.registrerPåfyldning(
+                LocalDate.of(2021, 2, 28), 130, 63, fad, d);
+
+        Blanding blanding = lavBlanding();
+        Controller.tilføjFadTilBlanding(blanding, fad, 130);
+
+        Påfyldning resultat = Controller.registrerPåfyldning(
+                BLANDINGSDATO.plusDays(1), 100, 63, fad, d);
+
+        assertNotNull(resultat);
+        assertEquals(2, resultat.getPåfyldningId());
+        assertSame(resultat, Controller.findPåfyldning(2));
+        assertTrue(fad.getPåfyldninger().contains(resultat));
+        assertEquals(100, Controller.beregnLiterTilbageFad(fad));
+        assertEquals(170, Controller.beregnResterendeLiterDestillering(d));
+    }
+
+    @Test
+    void registrerPåfyldning_TC17() {
+        Fad fad = basisdataPåfyldning();
+        Destillering d = lavDestillering();
+
+        Controller.registrerPåfyldning(
+                LocalDate.of(2021, 2, 28), 130, 63, fad, d);
+
+        Blanding blanding = lavBlanding();
+        Controller.tilføjFadTilBlanding(blanding, fad, 30);
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.registrerPåfyldning(
+                        BLANDINGSDATO.plusDays(1), 31, 63, fad, d)
+        );
+
+        assertEquals("Fadet har kun plads til 30.0 liter",
+                exception.getMessage());
+        assertEquals(100, Controller.beregnLiterTilbageFad(fad));
+        assertEquals(270, Controller.beregnResterendeLiterDestillering(d));
+        assertNull(Controller.findPåfyldning(2));
+    }
+
 
     //opretLager()
 
@@ -1499,6 +1545,7 @@ class ControllerTest {
 
     @Test
     void findOptagnePladser_TC1() {
+        Storage.ryd();
         ArrayList<Lagerplacering> resultat = Controller.findOptagnePladser();
 
         assertTrue(resultat.isEmpty());
@@ -1659,13 +1706,23 @@ class ControllerTest {
     void findFadeEfterTidligereIndhold_TC5() {
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.findFadeEfterTidligereIndhold(" ")
+                () -> Controller.findFadeEfterTidligereIndhold("")
         );
 
         assertEquals("Ugyldigt søgeord indtastet",
                 exception.getMessage());
     }
 
+    @Test
+    void findFadeEfterTidligereIndhold_TC6() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.findFadeEfterTidligereIndhold(null)
+        );
+
+        assertEquals("Ugyldigt søgeord indtastet",
+                exception.getMessage());
+    }
 
     //findFadeKlarTilTapning()
 
@@ -1776,6 +1833,33 @@ class ControllerTest {
         assertFalse(resultat.contains(f1));
         assertFalse(resultat.contains(f2));
         assertFalse(resultat.contains(f5));
+    }
+
+    @Test
+    void findFadeKlarTilTapning_TC8() {
+        Fad fad = lavKlartFad(lavDestillering(), 100);
+        Blanding blanding = lavBlanding();
+
+        Controller.tilføjFadTilBlanding(blanding, fad, 100);
+
+        ArrayList<Fad> resultat =
+                Controller.findFadeKlarTilTapning();
+
+        assertTrue(resultat.isEmpty());
+    }
+
+    @Test
+    void findFadeKlarTilTapning_TC9() {
+        Fad fad = lavKlartFad(lavDestillering(), 100);
+        Blanding blanding = lavBlanding();
+
+        Controller.tilføjFadTilBlanding(blanding, fad, 60);
+
+        ArrayList<Fad> resultat =
+                Controller.findFadeKlarTilTapning();
+
+        assertEquals(1, resultat.size());
+        assertSame(fad, resultat.get(0));
     }
 
 
@@ -2375,6 +2459,26 @@ class ControllerTest {
                 exception.getMessage());
     }
 
+    @Test
+    void visWhiskyHistorik_TC6() {
+        Destillering d = lavDestillering();
+        Fad fad = lavKlartFad(d, 100);
+        Blanding blanding = lavBlanding();
+
+        Controller.tilføjFadTilBlanding(blanding, fad, 100);
+
+        Whisky whisky = Controller.opretWhisky(
+                blanding, BLANDINGSDATO, 1, 0.7).get(0);
+
+        Controller.registrerPåfyldning(
+                BLANDINGSDATO.plusDays(1), 100, 63, fad, d);
+
+        String resultat = Controller.visWhiskyHistorik(
+                whisky.getWhiskyId());
+
+        assertTrue(resultat.contains("2021-03-01"));
+        assertFalse(resultat.contains("2026-11-02"));
+    }
 
     //findMark()
     @Test
@@ -2458,16 +2562,17 @@ class ControllerTest {
 
     //findMedarbejder
     @Test
-    void findMedarbejder_Tc1(){
+    void findMedarbejder_TC1(){
         Medarbejder resultat = Controller.findMedarbejder(1);
 
         assertNotNull(resultat);
         assertEquals(1, resultat.getMedarbejderId());
         assertEquals("Snævar", resultat.getNavn());
+        assertSame(medarbejder, resultat);
     }
 
     @Test
-    void findMedarbejder_Tc2(){
+    void findMedarbejder_TC2(){
         Medarbejder resultat = Controller.findMedarbejder(99);
 
         assertNull(resultat);
@@ -2475,7 +2580,7 @@ class ControllerTest {
     }
 
     @Test
-    void findMedarbejder_Tc3(){
+    void findMedarbejder_TC3(){
         Medarbejder resultat = Controller.findMedarbejder(-1);
 
         assertNull(resultat);
@@ -2934,7 +3039,6 @@ class ControllerTest {
 
         assertEquals(6, resultat);
     }
-
 
 
     //næsteBlandingId()

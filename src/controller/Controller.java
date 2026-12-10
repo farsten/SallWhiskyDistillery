@@ -112,8 +112,8 @@ public class Controller {
         }
 
         //pladstjek på fadet
-        if (fad.getIndholdLiter() + liter > fad.getStørrelse()) {
-            double plads = fad.getStørrelse() - fad.getIndholdLiter();
+        double plads = fad.getStørrelse() - beregnLiterTilbageFad(fad);
+        if (liter > plads) {
             throw new IllegalArgumentException("Fadet har kun plads til " + plads + " liter");
         }
 
