@@ -6,7 +6,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import model.Lager;
 
-public class OpretLagerPane extends GridPane {
+public class AdministrerLagerPane extends GridPane {
 
     TextField txfAdresse;
     TextField txfReoler;
@@ -15,7 +15,7 @@ public class OpretLagerPane extends GridPane {
     ComboBox<Lager> cbLagre;
     ListView<Lager> lvwLagre;
 
-    public OpretLagerPane() {
+    public AdministrerLagerPane() {
         initContent();
     }
 
