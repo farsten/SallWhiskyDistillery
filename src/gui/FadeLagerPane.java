@@ -6,7 +6,7 @@ import javafx.scene.control.TabPane;
 
 public class FadeLagerPane extends TabPane {
     private RegistrérPåfyldningPane påfyldningPane;
-    private OpretLagerPane opretLagerPane;
+    private AdministrerLagerPane administrerLagerPane;
     private RegistrérFadplaceringPane fadplaceringPane;
     private SøgFadePane søgFadePane;
     public FadeLagerPane() {
@@ -37,8 +37,8 @@ public class FadeLagerPane extends TabPane {
             }
         });
 
-        opretLagerPane = new OpretLagerPane();
-        lagerTab.setContent(opretLagerPane);
+        administrerLagerPane = new AdministrerLagerPane();
+        lagerTab.setContent(administrerLagerPane);
 
         fadplaceringPane = new RegistrérFadplaceringPane();
         fadplaceringTab.setContent(fadplaceringPane);

@@ -1,6 +1,5 @@
 package gui;
 
-import com.sun.javafx.scene.control.FakeFocusTextField;
 import controller.Controller;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
@@ -8,7 +7,7 @@ import javafx.scene.layout.GridPane;
 import model.Lager;
 import storage.Storage;
 
-public class OpretLagerPane extends GridPane {
+public class AdministrerLagerPane extends GridPane {
 
     TextField txfAdresse;
     TextField txfReoler;
@@ -17,7 +16,7 @@ public class OpretLagerPane extends GridPane {
     ComboBox<Lager> cbLagre;
     ListView<Lager> lvwLagre;
 
-    public OpretLagerPane() {
+    public AdministrerLagerPane() {
         initContent();
     }
 

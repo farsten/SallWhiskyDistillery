@@ -123,9 +123,7 @@ public class RegistrérPåfyldningPane extends GridPane {
             antalLiter = Integer.parseInt(antalLiterTekst);
         } catch (NumberFormatException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
-
             alert.setHeaderText("'Antal liter' skal være et tal");
-
             alert.showAndWait();
             return;
         }
@@ -133,9 +131,7 @@ public class RegistrérPåfyldningPane extends GridPane {
             alkoProcent = Integer.parseInt(alkoProcentTekst);
         } catch (NumberFormatException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
-
             alert.setHeaderText("'Alkoholprocent' skal være et tal");
-
             alert.showAndWait();
             return;
         }
