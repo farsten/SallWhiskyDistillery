@@ -1,11 +1,10 @@
 package gui;
 
-import javafx.geometry.Insets;
+
 import javafx.scene.control.Label;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 
-import javax.naming.InitialContext;
 
 public class HistorikPane extends TabPane {
     public HistorikPane(){

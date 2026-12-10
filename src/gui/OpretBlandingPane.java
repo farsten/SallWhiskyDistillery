@@ -1,14 +1,14 @@
 package gui;
 
 import controller.Controller;
-import javafx.beans.binding.Bindings;
+
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.util.StringConverter;
 import model.Blanding;
 import model.Fad;
-import storage.Storage;
+
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -164,7 +164,7 @@ public class OpretBlandingPane extends GridPane {
 
     public void updateFadComboBox() {
         cbFad1.getItems().clear();
-        for (Fad fad : Storage.getFade()) {
+        for (Fad fad : Controller.getFade()) {
             if (Controller.beregnLiterTilbageFad(fad) > 0) {
                 cbFad1.getItems().add(fad);
             }
