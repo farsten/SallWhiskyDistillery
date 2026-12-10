@@ -10,7 +10,7 @@ class MedarbejderTest {
     void opretMedarbejderConstructor() {
         Medarbejder m1 = new Medarbejder(1, "Snævar");
 
-        assertEquals(1, m1.getMedarbejderId());
+        assertEquals(1, m1.getId());
         assertEquals("Snævar", m1.getNavn());
     }
 }

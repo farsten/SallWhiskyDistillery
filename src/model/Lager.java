@@ -1,24 +1,21 @@
 package model;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Map;
-import java.util.TreeMap;
-
-public class Lager implements Serializable {
+//et lager består af reoler
+public class Lager extends LagerComposite implements HarId {
     private final int lagerId;
     private final String adresse;
-
-    // reolnummer -> (hyldenummer -> (pladsnummer -> lagerplacering))
-    private final Map<Integer, Map<Integer, Map<Integer, Lagerplacering>>> reoler;
 
     public Lager(int lagerId, String adresse) {
         this.lagerId = lagerId;
         this.adresse = adresse;
-        this.reoler = new TreeMap<>();
     }
 
     public int getLagerId() {
+        return lagerId;
+    }
+
+    @Override
+    public int getId() {
         return lagerId;
     }
 
@@ -28,68 +25,46 @@ public class Lager implements Serializable {
 
     // Alle pladser oprettes som ledige.
     public void opretReol(int reol, int antalHylder, int pladserPrHylde) {
-        if (reoler.containsKey(reol)) {
+        if (findReol(reol) != null) {
             throw new IllegalArgumentException("Reol " + reol + " findes allerede");
         }
         if (reol <= 0 || antalHylder <= 0 || pladserPrHylde <= 0) {
             throw new IllegalArgumentException("Antal reoler, hylder og pladser skal være større end 0");
         }
 
+        //reolen opretter selv hylder og pladser
+        addDel(new Reol(reol, antalHylder, pladserPrHylde, this));
+    }
 
-        Map<Integer, Map<Integer, Lagerplacering>> hylder = new TreeMap<>();
-        for (int hylde = 1; hylde <= antalHylder; hylde++) {
-            Map<Integer, Lagerplacering> pladser = new TreeMap<>();
-            for (int plads = 1; plads <= pladserPrHylde; plads++) {
-                pladser.put(plads, new Lagerplacering(reol, hylde, plads, this));
+    public Reol findReol(int reolNr) {
+        for (LagerComponent del : getDele()) {
+            Reol reol = (Reol) del; // et lager indeholder kun reoler
+            if (reol.getReolNr() == reolNr) {
+                return reol;
             }
-            hylder.put(hylde, pladser);
         }
-        reoler.put(reol, hylder);
+        return null;
     }
 
     public Lagerplacering findLagerplacering(int reol, int hylde, int plads) {
-        Map<Integer, Map<Integer, Lagerplacering>> hylder = reoler.get(reol);
-        if (hylder == null) {
+        Reol fundetReol = findReol(reol);
+        if (fundetReol == null) {
             return null;
         }
-        Map<Integer, Lagerplacering> pladser = hylder.get(hylde);
-        if (pladser == null) {
+        Hylde fundetHylde = fundetReol.findHylde(hylde);
+        if (fundetHylde == null) {
             return null;
         }
-        return pladser.get(plads);
-    }
-
-    // Lagerets kapacitet: summen af pladserne på alle oprettede reoler
-    public int getAntalPladser() {
-        int antal = 0;
-        for (Map<Integer, Map<Integer, Lagerplacering>> hylder : reoler.values()) {
-            for (Map<Integer, Lagerplacering> pladser : hylder.values()) {
-                antal += pladser.size();
-            }
-        }
-        return antal;
-    }
-
-    public ArrayList<Lagerplacering> getLedigePladser() {
-        ArrayList<Lagerplacering> ledige = new ArrayList<>();
-        for (Map<Integer, Map<Integer, Lagerplacering>> hylder : reoler.values()) {
-            for (Map<Integer, Lagerplacering> pladser : hylder.values()) {
-                for (Lagerplacering placering : pladser.values()) {
-                    if (placering.erLedig()) {
-                        ledige.add(placering);
-                    }
-                }
-            }
-        }
-        return ledige;
+        return fundetHylde.findLagerplacering(plads);
     }
 
     public int getHøjesteReolNr() {
         int højeste = 0;
 
-        for (int reolNr : reoler.keySet()) {
-            if (reolNr > højeste) {
-                højeste = reolNr;
+        for (LagerComponent del : getDele()) {
+            Reol reol = (Reol) del; // et lager indeholder kun reoler
+            if (reol.getReolNr() > højeste) {
+                højeste = reol.getReolNr();
             }
         }
 

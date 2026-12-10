@@ -29,11 +29,9 @@ class LagerplaceringTest {
     void lagerplacering_TC1() {
         Lagerplacering l1 = new Lagerplacering(1, 2, 3, lager);
 
-        assertEquals(1, l1.getReol());
-        assertEquals(2, l1.getHylde());
         assertEquals(3, l1.getPlads());
         assertEquals(lager, l1.getLager());
-        assertNull(l1.getFad());
+        assertTrue(l1.erLedig());
     }
 
     //erLedig()
@@ -55,10 +53,9 @@ class LagerplaceringTest {
     //setFad()
     void setFad_TC1() {
         Lagerplacering l1 = new Lagerplacering(1, 2, 3, lager);
-        assertNull(l1.getFad());
+        assertTrue(l1.erLedig());
 
         l1.setFad(f1);
         assertFalse(l1.erLedig());
-        assertNotNull(l1.getFad());
     }
 }

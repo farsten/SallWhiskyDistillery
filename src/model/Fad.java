@@ -6,12 +6,11 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-public class Fad implements Serializable {
+public class Fad implements Serializable, HarId {
     private final int fadId;
     private final double størrelse; // fadets maksimale indhold i liter
     private final String leverandør;
     private final @Nullable String tidligereIndhold; //hvad det genbrugte fad har indeholdt, f.eks. bourbon osv.
-    private double slutMængde; //måles når fadet tømmes, bruges til at beregne fordampning eller leaks
 
     private final ArrayList<Påfyldning> påfyldninger;
     private Lagerplacering lagerplacering;
@@ -28,6 +27,11 @@ public class Fad implements Serializable {
         return fadId;
     }
 
+    @Override
+    public int getId() {
+        return fadId;
+    }
+
     public double getStørrelse() {
         return størrelse;
     }
@@ -38,14 +42,6 @@ public class Fad implements Serializable {
 
     public @Nullable String getTidligereIndhold() {
         return tidligereIndhold;
-    }
-
-    public double getSlutMængde() {
-        return slutMængde;
-    }
-
-    public void setSlutMængde(double slutMængde) {
-        this.slutMængde = slutMængde;
     }
 
     public ArrayList<Påfyldning> getPåfyldninger() {

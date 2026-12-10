@@ -1,16 +1,14 @@
 package gui;
 
 import controller.Controller;
-import javafx.geometry.Insets;
 import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
 import model.Destillering;
 import model.Fad;
 import model.Påfyldning;
 
 import java.time.LocalDate;
 
-public class RegistrérPåfyldningPane extends GridPane {
+public class RegistrérPåfyldningPane extends FormularLeaf {
     ComboBox<Destillering> cbDestillering;
     ComboBox<Fad> cbFad;
     DatePicker dpPåfyldningsdato;
@@ -23,27 +21,19 @@ public class RegistrérPåfyldningPane extends GridPane {
     }
 
     private void initContent() {
-        setPadding(new Insets(20));
-        setHgap(10);
-        setVgap(10);
-
         //overskrift og infobesked
-        Label lblRegistrérPåfyldning = new Label("Registrér påfyldning");
+        Label lblRegistrérPåfyldning = opretOverskrift("Registrér påfyldning");
         add(lblRegistrérPåfyldning, 0, 0);
         Label lblInfo = new Label("Vælg en eksisterende destillering og det fad, der skal hældes på.");
         add(lblInfo, 0, 1, 2, 1);
 
-        // Overskriftens farve, tykkelse og størrelse
-        lblRegistrérPåfyldning.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
-
-        //Labels for destillering, påfyldningsID, fad, påfyldningsdato, antal liter og alkoholprocent samt registrerede påfyldninger
+        //Labels for destillering, fad, påfyldningsdato, antal liter og alkoholprocent samt registrerede påfyldninger
         Label lblDestillering = new Label("Destillering (New Make)   (*)");
         Label lblFad = new Label("Fad   (*)");
         Label lblPåfyldningsdato = new Label("Påfyldningsdato   (*)");
         Label lblAntalLiter = new Label("Antal liter   (*)");
         Label lblAlkoProcent = new Label("Alkoholprocent (%)   (*)");
-        Label lblRegistreredePåfyldnigner = new Label("Registrerede påfyldninger");
-        lblRegistreredePåfyldnigner.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
+        Label lblRegistreredePåfyldnigner = opretOverskrift("Registrerede påfyldninger");
         add(lblDestillering, 0, 3);
         add(lblFad, 0, 5);
         add(lblPåfyldningsdato, 1, 7);
@@ -51,7 +41,7 @@ public class RegistrérPåfyldningPane extends GridPane {
         add(lblAlkoProcent, 0, 9);
         add(lblRegistreredePåfyldnigner, 5, 0);
 
-        //Textfelter, ComboBoxes og DatePicker for destillering, påfyldningsID, fad, påfyldningsdato, antal liter og alkoholprocent samt listview og registrerede påfyldninger
+        //Textfelter, ComboBoxes og DatePicker for destillering, fad, påfyldningsdato, antal liter og alkoholprocent samt listview over registrerede påfyldninger
         cbDestillering = new ComboBox<>();
         cbFad = new ComboBox<>();
         dpPåfyldningsdato = new DatePicker();
@@ -73,65 +63,48 @@ public class RegistrérPåfyldningPane extends GridPane {
         Button btnRegistrér = new Button("Registrér");
         add(btnRegistrér, 3, 11);
         btnRegistrér.setOnAction(event -> registrérPåfyldningAction());
+        opdater();
+    }
+
+    @Override
+    public void opdater() {
+        updateFadComboBox();
         updateDestilleringComboBox();
         updatePåfyldningListView();
-        updateFadComboBox();
     }
 
     private void updatePåfyldningListView() {
         lvwRegisteredePåfyldninger.getItems().setAll(Controller.getPåfyldninger());
     }
 
-    public void updateDestilleringComboBox() {
+    private void updateDestilleringComboBox() {
         cbDestillering.getItems().setAll(Controller.getDestilleringer());
     }
 
-    public void updateFadComboBox() {
+    private void updateFadComboBox() {
         cbFad.getItems().setAll(Controller.getFade());
     }
 
-    public void updateAlleComboBoxes() {
-        updateFadComboBox();
-        updateDestilleringComboBox();
-    }
-
     public void registrérPåfyldningAction() {
+        if (erTom(cbDestillering) || erTom(cbFad) || erTom(txfAntalLiter)
+                || erTom(dpPåfyldningsdato) || erTom(txfAlkoProcent)) {
+            GuiAlert.visUdfyldAlleFelter();
+            return;
+        }
+
+        Double antalLiter = læsDecimaltal(txfAntalLiter, "Antal liter");
+        if (antalLiter == null) {
+            return;
+        }
+        Double alkoProcent = læsDecimaltal(txfAlkoProcent, "Alkoholprocent");
+        if (alkoProcent == null) {
+            return;
+        }
+
         Destillering destillering = cbDestillering.getValue();
         Fad fad = cbFad.getValue();
-        String antalLiterTekst = txfAntalLiter.getText().trim();
         LocalDate påfyldningsdato = dpPåfyldningsdato.getValue();
-        String alkoProcentTekst = txfAlkoProcent.getText().trim();
 
-
-        int antalLiter;
-        int alkoProcent;
-
-        if (destillering == null || fad == null || antalLiterTekst.isEmpty() || påfyldningsdato == null || alkoProcentTekst.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-
-            alert.setTitle("Manglende information");
-            alert.setHeaderText("Husk at udfylde alle felter");
-            alert.setContentText("Husk at udfylde alle felter der har (*)");
-            alert.showAndWait();
-            return;
-        }
-
-        try {
-            antalLiter = Integer.parseInt(antalLiterTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("'Antal liter' skal være et tal");
-            alert.showAndWait();
-            return;
-        }
-        try {
-            alkoProcent = Integer.parseInt(alkoProcentTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("'Alkoholprocent' skal være et tal");
-            alert.showAndWait();
-            return;
-        }
         try {
             Controller.registrerPåfyldning(påfyldningsdato, antalLiter, alkoProcent, fad, destillering);
         } catch (IllegalArgumentException e) {
@@ -140,10 +113,10 @@ public class RegistrérPåfyldningPane extends GridPane {
         }
         updatePåfyldningListView();
 
-        txfAlkoProcent.clear();
-        txfAntalLiter.clear();
-        cbFad.setValue(null);
-        cbDestillering.setValue(null);
-        dpPåfyldningsdato.setValue(null);
+        ryd(txfAlkoProcent);
+        ryd(txfAntalLiter);
+        ryd(cbFad);
+        ryd(cbDestillering);
+        ryd(dpPåfyldningsdato);
     }
 }

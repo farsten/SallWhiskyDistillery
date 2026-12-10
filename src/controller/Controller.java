@@ -310,6 +310,10 @@ public class Controller {
                 if (d.getRygemateriale() != null) {
                     historik += "- Røget med " + d.getRygemateriale() + "\n";
                 }
+                //kommentaren er valgfri
+                if (d.getKommentar() != null && !d.getKommentar().isBlank()) {
+                    historik += "- Kommentar: " + d.getKommentar() + "\n";
+                }
             }
         }
         return historik;
@@ -391,96 +395,51 @@ public class Controller {
         return tappet;
     }
 
-    //Næste ledige id'er: højeste eksisterende + 1
-    public static int næsteNewMakeNr() {
+    private static <T extends HarId> int næsteId(ArrayList<T> liste) {
         int højeste = 0;
-        for (Destillering d : Storage.getDestilleringer()) {
-            if (d.getNewMakeNr() > højeste) {
-                højeste = d.getNewMakeNr();
+        for (T objekt : liste) {
+            if (objekt.getId() > højeste) {
+                højeste = objekt.getId();
             }
         }
         return højeste + 1;
     }
 
+    public static int næsteNewMakeNr() {
+        return næsteId(Storage.getDestilleringer());
+    }
+
     public static int næsteMarkId() {
-        int højeste = 0;
-        for (Mark mark : Storage.getMarker()) {
-            if (mark.getMarkId() > højeste) {
-                højeste = mark.getMarkId();
-            }
-        }
-        return højeste + 1;
+        return næsteId(Storage.getMarker());
     }
 
     //unikt på tværs af alle blandinger
     public static int næsteWhiskyId() {
-        int højeste = 0;
-        for (Whisky whisky : Storage.getWhiskyer()) {
-            if (whisky.getWhiskyId() > højeste) {
-                højeste = whisky.getWhiskyId();
-            }
-        }
-        return højeste + 1;
+        return næsteId(Storage.getWhiskyer());
     }
 
     public static int næsteBatchId() {
-        int højeste = 0;
-        for (MaltBatch batch : Storage.getMaltBatch()) {
-            if (batch.getBatchId() > højeste) {
-                højeste = batch.getBatchId();
-            }
-        }
-        return højeste + 1;
+        return næsteId(Storage.getMaltBatch());
     }
 
     public static int næsteFadId() {
-        int højeste = 0;
-        for (Fad fad : Storage.getFade()) {
-            if (fad.getFadId() > højeste) {
-                højeste = fad.getFadId();
-            }
-        }
-        return højeste + 1;
+        return næsteId(Storage.getFade());
     }
 
     public static int næstePåfyldningId() {
-        int højeste = 0;
-        for (Påfyldning påfyldning : Storage.getPåfyldninger()) {
-            if (påfyldning.getPåfyldningId() > højeste) {
-                højeste = påfyldning.getPåfyldningId();
-            }
-        }
-        return højeste + 1;
+        return næsteId(Storage.getPåfyldninger());
     }
 
     public static int næsteLagerId() {
-        int højeste = 0;
-        for (Lager lager : Storage.getLagre()) {
-            if (lager.getLagerId() > højeste) {
-                højeste = lager.getLagerId();
-            }
-        }
-        return højeste + 1;
+        return næsteId(Storage.getLagre());
     }
 
     public static int næsteBlandingId() {
-        int højeste = 0;
-        for (Blanding blanding : Storage.getBlandinger()) {
-            if (blanding.getBlandingId() > højeste) {
-                højeste = blanding.getBlandingId();
-            }
-        }
-        return højeste + 1;
+        return næsteId(Storage.getBlandinger());
     }
 
     public static int næsteMedarbejderId() {
-        int højeste = 0;
-        for (Medarbejder medarbejder : Storage.getMedarbejdere()) {
-            if (medarbejder.getMedarbejderId() > højeste) {
-                højeste = medarbejder.getMedarbejderId();
-            }
-        }
-        return højeste + 1;
+        return næsteId(Storage.getMedarbejdere());
     }
 
     //Søgninger
@@ -543,85 +502,17 @@ public class Controller {
     }
 
     //Find metoder
-    public static Mark findMark(int markId) {
-        for (Mark mark : Storage.getMarker()) {
-            if (mark.getMarkId() == markId) {
-                return mark;
-            }
-        }
-        return null;
-    }
-
-    public static MaltBatch findMaltBatch(int maltBatchId) {
-        for (MaltBatch maltBatch : Storage.getMaltBatch()) {
-            if (maltBatch.getBatchId() == maltBatchId) {
-                return maltBatch;
-            }
-        }
-        return null;
-    }
-
-    public static Medarbejder findMedarbejder(int medarbejderId) {
-        for (Medarbejder medarbejder : Storage.getMedarbejdere()) {
-            if (medarbejder.getMedarbejderId() == medarbejderId) {
-                return medarbejder;
-            }
-        }
-        return null;
-    }
-
-    public static Destillering findDestillering(int newMakeNr) {
-        for (Destillering d : Storage.getDestilleringer()) {
-            if (d.getNewMakeNr() == newMakeNr) {
-                return d;
-            }
-        }
-        return null;
-    }
-
-    public static Fad findFad(int fadId) {
-        for (Fad fad : Storage.getFade()) {
-            if (fad.getFadId() == fadId) {
-                return fad;
-            }
-        }
-        return null;
-    }
-
-    public static Påfyldning findPåfyldning(int påfyldningId) {
-        for (Påfyldning påfyldning : Storage.getPåfyldninger()) {
-            if (påfyldning.getPåfyldningId() == påfyldningId) {
-                return påfyldning;
-            }
-        }
-        return null;
-    }
-
-    public static Lager findLager(int lagerId) {
-        for (Lager lager : Storage.getLagre()) {
-            if (lager.getLagerId() == lagerId) {
-                return lager;
-            }
-        }
-        return null;
-    }
-
-    public static Blanding findBlanding(int blandingId) {
-        for (Blanding blanding : Storage.getBlandinger()) {
-            if (blanding.getBlandingId() == blandingId) {
-                return blanding;
+    private static <T extends HarId> T findMedId(ArrayList<T> liste, int id) {
+        for (T objekt : liste) {
+            if (objekt.getId() == id) {
+                return objekt;
             }
         }
         return null;
     }
 
     public static Whisky findWhisky(int whiskyId) {
-        for (Whisky whisky : Storage.getWhiskyer()) {
-            if (whisky.getWhiskyId() == whiskyId) {
-                return whisky;
-            }
-        }
-        return null;
+        return findMedId(Storage.getWhiskyer(), whiskyId);
     }
 
     public static ArrayList<Lager> getLagre() {

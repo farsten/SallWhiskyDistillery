@@ -5,7 +5,7 @@ import java.time.LocalDate;
 // Én flaske whisky, tappet fra en blanding.
 //Navn, alkoholprocent og beskrivelse er fælles for alle flasker og ligger derfor på Blanding.
 
-public class Whisky implements Serializable {
+public class Whisky implements Serializable, HarId {
     private final int whiskyId; // unikt i hele systemet
     private final int flaskeNr; // nummer inden for blandingen, fx 249
     private final LocalDate tappeDato;
@@ -21,6 +21,11 @@ public class Whisky implements Serializable {
     }
 
     public int getWhiskyId() {
+        return whiskyId;
+    }
+
+    @Override
+    public int getId() {
         return whiskyId;
     }
 

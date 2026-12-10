@@ -1,17 +1,14 @@
 package gui;
 
 import controller.Controller;
-import javafx.geometry.Insets;
 import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
 import model.Fad;
 
-public class RegistrérFadPane extends GridPane {
+public class RegistrérFadPane extends FormularLeaf {
 
     TextField txfKapacitet;
     TextField txfTidligereIndhold;
     TextField txfLeverandør;
-    // TextField txfSlutMængde;
     ListView<Fad> lvwFade;
 
 
@@ -20,29 +17,21 @@ public class RegistrérFadPane extends GridPane {
     }
 
     private void initContent() {
-        setPadding(new Insets(20));
-        setHgap(10);
-        setVgap(10);
-
         //overskrift
-        Label lblRegistrérFad = new Label("Registrér fad");
+        Label lblRegistrérFad = opretOverskrift("Registrér fad");
         add(lblRegistrérFad, 0, 0);
 
-        //Overskriftens farve, tykkelse og størrelse
-        lblRegistrérFad.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
-
-        //Labels for fadnummer, fadtype, kapacitet, tidligere indhold og leverandør samt registrerede fade
+        //Labels for kapacitet, tidligere indhold og leverandør samt registrerede fade
         Label lblKapacitet = new Label("Kapacitet (liter)   (*)");
         Label lblTidligereIndhold = new Label("Tidligere indhold   (*)");
         Label lblLeverandør = new Label("Leverandør   (*)");
-        Label lblRegistreredeFade = new Label("Registrerede fade");
-        lblRegistreredeFade.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
+        Label lblRegistreredeFade = opretOverskrift("Registrerede fade");
         add(lblKapacitet, 0, 1);
         add(lblTidligereIndhold, 0, 3);
         add(lblLeverandør, 3, 1);
         add(lblRegistreredeFade, 6, 0);
 
-        //Textfield og ComboBox for fadnummer, fadtype, kapacitet, tidligere indhold og leverandør samt Listview over fade
+        //Textfields for kapacitet, tidligere indhold og leverandør samt Listview over fade
         txfKapacitet = new TextField();
         txfTidligereIndhold = new TextField();
         txfLeverandør = new TextField();
@@ -58,6 +47,11 @@ public class RegistrérFadPane extends GridPane {
         add(btnRegistrér, 4, 7);
         btnRegistrér.setOnAction(event -> registrérFadAction());
 
+        opdater();
+    }
+
+    @Override
+    public void opdater() {
         updateFadListView();
     }
 
@@ -66,31 +60,19 @@ public class RegistrérFadPane extends GridPane {
     }
 
     public void registrérFadAction() {
-        String kapacitetTekst = txfKapacitet.getText().trim();
+        if (erTom(txfKapacitet) || erTom(txfTidligereIndhold) || erTom(txfLeverandør)) {
+            GuiAlert.visUdfyldAlleFelter();
+            return;
+        }
+
+        //Controller tager int
+        Integer kapacitet = læsHeltal(txfKapacitet, "Kapacitet");
+        if (kapacitet == null) {
+            return;
+        }
         String tidligereIndhold = txfTidligereIndhold.getText().trim();
         String leverandør = txfLeverandør.getText().trim();
-        int kapacitet;
 
-        if (kapacitetTekst.isEmpty() || tidligereIndhold.isEmpty() || leverandør.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-
-            alert.setTitle("Manglende information");
-            alert.setHeaderText("Husk at udfylde alle felter");
-            alert.setContentText("Husk at udfylde alle felter der har (*)");
-            alert.showAndWait();
-            return;
-        }
-
-        try {
-            kapacitet = Integer.parseInt(kapacitetTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-
-            alert.setHeaderText("'Kapacitet' skal være et tal");
-
-            alert.showAndWait();
-            return;
-        }
         try {
             Controller.opretFad(kapacitet, leverandør, tidligereIndhold);
         } catch (IllegalArgumentException e) {
@@ -98,11 +80,8 @@ public class RegistrérFadPane extends GridPane {
             return;
         }
         updateFadListView();
-        txfKapacitet.clear();
-        txfLeverandør.clear();
-        txfTidligereIndhold.clear();
-
-
+        ryd(txfKapacitet);
+        ryd(txfLeverandør);
+        ryd(txfTidligereIndhold);
     }
 }
-

@@ -132,8 +132,6 @@ class LagerTest {
         Lagerplacering resultat = lager.findLagerplacering(1, 1, 1);
 
         assertNotNull(resultat);
-        assertEquals(1, resultat.getReol());
-        assertEquals(1, resultat.getHylde());
         assertEquals(1, resultat.getPlads());
         assertSame(lager, resultat.getLager());
     }

@@ -47,77 +47,37 @@ public class SystemGui extends Application {
         pane.setTop(topBox);
 
 
+        // UNDERFANER
+        FaneComposite produktion = new FaneComposite();
+        produktion.tilføjFane("Registrér mark og maltbatch", new RegistrérMarkOgMaltPane());
+        produktion.tilføjFane("Opret medarbejder", new OpretMedarbejderPane());
+        produktion.tilføjFane("Registrér destillering", new RegistrérDestilleringsPane());
+
+        FaneComposite fadeOgLager = new FaneComposite();
+        fadeOgLager.tilføjFane("Registrér fad", new RegistrérFadPane());
+        fadeOgLager.tilføjFane("Registrér påfyldning", new RegistrérPåfyldningPane());
+        fadeOgLager.tilføjFane("Administrer lager", new AdministrerLagerPane());
+        fadeOgLager.tilføjFane("Registrér fadplacering", new RegistrérFadplaceringPane());
+        fadeOgLager.tilføjFane("Søg fade", new SøgFadePane());
+
+        FaneComposite whiskyprodukter = new FaneComposite();
+        whiskyprodukter.tilføjFane("Opret blanding", new OpretBlandingPane());
+        whiskyprodukter.tilføjFane("Opret whiskyprodukt", new OpretWhiskyproduktPane());
+
+        FaneComposite historik = new FaneComposite();
+        historik.tilføjFane("Historik", new VisHistorikPane());
+
+
         // HOVEDFANER
-        TabPane mainTabPane = new TabPane();
-
-        Tab produktionTab = new Tab("Produktion");
-        Tab fadeTab = new Tab("Fade og lager");
-        Tab whiskyTab = new Tab("Whiskyprodukter");
-        Tab historikTab = new Tab("Historik");
-
-        mainTabPane.getTabs().addAll(produktionTab, fadeTab, whiskyTab, historikTab);
-
-        mainTabPane.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
-
-        mainTabPane.getSelectionModel().select(produktionTab);
-
-
-        // STYLING AF FANER
-        farverPåTabs(produktionTab);
-        farverPåTabs(fadeTab);
-        farverPåTabs(whiskyTab);
-        farverPåTabs(historikTab);
-
-
-        // INDHOLD FRA SEPARATE KLASSER
-        produktionTab.setContent(new ProduktionsPane());
-        FadeLagerPane fadeLagerPane = new FadeLagerPane();
-        fadeTab.setContent(fadeLagerPane);
-        fadeTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
-            if (isSelected) {
-                fadeLagerPane.updatePåfyldningPane();
-            }
-        });
-        WhiskyProduktionerPane whiskyProduktionerPane =
-                new WhiskyProduktionerPane();
-
-        whiskyTab.setContent(whiskyProduktionerPane);
-        whiskyTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
-            if (isSelected) {
-                whiskyProduktionerPane.updateOpretBlandingPane();
-            }
-        });
-        historikTab.setContent(new HistorikPane());
+        FaneComposite hovedfaner = new FaneComposite();
+        hovedfaner.tilføjFane("Produktion", produktion);
+        hovedfaner.tilføjFane("Fade og lager", fadeOgLager);
+        hovedfaner.tilføjFane("Whiskyprodukter", whiskyprodukter);
+        hovedfaner.tilføjFane("Historik", historik);
 
 
         // BAGGRUNDSFARVE
-        mainTabPane.setStyle("-fx-background-color: #F8F1EB;");
-        pane.setCenter(mainTabPane);
-    }
-
-
-    // FARVER PÅ TABS
-    private void farverPåTabs(Tab tab) {
-        Label label = new Label(tab.getText());
-        tab.setText(null);
-        tab.setGraphic(label);
-
-        // Styling ved opstart
-        if (tab.isSelected()) {
-            label.setStyle("-fx-font-weight: bold;" + "-fx-text-fill: #B96F49;");
-        } else {
-            label.setStyle("-fx-font-weight: normal;" + "-fx-text-fill: black;");
-        }
-
-        // Styling ved skift af fane
-        tab.selectedProperty().addListener(
-                (obs, oldValue, isSelected) -> {
-                    if (isSelected) {
-                        label.setStyle("-fx-font-weight: bold;" + "-fx-text-fill: #B96F49;");
-                    } else {
-                        label.setStyle("-fx-font-weight: normal;" + "-fx-text-fill: black;");
-                    }
-                }
-        );
+        hovedfaner.setStyle("-fx-background-color: #F8F1EB;");
+        pane.setCenter(hovedfaner);
     }
 }

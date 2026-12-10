@@ -1,14 +1,12 @@
 package gui;
 
 import controller.Controller;
-import javafx.geometry.Insets;
 import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
 import model.Fad;
 import model.Lager;
 import model.Lagerplacering;
 
-public class RegistrérFadplaceringPane extends GridPane {
+public class RegistrérFadplaceringPane extends FormularLeaf {
     ComboBox<Fad> cbFad;
     ComboBox<Lager> cbLager;
     TextField txfReol;
@@ -21,13 +19,8 @@ public class RegistrérFadplaceringPane extends GridPane {
     }
 
     private void initContent() {
-        setPadding(new Insets(20));
-        setHgap(10);
-        setVgap(10);
-
         //overskrift
-        Label lblRegistrérFadplacering = new Label("Registrér fadplacering");
-        lblRegistrérFadplacering.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
+        Label lblRegistrérFadplacering = opretOverskrift("Registrér fadplacering");
         add(lblRegistrérFadplacering, 0, 0, 2, 1);
 
         //Labels for fad, lager, reol, hylde og plads
@@ -36,8 +29,7 @@ public class RegistrérFadplaceringPane extends GridPane {
         Label lblHylde = new Label("Hylde   (*)");
         Label lblReol = new Label("Reol   (*)");
         Label lblPlads = new Label("Plads   (*)");
-        Label lblRegistreredePlaceringer = new Label("Registrerede lagerplaceringer");
-        lblRegistreredePlaceringer.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
+        Label lblRegistreredePlaceringer = opretOverskrift("Registrerede lagerplaceringer");
         add(lblFad, 0, 1);
         add(lblLager, 0, 3);
         add(lblReol, 0, 5);
@@ -64,21 +56,22 @@ public class RegistrérFadplaceringPane extends GridPane {
         Button btnRegistrér = new Button("Registrér");
         add(btnRegistrér, 3, 9);
         btnRegistrér.setOnAction(event -> registrérFadplaceringAction());
-        updateAlleComboBoxes();
+        opdater();
     }
 
-    public void updateFadComboBox() {
-        cbFad.getItems().setAll(Controller.getFade());
-    }
-
-    public void updateLagerComboBox() {
-        cbLager.getItems().setAll(Controller.getLagre());
-    }
-
-    public void updateAlleComboBoxes() {
+    @Override
+    public void opdater() {
         updateLagerComboBox();
         updateFadComboBox();
         updateFadplaceringListView();
+    }
+
+    private void updateFadComboBox() {
+        cbFad.getItems().setAll(Controller.getFade());
+    }
+
+    private void updateLagerComboBox() {
+        cbLager.getItems().setAll(Controller.getLagre());
     }
 
     private void updateFadplaceringListView() {
@@ -86,47 +79,26 @@ public class RegistrérFadplaceringPane extends GridPane {
     }
 
     public void registrérFadplaceringAction() {
+        if (erTom(cbFad) || erTom(cbLager) || erTom(txfReol) || erTom(txfHylde) || erTom(txfPlads)) {
+            GuiAlert.visUdfyldAlleFelter();
+            return;
+        }
+
+        Integer reol = læsHeltal(txfReol, "Reol");
+        if (reol == null) {
+            return;
+        }
+        Integer hylde = læsHeltal(txfHylde, "Hylde");
+        if (hylde == null) {
+            return;
+        }
+        Integer plads = læsHeltal(txfPlads, "Plads");
+        if (plads == null) {
+            return;
+        }
+
         Fad fad = cbFad.getValue();
         Lager lager = cbLager.getValue();
-        String reolTekst = txfReol.getText().trim();
-        String hyldeTekst = txfHylde.getText().trim();
-        String pladsTekst = txfPlads.getText().trim();
-        int reol;
-        int hylde;
-        int plads;
-
-        if (fad == null || lager == null || reolTekst.isEmpty() || hyldeTekst.isEmpty() || pladsTekst.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Manglende information");
-            alert.setHeaderText("Husk at udfylde alle felter");
-            alert.setContentText("Husk at udfylde alle felter der har (*)");
-            alert.showAndWait();
-            return;
-        }
-        try {
-            reol = Integer.parseInt(reolTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("'Reol' skal være et tal");
-            alert.showAndWait();
-            return;
-        }
-        try {
-            hylde = Integer.parseInt(hyldeTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("'Hylde' skal være et tal");
-            alert.showAndWait();
-            return;
-        }
-        try {
-            plads = Integer.parseInt(pladsTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("'Plads' skal være et tal");
-            alert.showAndWait();
-            return;
-        }
 
         try {
             Controller.placerFad(fad, lager, reol, hylde, plads);
@@ -136,8 +108,8 @@ public class RegistrérFadplaceringPane extends GridPane {
         }
 
         updateFadplaceringListView();
-        txfReol.clear();
-        txfHylde.clear();
-        txfPlads.clear();
+        ryd(txfReol);
+        ryd(txfHylde);
+        ryd(txfPlads);
     }
 }

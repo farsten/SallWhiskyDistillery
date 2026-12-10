@@ -1,12 +1,10 @@
 package gui;
 
 import controller.Controller;
-import javafx.geometry.Insets;
 import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
 import model.Lager;
 
-public class AdministrerLagerPane extends GridPane {
+public class AdministrerLagerPane extends FormularLeaf {
 
     TextField txfAdresse;
     TextField txfReoler;
@@ -20,24 +18,18 @@ public class AdministrerLagerPane extends GridPane {
     }
 
     private void initContent() {
-        setPadding(new Insets(20));
-        setHgap(10);
-        setVgap(10);
-
         //Overskrift
-        Label lblOpretLager = new Label("Opret lager");
+        Label lblOpretLager = opretOverskrift("Opret lager");
         add(lblOpretLager, 0, 0, 2, 1);
-        lblOpretLager.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
-        //Labels for lagerID, Adresse, antal reoler, antal hylder pr. reol og antal pladser pr hylder
+        //Labels for adresse, antal reoler, antal hylder pr. reol og antal pladser pr. hylde
         Label lblAdresse = new Label("Adresse   (*)");
         Label lblReoler = new Label("Antal reoler til lageret   (*)");
         Label lblHylderPrReol = new Label("Antal hylder pr. reol   (*)");
         Label lblPladserPrHylde = new Label("Antal pladser pr. hylde   (*)");
-        Label lblTilføjReolTilLager = new Label("Tilføj reoler til et lager");
-        Label lblVælgLager = new Label("Vælg lager");
+        Label lblTilføjReolTilLager = opretOverskrift("Tilføj reoler til et lager");
+        Label lblVælgLager = new Label("Vælg lager   (*)");
         add(lblTilføjReolTilLager, 0, 4, 3, 1);
-        lblTilføjReolTilLager.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
         add(lblVælgLager, 0, 6);
         add(lblAdresse, 0, 1);
         add(lblReoler, 0, 8);
@@ -68,14 +60,18 @@ public class AdministrerLagerPane extends GridPane {
         btnTilføjReol.setOnAction(event -> tilføjReolAction());
 
         //Label og ListView over allerede oprettede lagre
-        Label lblOprettedeLagre = new Label("Oprettede lagre");
-        lblOprettedeLagre.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
+        Label lblOprettedeLagre = opretOverskrift("Oprettede lagre");
         add(lblOprettedeLagre, 5, 0);
         lvwLagre = new ListView<>();
         add(lvwLagre, 5, 1, 4, 11);
         lvwLagre.setPrefSize(500, 300);
-        updateLagerComboBox();
+        opdater();
+    }
+
+    @Override
+    public void opdater() {
         updateListViewLagre();
+        updateLagerComboBox();
     }
 
     private void updateListViewLagre() {
@@ -87,55 +83,35 @@ public class AdministrerLagerPane extends GridPane {
     }
 
     public void tilføjReolAction() {
-        Lager lager = cbLagre.getValue();
-        String reolTekst = txfReoler.getText().trim();
-        String hyldeTekst = txfHylder.getText().trim();
-        String pladsTekst = txfPladser.getText().trim();
+        if (erTom(cbLagre) || erTom(txfReoler) || erTom(txfHylder) || erTom(txfPladser)) {
+            GuiAlert.visUdfyldAlleFelter();
+            return;
+        }
 
-        int reol;
-        int hylde;
-        int plads;
-        if (lager == null || reolTekst.isEmpty() || hyldeTekst.isEmpty() || pladsTekst.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setHeaderText("Husk at udfylde alle felter");
-            alert.setContentText("Udfyld felterne der har (*)");
-            alert.showAndWait();
+        Integer antalReoler = læsHeltal(txfReoler, "Antal reoler til lageret");
+        if (antalReoler == null) {
             return;
         }
-        try {
-            reol = Integer.parseInt(reolTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("'Antal reoler på lageret' skal være et tal");
-            alert.showAndWait();
+        Integer antalHylder = læsHeltal(txfHylder, "Antal hylder pr. reol");
+        if (antalHylder == null) {
             return;
         }
-        try {
-            hylde = Integer.parseInt(hyldeTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("'Antal hylder pr reol' skal være et tal");
-            alert.showAndWait();
+        Integer antalPladser = læsHeltal(txfPladser, "Antal pladser pr. hylde");
+        if (antalPladser == null) {
             return;
         }
-        try {
-            plads = Integer.parseInt(pladsTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("'Antal pladser pr hylde' skal være et tal");
-            alert.showAndWait();
-            return;
-        }
-        if (reol <= 0 || hylde <= 0 || plads <= 0) {
+        if (antalReoler <= 0 || antalHylder <= 0 || antalPladser <= 0) {
             GuiAlert.visFejl("Ugyldig indtastning",
                     "Antal reoler, hylder og pladser skal være større end 0");
             return;
         }
+
+        Lager lager = cbLagre.getValue();
         try {
             int næsteReolNr = lager.getHøjesteReolNr() + 1;
 
-            for (int i = 0; i < reol; i++) {
-                Controller.opretReol(lager, næsteReolNr + i, hylde, plads);
+            for (int i = 0; i < antalReoler; i++) {
+                Controller.opretReol(lager, næsteReolNr + i, antalHylder, antalPladser);
             }
 
         } catch (IllegalArgumentException e) {
@@ -144,31 +120,26 @@ public class AdministrerLagerPane extends GridPane {
         }
         updateListViewLagre();
         updateLagerComboBox();
-        txfPladser.clear();
-        txfHylder.clear();
-        txfReoler.clear();
-        cbLagre.setValue(null);
+        ryd(txfPladser);
+        ryd(txfHylder);
+        ryd(txfReoler);
+        ryd(cbLagre);
     }
 
     public void opretAction() {
-        String adresse = txfAdresse.getText().trim();
-        if (adresse.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setHeaderText("Husk at udfylde alle felter");
-            alert.setContentText("Udfyld felterne der har (*)");
-            alert.showAndWait();
+        if (erTom(txfAdresse)) {
+            GuiAlert.visUdfyldAlleFelter();
             return;
         }
         try {
-            Controller.opretLager(adresse);
+            Controller.opretLager(txfAdresse.getText().trim());
         } catch (IllegalArgumentException e) {
             GuiAlert.visFejl("Lager kunne ikke oprettes", e.getMessage());
             return;
         }
         updateListViewLagre();
         updateLagerComboBox();
-        txfAdresse.clear();
+        ryd(txfAdresse);
 
     }
 }
-

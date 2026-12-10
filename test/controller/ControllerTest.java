@@ -90,7 +90,7 @@ class ControllerTest {
     }
 
     private Påfyldning lavPåfyldning() {
-        Fad fad = Controller.findFad(1);
+        Fad fad = Controller.getFade().get(0);
         Destillering d = lavDestillering();
 
         return Controller.registrerPåfyldning(
@@ -157,7 +157,7 @@ class ControllerTest {
 
     private Påfyldning lavPåfyldningMedId(int påfyldningId,
                                           Destillering d) {
-        Fad fad = Controller.findFad(1);
+        Fad fad = Controller.getFade().get(0);
 
         Påfyldning påfyldning = new Påfyldning(
                 påfyldningId,
@@ -206,7 +206,7 @@ class ControllerTest {
     }
 
     private void påfyldDestillering(Destillering d, double liter) {
-        Fad fad = Controller.findFad(1);
+        Fad fad = Controller.getFade().get(0);
 
         Controller.registrerPåfyldning(
                 LocalDate.of(2021, 2, 28), liter, 63, fad, d);
@@ -244,9 +244,9 @@ class ControllerTest {
         Mark resultat = Controller.opretMark("Mosevang");
 
         assertNotNull(resultat);
-        assertEquals(1, resultat.getMarkId());
+        assertEquals(1, resultat.getId());
         assertEquals("Mosevang", resultat.getNavn());
-        assertSame(resultat, Controller.findMark(1));
+        assertSame(resultat, Controller.getMarker().get(0));
     }
 
     @Test
@@ -257,10 +257,10 @@ class ControllerTest {
         Mark resultat = Controller.opretMark("Mosevang");
 
         assertNotNull(resultat);
-        assertEquals(1, m1.getMarkId());
-        assertEquals(2, resultat.getMarkId());
+        assertEquals(1, m1.getId());
+        assertEquals(2, resultat.getId());
         assertEquals("Mosevang", resultat.getNavn());
-        assertSame(resultat, Controller.findMark(2));
+        assertSame(resultat, Controller.getMarker().get(1));
     }
 
     @Test
@@ -274,7 +274,7 @@ class ControllerTest {
 
         assertEquals("Ugyldigt navn angivet",
                 exception.getMessage());
-        assertNull(Controller.findMark(1));
+        assertTrue(Controller.getMarker().isEmpty());
     }
 
     @Test
@@ -288,7 +288,7 @@ class ControllerTest {
 
         assertEquals("Ugyldigt navn angivet",
                 exception.getMessage());
-        assertNull(Controller.findMark(1));
+        assertTrue(Controller.getMarker().isEmpty());
     }
 
     @Test
@@ -302,7 +302,7 @@ class ControllerTest {
 
         assertEquals("Ugyldigt navn angivet",
                 exception.getMessage());
-        assertNull(Controller.findMark(1));
+        assertTrue(Controller.getMarker().isEmpty());
     }
 
     @Test
@@ -313,10 +313,9 @@ class ControllerTest {
 
         assertNotNull(resultat);
         assertEquals("Mosevang", resultat.getNavn());
-        assertEquals(1, resultat.getMarkId());
-        assertSame(resultat, Controller.findMark(1));
+        assertEquals(1, resultat.getId());
+        assertSame(resultat, Controller.getMarker().get(0));
     }
-
 
 
     // opretFad()
@@ -332,7 +331,7 @@ class ControllerTest {
         assertEquals(200, resultat.getStørrelse());
         assertEquals("L", resultat.getLeverandør());
         assertEquals("Vin", resultat.getTidligereIndhold());
-        assertSame(resultat, Controller.findFad(1));
+        assertSame(resultat, Controller.getFade().get(0));
     }
 
     @Test
@@ -348,7 +347,7 @@ class ControllerTest {
         assertEquals(200, resultat.getStørrelse());
         assertEquals("L", resultat.getLeverandør());
         assertEquals("Vin", resultat.getTidligereIndhold());
-        assertSame(resultat, Controller.findFad(2));
+        assertSame(resultat, Controller.getFade().get(1));
     }
 
     @Test
@@ -362,7 +361,7 @@ class ControllerTest {
 
         assertEquals("Fadets størrelse skal være større end 0 liter",
                 exception.getMessage());
-        assertNull(Controller.findFad(1));
+        assertTrue(Controller.getFade().isEmpty());
     }
 
     @Test
@@ -376,7 +375,7 @@ class ControllerTest {
 
         assertEquals("Fadets størrelse skal være større end 0 liter",
                 exception.getMessage());
-        assertNull(Controller.findFad(1));
+        assertTrue(Controller.getFade().isEmpty());
     }
 
     @Test
@@ -390,7 +389,7 @@ class ControllerTest {
 
         assertEquals("Angiv fadets leverandør",
                 exception.getMessage());
-        assertNull(Controller.findFad(1));
+        assertTrue(Controller.getFade().isEmpty());
     }
 
     @Test
@@ -404,7 +403,7 @@ class ControllerTest {
 
         assertEquals("Angiv fadets leverandør",
                 exception.getMessage());
-        assertNull(Controller.findFad(1));
+        assertTrue(Controller.getFade().isEmpty());
     }
 
     @Test
@@ -418,7 +417,7 @@ class ControllerTest {
 
         assertEquals("Angiv fadets leverandør",
                 exception.getMessage());
-        assertNull(Controller.findFad(1));
+        assertTrue(Controller.getFade().isEmpty());
     }
 
     @Test
@@ -432,7 +431,7 @@ class ControllerTest {
         assertEquals(200, resultat.getStørrelse());
         assertEquals("L", resultat.getLeverandør());
         assertNull(resultat.getTidligereIndhold());
-        assertSame(resultat, Controller.findFad(1));
+        assertSame(resultat, Controller.getFade().get(0));
     }
 
 
@@ -447,10 +446,10 @@ class ControllerTest {
                 "Irina", LocalDate.of(2020, 8, 1), mark);
 
         assertNotNull(resultat);
-        assertEquals(1, resultat.getBatchId());
+        assertEquals(1, resultat.getId());
         assertEquals("Irina", resultat.getKornsort());
         assertSame(mark, resultat.getMark());
-        assertSame(resultat, Controller.findMaltBatch(1));
+        assertSame(resultat, Controller.getMaltBatch().get(0));
     }
 
     @Test
@@ -465,11 +464,11 @@ class ControllerTest {
                 "Irina", LocalDate.of(2020, 8, 1), mark);
 
         assertNotNull(resultat);
-        assertEquals(1, mb1.getBatchId());
-        assertEquals(2, resultat.getBatchId());
+        assertEquals(1, mb1.getId());
+        assertEquals(2, resultat.getId());
         assertEquals("Irina", resultat.getKornsort());
         assertSame(mark, resultat.getMark());
-        assertSame(resultat, Controller.findMaltBatch(2));
+        assertSame(resultat, Controller.getMaltBatch().get(1));
     }
 
     @Test
@@ -485,7 +484,7 @@ class ControllerTest {
 
         assertEquals("Ugyldigt kornsort angivet",
                 exception.getMessage());
-        assertNull(Controller.findMaltBatch(1));
+        assertTrue(Controller.getMaltBatch().isEmpty());
     }
 
     @Test
@@ -501,7 +500,7 @@ class ControllerTest {
 
         assertEquals("Ugyldigt kornsort angivet",
                 exception.getMessage());
-        assertNull(Controller.findMaltBatch(1));
+        assertTrue(Controller.getMaltBatch().isEmpty());
     }
 
     @Test
@@ -517,7 +516,7 @@ class ControllerTest {
 
         assertEquals("Vælg en høst dato",
                 exception.getMessage());
-        assertNull(Controller.findMaltBatch(1));
+        assertTrue(Controller.getMaltBatch().isEmpty());
     }
 
     @Test
@@ -533,7 +532,7 @@ class ControllerTest {
 
         assertEquals("Kan ikke vælge høst dato i fremtiden",
                 exception.getMessage());
-        assertNull(Controller.findMaltBatch(1));
+        assertTrue(Controller.getMaltBatch().isEmpty());
     }
 
     @Test
@@ -549,7 +548,7 @@ class ControllerTest {
 
         assertEquals("Der skal vælges en mark",
                 exception.getMessage());
-        assertNull(Controller.findMaltBatch(1));
+        assertTrue(Controller.getMaltBatch().isEmpty());
     }
 
     @Test
@@ -561,12 +560,11 @@ class ControllerTest {
                 "Irina", LocalDate.now(), mark);
 
         assertNotNull(resultat);
-        assertEquals(1, resultat.getBatchId());
+        assertEquals(1, resultat.getId());
         assertEquals("Irina", resultat.getKornsort());
         assertSame(mark, resultat.getMark());
-        assertSame(resultat, Controller.findMaltBatch(1));
+        assertSame(resultat, Controller.getMaltBatch().get(0));
     }
-
 
 
     // opretMedarbejder()
@@ -578,9 +576,9 @@ class ControllerTest {
         Medarbejder resultat = Controller.opretMedarbejder("Anders");
 
         assertNotNull(resultat);
-        assertEquals(1, resultat.getMedarbejderId());
+        assertEquals(1, resultat.getId());
         assertEquals("Anders", resultat.getNavn());
-        assertSame(resultat, Controller.findMedarbejder(1));
+        assertSame(resultat, Controller.getMedarbejdere().get(0));
     }
 
     @Test
@@ -591,10 +589,10 @@ class ControllerTest {
         Medarbejder resultat = Controller.opretMedarbejder("Anders");
 
         assertNotNull(resultat);
-        assertEquals(1, m1.getMedarbejderId());
-        assertEquals(2, resultat.getMedarbejderId());
+        assertEquals(1, m1.getId());
+        assertEquals(2, resultat.getId());
         assertEquals("Anders", resultat.getNavn());
-        assertSame(resultat, Controller.findMedarbejder(2));
+        assertSame(resultat, Controller.getMedarbejdere().get(1));
     }
 
     @Test
@@ -608,7 +606,7 @@ class ControllerTest {
 
         assertEquals("Ugyldigt navn angivet",
                 exception.getMessage());
-        assertNull(Controller.findMedarbejder(1));
+        assertTrue(Controller.getMedarbejdere().isEmpty());
     }
 
     @Test
@@ -622,7 +620,7 @@ class ControllerTest {
 
         assertEquals("Ugyldigt navn angivet",
                 exception.getMessage());
-        assertNull(Controller.findMedarbejder(1));
+        assertTrue(Controller.getMedarbejdere().isEmpty());
     }
 
     @Test
@@ -636,7 +634,7 @@ class ControllerTest {
 
         assertEquals("Ugyldigt navn angivet",
                 exception.getMessage());
-        assertNull(Controller.findMedarbejder(1));
+        assertTrue(Controller.getMedarbejdere().isEmpty());
     }
 
     @Test
@@ -646,11 +644,10 @@ class ControllerTest {
         Medarbejder resultat = Controller.opretMedarbejder("  Anders  ");
 
         assertNotNull(resultat);
-        assertEquals(1, resultat.getMedarbejderId());
+        assertEquals(1, resultat.getId());
         assertEquals("Anders", resultat.getNavn());
-        assertSame(resultat, Controller.findMedarbejder(1));
+        assertSame(resultat, Controller.getMedarbejdere().get(0));
     }
-
 
 
     // registrerDestillering()
@@ -664,7 +661,6 @@ class ControllerTest {
 
         assertNotNull(resultat);
         assertEquals(1, resultat.getNewMakeNr());
-        assertEquals(LocalDate.of(2026, 1, 1), resultat.getStartDato());
         assertEquals(LocalDate.of(2026, 1, 2), resultat.getSlutDato());
         assertEquals(100, resultat.getMængdeLiter());
         assertEquals(60, resultat.getAlkoholprocent());
@@ -672,7 +668,7 @@ class ControllerTest {
         assertNull(resultat.getKommentar());
         assertSame(maltBatch, resultat.getMaltBatch());
         assertSame(medarbejder, resultat.getMedarbejder());
-        assertSame(resultat, Controller.findDestillering(1));
+        assertSame(resultat, Controller.getDestilleringer().get(0));
     }
 
     @Test
@@ -687,7 +683,7 @@ class ControllerTest {
 
         assertEquals("Der skal vælges en maltbatch",
                 exception.getMessage());
-        assertNull(Controller.findDestillering(1));
+        assertTrue(Controller.getDestilleringer().isEmpty());
     }
 
     @Test
@@ -702,7 +698,7 @@ class ControllerTest {
 
         assertEquals("Der skal vælges en medarbejder",
                 exception.getMessage());
-        assertNull(Controller.findDestillering(1));
+        assertTrue(Controller.getDestilleringer().isEmpty());
     }
 
     @Test
@@ -717,7 +713,7 @@ class ControllerTest {
 
         assertEquals("Start- og slutdato skal udfyldes",
                 exception.getMessage());
-        assertNull(Controller.findDestillering(1));
+        assertTrue(Controller.getDestilleringer().isEmpty());
     }
 
     @Test
@@ -732,7 +728,7 @@ class ControllerTest {
 
         assertEquals("Start- og slutdato skal udfyldes",
                 exception.getMessage());
-        assertNull(Controller.findDestillering(1));
+        assertTrue(Controller.getDestilleringer().isEmpty());
     }
 
     @Test
@@ -747,7 +743,7 @@ class ControllerTest {
 
         assertEquals("Slutdato kan ikke ligge før startdato",
                 exception.getMessage());
-        assertNull(Controller.findDestillering(1));
+        assertTrue(Controller.getDestilleringer().isEmpty());
     }
 
     @Test
@@ -758,8 +754,7 @@ class ControllerTest {
                 100, 60, "Tørv", null, maltBatch, medarbejder);
 
         assertNotNull(resultat);
-        assertEquals(resultat.getStartDato(), resultat.getSlutDato());
-        assertSame(resultat, Controller.findDestillering(1));
+        assertSame(resultat, Controller.getDestilleringer().get(0));
     }
 
     @Test
@@ -774,7 +769,7 @@ class ControllerTest {
 
         assertEquals("Mængden skal være større end 0 liter",
                 exception.getMessage());
-        assertNull(Controller.findDestillering(1));
+        assertTrue(Controller.getDestilleringer().isEmpty());
     }
 
     @Test
@@ -789,7 +784,7 @@ class ControllerTest {
 
         assertEquals("Mængden skal være større end 0 liter",
                 exception.getMessage());
-        assertNull(Controller.findDestillering(1));
+        assertTrue(Controller.getDestilleringer().isEmpty());
     }
 
     @Test
@@ -804,7 +799,7 @@ class ControllerTest {
 
         assertEquals("Alkoholprocent skal være mellem 0 og 100",
                 exception.getMessage());
-        assertNull(Controller.findDestillering(1));
+        assertTrue(Controller.getDestilleringer().isEmpty());
     }
 
     @Test
@@ -819,7 +814,7 @@ class ControllerTest {
 
         assertEquals("Alkoholprocent skal være mellem 0 og 100",
                 exception.getMessage());
-        assertNull(Controller.findDestillering(1));
+        assertTrue(Controller.getDestilleringer().isEmpty());
     }
 
     @Test
@@ -831,7 +826,7 @@ class ControllerTest {
 
         assertNotNull(resultat);
         assertEquals(0, resultat.getAlkoholprocent());
-        assertSame(resultat, Controller.findDestillering(1));
+        assertSame(resultat, Controller.getDestilleringer().get(0));
     }
 
     @Test
@@ -843,7 +838,7 @@ class ControllerTest {
 
         assertNotNull(resultat);
         assertEquals(100, resultat.getAlkoholprocent());
-        assertSame(resultat, Controller.findDestillering(1));
+        assertSame(resultat, Controller.getDestilleringer().get(0));
     }
 
     @Test
@@ -855,7 +850,7 @@ class ControllerTest {
 
         assertNotNull(resultat);
         assertNull(resultat.getRygemateriale());
-        assertSame(resultat, Controller.findDestillering(1));
+        assertSame(resultat, Controller.getDestilleringer().get(0));
     }
 
     @Test
@@ -867,7 +862,7 @@ class ControllerTest {
 
         assertNotNull(resultat);
         assertNull(resultat.getRygemateriale());
-        assertSame(resultat, Controller.findDestillering(1));
+        assertSame(resultat, Controller.getDestilleringer().get(0));
     }
 
     @Test
@@ -879,7 +874,7 @@ class ControllerTest {
 
         assertNotNull(resultat);
         assertNull(resultat.getRygemateriale());
-        assertSame(resultat, Controller.findDestillering(1));
+        assertSame(resultat, Controller.getDestilleringer().get(0));
     }
 
     @Test
@@ -891,7 +886,7 @@ class ControllerTest {
 
         assertNotNull(resultat);
         assertEquals("Tørv", resultat.getRygemateriale());
-        assertSame(resultat, Controller.findDestillering(1));
+        assertSame(resultat, Controller.getDestilleringer().get(0));
     }
 
 
@@ -906,8 +901,8 @@ class ControllerTest {
                 LocalDate.of(2021, 2, 28), 100, 63, fad, d);
 
         assertNotNull(resultat);
-        assertEquals(1, resultat.getPåfyldningId());
-        assertSame(resultat, Controller.findPåfyldning(1));
+        assertEquals(1, resultat.getId());
+        assertSame(resultat, Controller.getPåfyldninger().get(0));
         assertTrue(fad.getPåfyldninger().contains(resultat));
         assertEquals(100, fad.getIndholdLiter());
         assertEquals(300, Controller.beregnResterendeLiterDestillering(d));
@@ -925,8 +920,8 @@ class ControllerTest {
                 LocalDate.of(2021, 3, 1), 30, 63, fad, d);
 
         assertNotNull(resultat);
-        assertEquals(2, resultat.getPåfyldningId());
-        assertSame(resultat, Controller.findPåfyldning(2));
+        assertEquals(2, resultat.getId());
+        assertSame(resultat, Controller.getPåfyldninger().get(1));
         assertEquals(130, fad.getIndholdLiter());
     }
 
@@ -939,7 +934,7 @@ class ControllerTest {
                 LocalDate.of(2021, 2, 22), 100, 63, fad, d);
 
         assertNotNull(resultat);
-        assertSame(resultat, Controller.findPåfyldning(1));
+        assertSame(resultat, Controller.getPåfyldninger().get(0));
         assertEquals(100, fad.getIndholdLiter());
     }
 
@@ -956,7 +951,7 @@ class ControllerTest {
 
         assertEquals("Der skal vælges et fad",
                 exception.getMessage());
-        assertNull(Controller.findPåfyldning(1));
+        assertTrue(Controller.getPåfyldninger().isEmpty());
     }
 
     @Test
@@ -972,7 +967,7 @@ class ControllerTest {
 
         assertEquals("Der skal vælges en destillering",
                 exception.getMessage());
-        assertNull(Controller.findPåfyldning(1));
+        assertTrue(Controller.getPåfyldninger().isEmpty());
         assertEquals(0, fad.getIndholdLiter());
     }
 
@@ -989,7 +984,7 @@ class ControllerTest {
 
         assertEquals("Liter kan ikke være 0 eller under",
                 exception.getMessage());
-        assertNull(Controller.findPåfyldning(1));
+        assertTrue(Controller.getPåfyldninger().isEmpty());
         assertEquals(0, fad.getIndholdLiter());
     }
 
@@ -1006,7 +1001,7 @@ class ControllerTest {
 
         assertEquals("Vælg en dato for påfyldningen",
                 exception.getMessage());
-        assertNull(Controller.findPåfyldning(1));
+        assertTrue(Controller.getPåfyldninger().isEmpty());
         assertEquals(0, fad.getIndholdLiter());
     }
 
@@ -1023,7 +1018,7 @@ class ControllerTest {
 
         assertEquals("Angivet dato er før destilleringens slut dato",
                 exception.getMessage());
-        assertNull(Controller.findPåfyldning(1));
+        assertTrue(Controller.getPåfyldninger().isEmpty());
         assertEquals(0, fad.getIndholdLiter());
     }
 
@@ -1042,7 +1037,7 @@ class ControllerTest {
                 exception.getMessage());
         assertEquals(0, fad.getIndholdLiter());
         assertEquals(400, Controller.beregnResterendeLiterDestillering(d));
-        assertNull(Controller.findPåfyldning(1));
+        assertTrue(Controller.getPåfyldninger().isEmpty());
     }
 
     @Test
@@ -1063,7 +1058,7 @@ class ControllerTest {
                 exception.getMessage());
         assertEquals(100, fad.getIndholdLiter());
         assertEquals(300, Controller.beregnResterendeLiterDestillering(d));
-        assertNull(Controller.findPåfyldning(2));
+        assertEquals(1, Controller.getPåfyldninger().size());
     }
 
     @Test
@@ -1085,7 +1080,7 @@ class ControllerTest {
                 exception.getMessage());
         assertEquals(0, fad.getIndholdLiter());
         assertEquals(100, Controller.beregnResterendeLiterDestillering(d2));
-        assertNull(Controller.findPåfyldning(1));
+        assertTrue(Controller.getPåfyldninger().isEmpty());
     }
 
     @Test
@@ -1102,7 +1097,7 @@ class ControllerTest {
         assertEquals("Alkoholprocent skal være mellem 0 og 100",
                 exception.getMessage());
         assertEquals(0, fad.getIndholdLiter());
-        assertNull(Controller.findPåfyldning(1));
+        assertTrue(Controller.getPåfyldninger().isEmpty());
     }
 
     @Test
@@ -1114,7 +1109,7 @@ class ControllerTest {
                 LocalDate.of(2021, 2, 28), 100, 0, fad, d);
 
         assertNotNull(resultat);
-        assertSame(resultat, Controller.findPåfyldning(1));
+        assertSame(resultat, Controller.getPåfyldninger().get(0));
         assertEquals(100, fad.getIndholdLiter());
     }
 
@@ -1127,7 +1122,7 @@ class ControllerTest {
                 LocalDate.of(2021, 2, 28), 100, 100, fad, d);
 
         assertNotNull(resultat);
-        assertSame(resultat, Controller.findPåfyldning(1));
+        assertSame(resultat, Controller.getPåfyldninger().get(0));
         assertEquals(100, fad.getIndholdLiter());
     }
 
@@ -1145,7 +1140,7 @@ class ControllerTest {
         assertEquals("Alkoholprocent skal være mellem 0 og 100",
                 exception.getMessage());
         assertEquals(0, fad.getIndholdLiter());
-        assertNull(Controller.findPåfyldning(1));
+        assertTrue(Controller.getPåfyldninger().isEmpty());
     }
 
 
@@ -1159,7 +1154,7 @@ class ControllerTest {
         assertEquals(1, resultat.getLagerId());
         assertEquals("Sall", resultat.getAdresse());
         assertEquals(0, resultat.getAntalPladser());
-        assertSame(resultat, Controller.findLager(1));
+        assertSame(resultat, Controller.getLagre().get(0));
     }
 
     @Test
@@ -1172,8 +1167,8 @@ class ControllerTest {
         assertEquals(2, l2.getLagerId());
         assertEquals("Sall", l2.getAdresse());
         assertNotSame(l1, l2);
-        assertSame(l1, Controller.findLager(1));
-        assertSame(l2, Controller.findLager(2));
+        assertSame(l1, Controller.getLagre().get(0));
+        assertSame(l2, Controller.getLagre().get(1));
     }
 
     @Test
@@ -1185,7 +1180,7 @@ class ControllerTest {
 
         assertEquals("Angiv lagerets adresse",
                 exception.getMessage());
-        assertNull(Controller.findLager(1));
+        assertTrue(Controller.getLagre().isEmpty());
     }
 
     @Test
@@ -1197,7 +1192,7 @@ class ControllerTest {
 
         assertEquals("Angiv lagerets adresse",
                 exception.getMessage());
-        assertNull(Controller.findLager(1));
+        assertTrue(Controller.getLagre().isEmpty());
     }
 
     @Test
@@ -1209,7 +1204,7 @@ class ControllerTest {
 
         assertEquals("Angiv lagerets adresse",
                 exception.getMessage());
-        assertNull(Controller.findLager(1));
+        assertTrue(Controller.getLagre().isEmpty());
     }
 
     @Test
@@ -1219,7 +1214,7 @@ class ControllerTest {
         assertNotNull(resultat);
         assertEquals(1, resultat.getLagerId());
         assertEquals("Sall", resultat.getAdresse());
-        assertSame(resultat, Controller.findLager(1));
+        assertSame(resultat, Controller.getLagre().get(0));
     }
 
 
@@ -1323,20 +1318,20 @@ class ControllerTest {
     @Test
     void placerFad_TC1() {
         Lager lager = basisdataPlacerFad();
-        Fad f1 = Controller.findFad(1);
+        Fad f1 = Controller.getFade().get(0);
 
         Controller.placerFad(f1, lager, 2, 3, 1);
 
 
         assertSame(lager, f1.getLager());
-        assertSame(f1, lager.findLagerplacering(2, 3, 1).getFad());
+        assertSame(lager.findLagerplacering(2, 3, 1), f1.getLagerplacering());
         assertFalse(lager.findLagerplacering(2, 3, 1).erLedig());
     }
 
     @Test
     void placerFad_TC2() {
         Lager lager = basisdataPlacerFad();
-        Fad f1 = Controller.findFad(1);
+        Fad f1 = Controller.getFade().get(0);
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
@@ -1351,7 +1346,7 @@ class ControllerTest {
     @Test
     void placerFad_TC3() {
         Lager lager = basisdataPlacerFad();
-        Fad f1 = Controller.findFad(1);
+        Fad f1 = Controller.getFade().get(0);
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
@@ -1380,7 +1375,7 @@ class ControllerTest {
     @Test
     void placerFad_TC5() {
         Lager lager = basisdataPlacerFad();
-        Fad f1 = Controller.findFad(1);
+        Fad f1 = Controller.getFade().get(0);
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
@@ -1395,7 +1390,7 @@ class ControllerTest {
     @Test
     void placerFad_TC6() {
         Lager lager = basisdataPlacerFad();
-        Fad f1 = Controller.findFad(1);
+        Fad f1 = Controller.getFade().get(0);
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
@@ -1410,8 +1405,8 @@ class ControllerTest {
     @Test
     void placerFad_TC7() {
         Lager lager = basisdataPlacerFad();
-        Fad f1 = Controller.findFad(1);
-        Fad f2 = Controller.findFad(2);
+        Fad f1 = Controller.getFade().get(0);
+        Fad f2 = Controller.getFade().get(1);
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
@@ -1420,20 +1415,20 @@ class ControllerTest {
 
         assertEquals("Pladsen er allerede optaget",
                 exception.getMessage());
-        assertSame(f2, lager.findLagerplacering(2, 3, 2).getFad());
+        assertSame(lager.findLagerplacering(2, 3, 2), f2.getLagerplacering());
         assertNull(f1.getLagerplacering());
     }
 
     @Test
     void placerFad_TC8() {
         Lager lager = basisdataPlacerFad();
-        Fad f2 = Controller.findFad(2);
+        Fad f2 = Controller.getFade().get(1);
 
         Controller.placerFad(f2, lager, 2, 3, 1);
 
         assertTrue(lager.findLagerplacering(2, 3, 2).erLedig());
         assertFalse(lager.findLagerplacering(2, 3, 1).erLedig());
-        assertSame(f2, lager.findLagerplacering(2, 3, 1).getFad());
+        assertSame(lager.findLagerplacering(2, 3, 1), f2.getLagerplacering());
         assertSame(lager.findLagerplacering(2, 3, 1),
                 f2.getLagerplacering());
     }
@@ -1441,7 +1436,7 @@ class ControllerTest {
     @Test
     void placerFad_TC9() {
         Lager lager = basisdataPlacerFad();
-        Fad f1 = Controller.findFad(1);
+        Fad f1 = Controller.getFade().get(0);
 
         Controller.placerFad(f1, lager, 2, 3, 1);
 
@@ -1455,7 +1450,6 @@ class ControllerTest {
         assertEquals("Pladsen er allerede optaget",
                 exception.getMessage());
         assertSame(gammelPlacering, f1.getLagerplacering());
-        assertSame(f1, gammelPlacering.getFad());
         assertFalse(gammelPlacering.erLedig());
     }
 
@@ -1506,7 +1500,7 @@ class ControllerTest {
 
     @Test
     void findOptagnePladser_TC2() {
-        Fad f3 = Controller.findFad(1);
+        Fad f3 = Controller.getFade().get(0);
 
         ArrayList<Lagerplacering> resultat =
                 Controller.findOptagnePladser();
@@ -1520,7 +1514,7 @@ class ControllerTest {
         Lager lager = Controller.opretLager("Sall");
         Controller.opretReol(lager, 1, 1, 2);
 
-        Fad f1 = Controller.findFad(1);
+        Fad f1 = Controller.getFade().get(0);
         Fad f2 = Controller.opretFad(200, "L", "Vin");
         Fad f3 = Controller.opretFad(200, "L", "Vin");
 
@@ -1544,7 +1538,7 @@ class ControllerTest {
         Lager lager = Controller.opretLager("Sall");
         Controller.opretReol(lager, 1, 1, 2);
 
-        Fad f1 = Controller.findFad(1);
+        Fad f1 = Controller.getFade().get(0);
         Controller.opretFad(200, "L", "Vin");
         Controller.opretFad(200, "L", "Vin");
 
@@ -1681,7 +1675,7 @@ class ControllerTest {
 
     @Test
     void findFadeKlarTilTapning_TC2() {
-        Fad f1 = Controller.findFad(1);
+        Fad f1 = Controller.getFade().get(0);
 
         ArrayList<Fad> resultat =
                 Controller.findFadeKlarTilTapning();
@@ -1694,7 +1688,7 @@ class ControllerTest {
     void findFadeKlarTilTapning_TC3() {
         LocalDate dato = LocalDate.now();
         Destillering d = lavDestillering();
-        Fad f2 = Controller.findFad(1);
+        Fad f2 = Controller.getFade().get(0);
 
         påfyldFadMedDato(f2, d, dato.minusYears(3).plusDays(1));
 
@@ -1709,7 +1703,7 @@ class ControllerTest {
     void findFadeKlarTilTapning_TC4() {
         LocalDate dato = LocalDate.now();
         Destillering d = lavDestillering();
-        Fad f3 = Controller.findFad(1);
+        Fad f3 = Controller.getFade().get(0);
 
         påfyldFadMedDato(f3, d, dato.minusYears(3));
 
@@ -1724,7 +1718,7 @@ class ControllerTest {
     void findFadeKlarTilTapning_TC5() {
         LocalDate dato = LocalDate.now();
         Destillering d = lavDestillering();
-        Fad f4 = Controller.findFad(1);
+        Fad f4 = Controller.getFade().get(0);
 
         påfyldFadMedDato(f4, d, dato.minusYears(3).minusDays(1));
 
@@ -1739,7 +1733,7 @@ class ControllerTest {
     void findFadeKlarTilTapning_TC6() {
         LocalDate dato = LocalDate.now();
         Destillering d = lavDestillering();
-        Fad f5 = Controller.findFad(1);
+        Fad f5 = Controller.getFade().get(0);
 
         påfyldFadMedDato(f5, d, dato.minusYears(4));
         påfyldFadMedDato(f5, d, dato.minusYears(1));
@@ -1756,7 +1750,7 @@ class ControllerTest {
         LocalDate dato = LocalDate.now();
         Destillering d = lavDestillering();
 
-        Fad f1 = Controller.findFad(1);
+        Fad f1 = Controller.getFade().get(0);
         Fad f2 = Controller.opretFad(200, "L", "Vin");
         Fad f3 = Controller.opretFad(200, "L", "Vin");
         Fad f4 = Controller.opretFad(200, "L", "Vin");
@@ -1779,7 +1773,6 @@ class ControllerTest {
     }
 
 
-
     //opretBlanding()
 
     @Test
@@ -1788,14 +1781,14 @@ class ControllerTest {
                 BLANDINGSDATO, "A", 46, 20, "Dal", "Lækker");
 
         assertNotNull(resultat);
-        assertEquals(1, resultat.getBlandingId());
+        assertEquals(1, resultat.getId());
         assertEquals(BLANDINGSDATO, resultat.getDato());
         assertEquals("A", resultat.getNavn());
         assertEquals(46, resultat.getAlkoholprocent());
         assertEquals(20, resultat.getVandLiter());
         assertEquals("Dal", resultat.getVandKilde());
         assertEquals("Lækker", resultat.getBeskrivelse());
-        assertSame(resultat, Controller.findBlanding(1));
+        assertSame(resultat, Controller.getBlandinger().get(0));
     }
 
     @Test
@@ -1806,11 +1799,11 @@ class ControllerTest {
         Blanding b2 = Controller.opretBlanding(
                 BLANDINGSDATO, "A", 52.2, 0, null, "");
 
-        assertEquals(1, b1.getBlandingId());
-        assertEquals(2, b2.getBlandingId());
+        assertEquals(1, b1.getId());
+        assertEquals(2, b2.getId());
         assertNotSame(b1, b2);
-        assertSame(b1, Controller.findBlanding(1));
-        assertSame(b2, Controller.findBlanding(2));
+        assertSame(b1, Controller.getBlandinger().get(0));
+        assertSame(b2, Controller.getBlandinger().get(1));
     }
 
     @Test
@@ -1821,7 +1814,7 @@ class ControllerTest {
         assertNotNull(resultat);
         assertEquals(0, resultat.getVandLiter());
         assertNull(resultat.getVandKilde());
-        assertSame(resultat, Controller.findBlanding(1));
+        assertSame(resultat, Controller.getBlandinger().get(0));
     }
 
     @Test
@@ -1831,7 +1824,7 @@ class ControllerTest {
 
         assertNotNull(resultat);
         assertEquals(40, resultat.getAlkoholprocent());
-        assertSame(resultat, Controller.findBlanding(1));
+        assertSame(resultat, Controller.getBlandinger().get(0));
     }
 
     @Test
@@ -1844,7 +1837,7 @@ class ControllerTest {
 
         assertEquals("Vælg en dato for blandingen",
                 exception.getMessage());
-        assertNull(Controller.findBlanding(1));
+        assertTrue(Controller.getBlandinger().isEmpty());
     }
 
     @Test
@@ -1857,7 +1850,7 @@ class ControllerTest {
 
         assertEquals("Blandingen skal have et navn",
                 exception.getMessage());
-        assertNull(Controller.findBlanding(1));
+        assertTrue(Controller.getBlandinger().isEmpty());
     }
 
     @Test
@@ -1870,7 +1863,7 @@ class ControllerTest {
 
         assertEquals("Whisky skal have en alkoholprocent mellem 40 og 100",
                 exception.getMessage());
-        assertNull(Controller.findBlanding(1));
+        assertTrue(Controller.getBlandinger().isEmpty());
     }
 
     @Test
@@ -1883,7 +1876,7 @@ class ControllerTest {
 
         assertEquals("Mængden af vand kan ikke være negativ",
                 exception.getMessage());
-        assertNull(Controller.findBlanding(1));
+        assertTrue(Controller.getBlandinger().isEmpty());
     }
 
     @Test
@@ -1896,7 +1889,7 @@ class ControllerTest {
 
         assertEquals("Angiv hvor vandet kommer fra",
                 exception.getMessage());
-        assertNull(Controller.findBlanding(1));
+        assertTrue(Controller.getBlandinger().isEmpty());
     }
 
     @Test
@@ -1906,7 +1899,7 @@ class ControllerTest {
 
         assertNotNull(resultat);
         assertEquals(100, resultat.getAlkoholprocent());
-        assertSame(resultat, Controller.findBlanding(1));
+        assertSame(resultat, Controller.getBlandinger().get(0));
     }
 
     @Test
@@ -1919,7 +1912,7 @@ class ControllerTest {
 
         assertEquals("Whisky skal have en alkoholprocent mellem 40 og 100",
                 exception.getMessage());
-        assertNull(Controller.findBlanding(1));
+        assertTrue(Controller.getBlandinger().isEmpty());
     }
 
 
@@ -2003,7 +1996,7 @@ class ControllerTest {
 
     @Test
     void tilføjFadTilBlanding_TC7() {
-        Fad fad = Controller.findFad(1);
+        Fad fad = Controller.getFade().get(0);
         Blanding blanding = Controller.opretBlanding(BLANDINGSDATO, "A", 50, 52.2, "Dal", "Super lækkert");
 
         IllegalArgumentException exception = assertThrows(
@@ -2376,147 +2369,6 @@ class ControllerTest {
     }
 
 
-    //findMark()
-    @Test
-    void findMark_TC1(){
-        Mark resultat = Controller.findMark(1);
-
-        assertNotNull(resultat);
-        assertEquals(1, resultat.getMarkId());
-        assertEquals("Stadsgård", resultat.getNavn());
-        assertSame(mark, resultat);
-    }
-    @Test
-    void findMark_TC2() {
-        Mark resultat = Controller.findMark(99);
-
-        assertNull(resultat);
-    }
-
-    @Test
-    void findMark_TC3() {
-        Mark resultat = Controller.findMark(-1);
-
-        assertNull(resultat);
-    }
-
-    //findFad()
-    @Test
-    void findFad_TC1(){
-        Fad resultat = Controller.findFad(1);
-
-        assertNotNull(resultat);
-        assertEquals(1, resultat.getFadId());
-        assertEquals(200, resultat.getStørrelse());
-        assertEquals("L", resultat.getLeverandør());
-        assertEquals("Vin", resultat.getTidligereIndhold());
-    }
-
-    @Test
-    void findFad_TC2(){
-        Fad resultat = Controller.findFad(99);
-
-        assertNull(resultat);
-    }
-
-    @Test
-    void findFad_TC3(){
-        Fad resultat = Controller.findFad(-1);
-
-        assertNull(resultat);
-    }
-
-    // findMaltBatch
-    @Test
-    void findMaltBatch_TC1(){
-        MaltBatch resultat = Controller.findMaltBatch(1);
-
-        assertNotNull(resultat);
-        assertEquals(1, resultat.getBatchId());
-        assertEquals("Evergreen", resultat.getKornsort());
-        assertEquals(LocalDate.of(2020,8,15), resultat.getHøstDato());
-        assertSame(mark,resultat.getMark());
-        assertSame(maltBatch, resultat);
-
-    }
-
-    @Test
-    void findMaltBatch_TC2(){
-        MaltBatch resultat = Controller.findMaltBatch(99);
-
-        assertNull(resultat);
-    }
-
-
-    @Test
-    void findMaltBatch_TC3(){
-        MaltBatch resultat = Controller.findMaltBatch(-1);
-
-        assertNull(resultat);
-
-    }
-
-    //findMedarbejder
-    @Test
-    void findMedarbejder_Tc1(){
-        Medarbejder resultat = Controller.findMedarbejder(1);
-
-        assertNotNull(resultat);
-        assertEquals(1, resultat.getMedarbejderId());
-        assertEquals("Snævar", resultat.getNavn());
-    }
-
-    @Test
-    void findMedarbejder_Tc2(){
-        Medarbejder resultat = Controller.findMedarbejder(99);
-
-        assertNull(resultat);
-
-    }
-
-    @Test
-    void findMedarbejder_Tc3(){
-        Medarbejder resultat = Controller.findMedarbejder(-1);
-
-        assertNull(resultat);
-
-    }
-
-    //findDestillering
-    @Test
-    void findDestillering_TC1(){
-        Destillering d = lavDestillering();
-        Destillering resultat = Controller.findDestillering(1);
-
-        assertNotNull(resultat);
-        assertEquals(1, resultat.getNewMakeNr());
-        assertEquals(LocalDate.of(2021, 2, 20), resultat.getStartDato());
-        assertEquals(LocalDate.of(2021, 2, 22), resultat.getSlutDato());
-        assertEquals(400, resultat.getMængdeLiter());
-        assertEquals(68.5, resultat.getAlkoholprocent());
-        assertNull(resultat.getRygemateriale());
-        assertEquals("", resultat.getKommentar());
-        assertSame(maltBatch, resultat.getMaltBatch());
-        assertSame(medarbejder, resultat.getMedarbejder());
-        assertSame(d, resultat);
-    }
-
-    @Test
-    void findDestillering_TC2(){
-        lavDestillering();
-        Destillering resultat = Controller.findDestillering(99);
-
-        assertNull(resultat);
-    }
-
-    @Test
-    void findDestillering_TC3(){
-        lavDestillering();
-        Destillering resultat = Controller.findDestillering(-1);
-
-        assertNull(resultat);
-    }
-
     //findWhisky
     @Test
     void findWhisky_TC1(){
@@ -2548,109 +2400,6 @@ class ControllerTest {
         assertNull(resultat);
     }
 
-    //findPåfyldning
-    @Test
-    void findPåfyldning_TC1(){
-        Påfyldning påfyldning = lavPåfyldning();
-        Påfyldning resultat = Controller.findPåfyldning(1);
-
-        assertNotNull(resultat);
-        assertEquals(1, resultat.getPåfyldningId());
-        assertEquals(LocalDate.of(2021,2,28), resultat.getDato());
-        assertEquals(100, resultat.getLiter());
-        assertEquals(63, resultat.getAlkoholprocent());
-        assertSame(påfyldning.getDestillering(), resultat.getDestillering());
-        assertSame(påfyldning, resultat);
-    }
-
-    @Test
-    void findPåfyldning_TC2(){
-        lavPåfyldning();
-
-        Påfyldning resultat = Controller.findPåfyldning(99);
-
-        assertNull(resultat);
-    }
-
-    @Test
-    void findPåfyldning_TC3(){
-        Storage.ryd();
-
-        Påfyldning resultat = Controller.findPåfyldning(-1);
-
-        assertNull(resultat);
-    }
-
-
-    //  findLager()
-    @Test
-    void findLager_TC1(){
-        Lager lager = Controller.opretLager("Sall");
-
-        Lager resultat = Controller.findLager(1);
-
-        assertNotNull(resultat);
-        assertEquals(1,resultat.getLagerId());
-        assertEquals("Sall", resultat.getAdresse());
-        assertSame(lager, resultat);
-    }
-
-    @Test
-    void findLager_TC2(){
-        Controller.opretLager("Sall");
-
-        Lager resultat = Controller.findLager(99);
-
-        assertNull(resultat);
-    }
-
-    @Test
-    void findLager_TC3(){
-        Storage.ryd();
-
-        Lager resultat = Controller.findLager(-1);
-
-        assertNull(resultat);
-    }
-
-
-    //findBlanding()
-    @Test
-    void findBlanding_TC1() {
-        Blanding blanding = lavBlanding();
-
-        Blanding resultat = Controller.findBlanding(1);
-
-        assertNotNull(resultat);
-        assertEquals(1, resultat.getBlandingId());
-        assertEquals(BLANDINGSDATO, resultat.getDato());
-        assertEquals("A", resultat.getNavn());
-        assertEquals(52.2, resultat.getAlkoholprocent());
-        assertEquals(0, resultat.getVandLiter());
-        assertNull(resultat.getVandKilde());
-        assertEquals("", resultat.getBeskrivelse());
-        assertSame(blanding, resultat);
-    }
-
-    @Test
-    void findBlanding_TC2() {
-        lavBlanding();
-
-        Blanding resultat = Controller.findBlanding(99);
-
-        assertNull(resultat);
-    }
-
-    @Test
-    void findBlanding_TC3() {
-        lavBlanding();
-
-        Blanding resultat = Controller.findBlanding(-1);
-
-        assertNull(resultat);
-    }
-
-
 
     //findWhiskyerIBlanding()
 
@@ -2658,7 +2407,7 @@ class ControllerTest {
     void findWhiskyerIBlanding_TC1() {
         basisdataFindWhiskyerIBlanding();
 
-        Blanding b1 = Controller.findBlanding(1);
+        Blanding b1 = Controller.getBlandinger().get(0);
 
         ArrayList<Whisky> resultat =
                 Controller.findWhiskyerIBlanding(b1);
@@ -2673,7 +2422,7 @@ class ControllerTest {
     void findWhiskyerIBlanding_TC2() {
         basisdataFindWhiskyerIBlanding();
 
-        Blanding b2 = Controller.findBlanding(2);
+        Blanding b2 = Controller.getBlandinger().get(1);
 
         ArrayList<Whisky> resultat =
                 Controller.findWhiskyerIBlanding(b2);
@@ -2686,7 +2435,7 @@ class ControllerTest {
     void findWhiskyerIBlanding_TC3() {
         basisdataFindWhiskyerIBlanding();
 
-        Blanding b3 = Controller.findBlanding(3);
+        Blanding b3 = Controller.getBlandinger().get(2);
 
         ArrayList<Whisky> resultat =
                 Controller.findWhiskyerIBlanding(b3);
@@ -2698,7 +2447,7 @@ class ControllerTest {
     void findWhiskyerIBlanding_TC4() {
         basisdataFindWhiskyerIBlanding();
 
-        Blanding b1 = Controller.findBlanding(1);
+        Blanding b1 = Controller.getBlandinger().get(0);
 
         Storage.ryd();
 
@@ -2787,7 +2536,6 @@ class ControllerTest {
 
         assertEquals(6, resultat);
     }
-
 
 
     //næsteBatchId()
@@ -2934,7 +2682,6 @@ class ControllerTest {
 
         assertEquals(6, resultat);
     }
-
 
 
     //næsteBlandingId()
@@ -3324,7 +3071,7 @@ class ControllerTest {
 
     @Test
     void beregnLiterTilbageFad_TC6() {
-        Fad fad = Controller.findFad(1);
+        Fad fad = Controller.getFade().get(0);
 
         double resultat = Controller.beregnLiterTilbageFad(fad);
 
@@ -3340,7 +3087,6 @@ class ControllerTest {
         assertEquals("Der skal vælges et fad",
                 exception.getMessage());
     }
-
 
 
     //beregnLiterTilbageBlanding()

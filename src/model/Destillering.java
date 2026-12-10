@@ -5,7 +5,7 @@ import org.jetbrains.annotations.Nullable;
 import java.io.Serializable;
 import java.time.LocalDate;
 
-public class Destillering implements Serializable {
+public class Destillering implements Serializable, HarId {
     private final int newMakeNr;
     private final LocalDate startDato;
     private final LocalDate slutDato;
@@ -35,8 +35,10 @@ public class Destillering implements Serializable {
         return newMakeNr;
     }
 
-    public LocalDate getStartDato() {
-        return startDato;
+    //newMakeNr er id'et
+    @Override
+    public int getId() {
+        return newMakeNr;
     }
 
     public LocalDate getSlutDato() {

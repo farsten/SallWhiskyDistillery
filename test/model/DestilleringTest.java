@@ -29,7 +29,6 @@ class DestilleringTest {
                 300, 50, "Egetræ", "Smuk duft", maltBatch, medarbejder);
 
         assertEquals(10, d1.getNewMakeNr());
-        assertEquals(LocalDate.of(2019, 10, 10), d1.getStartDato());
         assertEquals(LocalDate.of(2020, 10, 10), d1.getSlutDato());
         assertEquals(300, d1.getMængdeLiter());
         assertEquals(50, d1.getAlkoholprocent());

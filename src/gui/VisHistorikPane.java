@@ -1,11 +1,9 @@
 package gui;
 
 import controller.Controller;
-import javafx.geometry.Insets;
 import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
 
-public class VisHistorikPane extends GridPane {
+public class VisHistorikPane extends FormularLeaf {
 
     TextField txfWhiskyID;
     TextArea txaHistorik;
@@ -15,17 +13,11 @@ public class VisHistorikPane extends GridPane {
     }
 
     private void initContent() {
-        setPadding(new Insets(20));
-        setHgap(10);
-        setVgap(10);
-
         //overskrift
-        Label lblHistorik = new Label("Vis whiskyhistorik");
+        Label lblHistorik = opretOverskrift("Vis whiskyhistorik");
         add(lblHistorik, 0, 0);
-        // Overskriftens farve, tykkelse og størrelse
-        lblHistorik.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
-        //Labels for Vælg whiskuprodukt, indtast produkt-id, historik
+        //Labels for whisky-id og historik
         Label lblVælgWhisky = new Label("Angiv whisky-ID");
         add(lblVælgWhisky, 0, 2);
 
@@ -48,40 +40,24 @@ public class VisHistorikPane extends GridPane {
 
     }
 
+    @Override
+    public void opdater() {
+    }
+
     public void visHistorikAction() {
-        String idTekst = txfWhiskyID.getText().trim();
-        int id;
-
-        if (idTekst.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-
-            alert.setTitle("Manglende information");
-            alert.setHeaderText("Husk at udfylde feltet");
-            alert.setContentText("Udfyld whisky-ID");
-
-            alert.showAndWait();
+        if (erTom(txfWhiskyID)) {
+            GuiAlert.visInfo("Husk at udfylde feltet", "Udfyld whisky-ID");
             return;
         }
-        try {
-            id = Integer.parseInt(idTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-
-            alert.setHeaderText("'mark-ID' skal være tal");
-
-            alert.showAndWait();
+        Integer id = læsHeltal(txfWhiskyID, "Whisky-ID");
+        if (id == null) {
             return;
         }
         try {
             String historik = Controller.visWhiskyHistorik(id);
             txaHistorik.setText(historik);
         } catch (IllegalArgumentException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-
-            alert.setHeaderText("Historikken kunne ikke vises");
-            alert.setContentText(e.getMessage());
-
-            alert.showAndWait();
+            GuiAlert.visFejl("Historikken kunne ikke vises", e.getMessage());
         }
     }
 }

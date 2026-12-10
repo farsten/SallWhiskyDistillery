@@ -10,7 +10,7 @@ import java.util.Map;
 
 //En sammenhældning af indhold fra ét eller flere fade, evt. fortyndet med vand.
 //indeholder det, der er fælles for alle de flasker (whisky), der tappes fra den.
-public class Blanding implements Serializable {
+public class Blanding implements Serializable, HarId {
     private final int blandingId;
     private final LocalDate dato;
     private final String navn;
@@ -37,7 +37,8 @@ public class Blanding implements Serializable {
         this.fade = new LinkedHashMap<>();
     }
 
-    public int getBlandingId() {
+    @Override
+    public int getId() {
         return blandingId;
     }
 
@@ -52,7 +53,6 @@ public class Blanding implements Serializable {
     public double getAlkoholprocent() {
         return alkoholprocent;
     }
-
 
     public @Nullable Double getVandLiter() {
         return vandLiter;

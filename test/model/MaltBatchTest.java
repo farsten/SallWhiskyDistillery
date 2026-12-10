@@ -22,9 +22,8 @@ class MaltBatchTest {
     void opretMaltBatchConstructor_TC1() {
         MaltBatch m1 = new MaltBatch(78,"Byg", HØSTDATO, mark);
 
-        assertEquals(78, m1.getBatchId());
+        assertEquals(78, m1.getId());
         assertEquals("Byg", String.valueOf(m1.getKornsort()));
-        assertEquals(HØSTDATO, m1.getHøstDato());
         assertEquals(mark, m1.getMark());
     }
 

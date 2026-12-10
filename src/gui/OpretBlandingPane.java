@@ -2,9 +2,7 @@ package gui;
 
 import controller.Controller;
 
-import javafx.geometry.Insets;
 import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
 import javafx.util.StringConverter;
 import model.Blanding;
 import model.Fad;
@@ -15,8 +13,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-public class OpretBlandingPane extends GridPane {
-    //blandingID, navn, dato, alkoholprocent, vandKilde, vandLiter og beskrivelse
+public class OpretBlandingPane extends FormularLeaf {
+    //navn, dato, alkoholprocent, vandKilde, vandLiter og beskrivelse
     TextField txfNavn;
     DatePicker dpDato;
     TextField txfAlkoProcent;
@@ -29,7 +27,8 @@ public class OpretBlandingPane extends GridPane {
     Label lblSamletLiter;
     ComboBox<String> cbFadType;
     private Button btnOpretBlanding;
-    private Map<Fad, Integer> valgteFade = new LinkedHashMap<>();
+    // fad -> antal liter fra fadet
+    private Map<Fad, Double> valgteFade = new LinkedHashMap<>();
 
 
     public OpretBlandingPane() {
@@ -37,16 +36,11 @@ public class OpretBlandingPane extends GridPane {
     }
 
     private void initContent() {
-        setPadding(new Insets(20));
-        setHgap(10);
-        setVgap(10);
-
         //Overskrift
-        Label lblOverskrift = new Label("Opret blanding");
+        Label lblOverskrift = opretOverskrift("Opret blanding");
         add(lblOverskrift, 0, 0);
-        lblOverskrift.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
-        //Labels for blandingID, navn, dato, alkoholprocent, vandKilde, vandLiter og beskrivelse
+        //Labels for navn, dato, alkoholprocent, vandKilde, vandLiter og beskrivelse
         Label lblNavn = new Label("Navn   (*)");
         Label lblDato = new Label("Dato for blanding   (*)");
         Label lblAlkoProcent = new Label("Alkoholprocent   (*)");
@@ -58,7 +52,7 @@ public class OpretBlandingPane extends GridPane {
         Label lblValgteFade = new Label("Tilføjede fade");
         lblValgteFade.setStyle("-fx-font-weight: bold;");
         lblSamletLiter = new Label("Samlet: 0 liter");
-        Label lblBlandFade = new Label("Vælg fadindhold til blanding");
+        Label lblBlandFade = opretOverskrift("Vælg fadindhold til blanding");
 
         add(lblNavn, 0, 1);
         add(lblDato, 0, 3);
@@ -71,10 +65,9 @@ public class OpretBlandingPane extends GridPane {
         add(lblValgteFade, 6, 5);
         add(lblSamletLiter, 6, 11);
         add(lblBlandFade, 6, 0, 4, 1);
-        lblBlandFade.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
 
-        // TextFields, DatePicker og TextArea for blandingID, navn, dato, alkoholprocent, vandkilde, vandliter og beskrivelse
+        // TextFields, DatePicker og TextArea for navn, dato, alkoholprocent, vandkilde, vandliter og beskrivelse
         txfNavn = new TextField();
         dpDato = new DatePicker();
         txfAlkoProcent = new TextField();
@@ -154,15 +147,20 @@ public class OpretBlandingPane extends GridPane {
         btnOpretBlanding.setOnAction(event -> opretAction());
 
 
+        opdater();
+    }
+
+    @Override
+    public void opdater() {
         updateFadComboBox();
     }
 
     public void updateOpretKnap() {
-        btnOpretBlanding.setDisable(txfNavn.getText().isBlank() || dpDato.getValue() == null || txfAlkoProcent.getText().isBlank()
-                || valgteFade.isEmpty() || (!txfVandKilde.getText().isBlank() && txfVandLiter.getText().isBlank()));
+        btnOpretBlanding.setDisable(erTom(txfNavn) || erTom(dpDato) || erTom(txfAlkoProcent)
+                || valgteFade.isEmpty() || (!erTom(txfVandKilde) && erTom(txfVandLiter)));
     }
 
-    public void updateFadComboBox() {
+    private void updateFadComboBox() {
         cbFad1.getItems().clear();
         for (Fad fad : Controller.getFade()) {
             if (Controller.beregnLiterTilbageFad(fad) > 0) {
@@ -176,7 +174,7 @@ public class OpretBlandingPane extends GridPane {
         lvwTilføjedeFade.getItems().clear();
 
         for (Fad fad : valgteFade.keySet()) {
-            int antalLiter = valgteFade.get(fad);
+            double antalLiter = valgteFade.get(fad);
 
             lvwTilføjedeFade.getItems().add("Fad-ID: " + fad.getFadId() + "  -  " + antalLiter + " liter");
         }
@@ -184,9 +182,9 @@ public class OpretBlandingPane extends GridPane {
     }
 
     private void updateSamletLiter() {
-        int samletLiter = 0;
+        double samletLiter = 0;
 
-        for (int antalLiter : valgteFade.values()) {
+        for (double antalLiter : valgteFade.values()) {
             samletLiter += antalLiter;
         }
 
@@ -211,24 +209,13 @@ public class OpretBlandingPane extends GridPane {
     }
 
     public void tilføjAction() {
-        Fad fad = cbFad1.getValue();
-        String antalLiterTekst = txfAntalLiter.getText().trim();
-        int antalLiter;
-
-        if (fad == null || antalLiterTekst.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setHeaderText("Husk at udfylde alle felter");
-            alert.setContentText("Udfyld felterne med (*))");
-            alert.showAndWait();
+        if (erTom(cbFad1) || erTom(txfAntalLiter)) {
+            GuiAlert.visUdfyldAlleFelter();
             return;
         }
 
-        try {
-            antalLiter = Integer.parseInt(antalLiterTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("'Antal liter' skal være et tal");
-            alert.showAndWait();
+        Double antalLiter = læsDecimaltal(txfAntalLiter, "Antal liter fra fad");
+        if (antalLiter == null) {
             return;
         }
         if (antalLiter <= 0) {
@@ -237,76 +224,58 @@ public class OpretBlandingPane extends GridPane {
             return;
         }
 
-        if (antalLiter > Controller.beregnLiterTilbageFad(fad)) {
+        //kan ikke tage mere, end der er tilbage
+        Fad fad = cbFad1.getValue();
+        double literTilbage = Controller.beregnLiterTilbageFad(fad);
+        if (antalLiter > literTilbage) {
             GuiAlert.visFejl("Utilstrækkeligt indhold",
-                    "Fadet indeholder kun " + fad.getIndholdLiter() + " liter");
+                    "Fadet har kun " + literTilbage + " liter tilbage");
             return;
         }
         valgteFade.put(fad, antalLiter);
         updateTilføjedeFadeListView();
         updateSamletLiter();
-        cbFad1.setValue(null);
-        txfAntalLiter.clear();
+        ryd(cbFad1);
+        ryd(txfAntalLiter);
     }
 
     public void opretAction() {
-        LocalDate dato = dpDato.getValue();
-        String navn = txfNavn.getText().trim();
-        String alkoProcentTekst = txfAlkoProcent.getText().trim();
-        double alkoProcent;
-        String vandLiterTekst = txfVandLiter.getText().trim();
+        if (erTom(dpDato) || erTom(txfNavn) || erTom(txfAlkoProcent)) {
+            GuiAlert.visUdfyldAlleFelter();
+            return;
+        }
+
+        Double alkoProcent = læsDecimaltal(txfAlkoProcent, "Alkoholprocent");
+        if (alkoProcent == null) {
+            return;
+        }
+
+        //uden vandkilde = intet vand
         double vandLiter = 0;
         String vandkilde = txfVandKilde.getText().trim();
-        String beskrivelse = txaBeskrivelse.getText().trim();
-
-
-        if (dato == null
-                || navn.isEmpty() || alkoProcentTekst.isEmpty()) {
-
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Manglende information");
-            alert.setHeaderText("Husk at udfylde alle obligatoriske felter");
-            alert.setContentText("Udfyld blanding-ID, dato, navn, alkoholprocent og antal liter vand");
-            alert.showAndWait();
-            return;
-        }
-
-        try {
-            alkoProcent = Double.parseDouble(alkoProcentTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("'Alkoholprocenten' skal være et tal");
-            alert.showAndWait();
-            return;
-        }
-
         if (!vandkilde.isBlank()) {
-            try {
-                vandLiter = Double.parseDouble(vandLiterTekst);
-            } catch (NumberFormatException e) {
-                Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setHeaderText("'Antal liter vand' skal være et tal");
-                alert.showAndWait();
+            Double literVand = læsDecimaltal(txfVandLiter, "Antal liter vand");
+            if (literVand == null) {
                 return;
             }
+            vandLiter = literVand;
         }
 
         if (valgteFade.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setHeaderText("Ingen fade tilføjet");
-            alert.setContentText("Du skal tilføje mindst ét fad til blandingen");
-            alert.showAndWait();
+            GuiAlert.visInfo("Ingen fade tilføjet", "Du skal tilføje mindst ét fad til blandingen");
             return;
         }
+
+        LocalDate dato = dpDato.getValue();
+        String navn = txfNavn.getText().trim();
+        String beskrivelse = txaBeskrivelse.getText().trim();
 
         try {
             Blanding blanding = Controller.opretBlanding(dato, navn, alkoProcent,
                     vandLiter, vandkilde, beskrivelse);
 
             for (Fad fad : valgteFade.keySet()) {
-                int antalLiter = valgteFade.get(fad);
-
-                Controller.tilføjFadTilBlanding(blanding, fad, antalLiter);
+                Controller.tilføjFadTilBlanding(blanding, fad, valgteFade.get(fad));
             }
 
         } catch (IllegalArgumentException e) {
@@ -314,12 +283,12 @@ public class OpretBlandingPane extends GridPane {
             return;
         }
 
-        dpDato.setValue(null);
-        txfNavn.clear();
-        txfAlkoProcent.clear();
-        txfVandLiter.clear();
-        txfVandKilde.clear();
-        txaBeskrivelse.clear();
+        ryd(dpDato);
+        ryd(txfNavn);
+        ryd(txfAlkoProcent);
+        ryd(txfVandLiter);
+        ryd(txfVandKilde);
+        ryd(txaBeskrivelse);
 
         valgteFade.clear();
 

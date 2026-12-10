@@ -3,7 +3,7 @@ package model;
 import java.io.Serializable;
 import java.time.LocalDate;
 
-public class MaltBatch implements Serializable {
+public class MaltBatch implements Serializable, HarId {
     private final int batchId;
     private final String kornsort;
     private final LocalDate høstDato;
@@ -17,16 +17,13 @@ public class MaltBatch implements Serializable {
         this.mark = mark;
     }
 
-    public int getBatchId() {
+    @Override
+    public int getId() {
         return batchId;
     }
 
     public String getKornsort() {
         return kornsort;
-    }
-
-    public LocalDate getHøstDato() {
-        return høstDato;
     }
 
     public Mark getMark() {

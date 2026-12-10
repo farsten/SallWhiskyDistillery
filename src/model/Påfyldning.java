@@ -3,7 +3,7 @@ package model;
 import java.io.Serializable;
 import java.time.LocalDate;
 
-public class Påfyldning implements Serializable {
+public class Påfyldning implements Serializable, HarId {
     private final int påfyldningId;
     private final LocalDate dato;
     private final double liter;
@@ -21,7 +21,8 @@ public class Påfyldning implements Serializable {
         this.destillering = destillering;
     }
 
-    public int getPåfyldningId() {
+    @Override
+    public int getId() {
         return påfyldningId;
     }
 
@@ -39,10 +40,6 @@ public class Påfyldning implements Serializable {
 
     public Destillering getDestillering() {
         return destillering;
-    }
-
-    public Fad getFad() {
-        return fad;
     }
 
     @Override

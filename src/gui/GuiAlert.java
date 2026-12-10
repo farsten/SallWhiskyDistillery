@@ -9,4 +9,15 @@ public class GuiAlert {
         alert.setContentText(besked);
         alert.showAndWait();
     }
+
+    public static void visInfo(String overskrift, String besked) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setHeaderText(overskrift);
+        alert.setContentText(besked);
+        alert.showAndWait();
+    }
+
+    public static void visUdfyldAlleFelter() {
+        visInfo("Husk at udfylde alle felter", "Udfyld felterne der har (*)");
+    }
 }

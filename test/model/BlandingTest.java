@@ -34,7 +34,7 @@ class BlandingTest {
         Blanding blanding = new Blanding(1, tid,
                 "Muld", 42, 10.0, "Baghave", "Lækker whisky");
 
-        assertEquals(1, blanding.getBlandingId());
+        assertEquals(1, blanding.getId());
         assertEquals("Muld", blanding.getNavn());
         assertEquals(42, blanding.getAlkoholprocent());
         assertEquals("Baghave", blanding.getVandKilde());

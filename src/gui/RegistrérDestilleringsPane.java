@@ -1,16 +1,14 @@
 package gui;
 
 import controller.Controller;
-import javafx.geometry.Insets;
 import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
 import model.Destillering;
 import model.MaltBatch;
 import model.Medarbejder;
 
 import java.time.LocalDate;
 
-public class RegistrérDestilleringsPane extends GridPane {
+public class RegistrérDestilleringsPane extends FormularLeaf {
     ComboBox<MaltBatch> cbBatch;
     ComboBox<Medarbejder> cbAnsvarlig;
     DatePicker dpStartDato;
@@ -26,16 +24,11 @@ public class RegistrérDestilleringsPane extends GridPane {
     }
 
     private void initContent() {
-        setPadding(new Insets(20));
-        setHgap(10);
-        setVgap(10);
-
         //overskrift
-        Label lblRegistrérDestillering = new Label("Registrér destillering");
+        Label lblRegistrérDestillering = opretOverskrift("Registrér destillering");
         add(lblRegistrérDestillering, 0, 0);
-        lblRegistrérDestillering.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
-        //Labels for newMakeNummer, maltbatch, destilleringsansvarlig, startdato, slutdato, alkoholprocent og mængde samt røgelse og kommentar
+        //Labels for maltbatch, destilleringsansvarlig, startdato, slutdato, alkoholprocent og mængde samt røgelse og kommentar
         Label lblMaltBatch = new Label("Vælg maltbatch   (*)");
         add(lblMaltBatch, 0, 1);
 
@@ -61,7 +54,7 @@ public class RegistrérDestilleringsPane extends GridPane {
         add(lblKommentar, 2, 7);
 
         /*Tekstfelter, ComboBoxes, DatePickers for
-          newMakeNummer, maltbatch, destilleringsansvarlig, startdato, slutdato, alkoholprocent og mængde samt røgelse og kommentar*/
+          maltbatch, destilleringsansvarlig, startdato, slutdato, alkoholprocent og mængde samt røgelse og kommentar*/
         cbBatch = new ComboBox<>();
         add(cbBatch, 0, 2);
         cbBatch.setPrefWidth(200);
@@ -95,72 +88,57 @@ public class RegistrérDestilleringsPane extends GridPane {
         btnRegistrérDestillering.setOnAction(event -> registrérDestilleringAction());
 
         //Label og ListView over destilleringer
-        Label lblRegistreredeDestilleringer = new Label("Registrerede destilleringer");
+        Label lblRegistreredeDestilleringer = opretOverskrift("Registrerede destilleringer");
         add(lblRegistreredeDestilleringer, 6, 0);
-        lblRegistreredeDestilleringer.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         lvwDestilleringer = new ListView<>();
         add(lvwDestilleringer, 6, 1, 2, 8);
         lvwDestilleringer.setPrefHeight(200);
+        opdater();
+    }
+
+    @Override
+    public void opdater() {
         updateRegistreredeDestilleringer();
         updateMaltBatchComboBox();
         updateDestilleringsAnsvarlig();
-        //__________________________________________________________________________
-
     }
 
     private void updateRegistreredeDestilleringer() {
         lvwDestilleringer.getItems().setAll(Controller.getDestilleringer());
     }
 
-    public void updateMaltBatchComboBox() {
+    private void updateMaltBatchComboBox() {
         cbBatch.getItems().setAll(Controller.getMaltBatch());
     }
 
-    public void updateDestilleringsAnsvarlig() {
+    private void updateDestilleringsAnsvarlig() {
         cbAnsvarlig.getItems().setAll(Controller.getMedarbejdere());
     }
 
     public void registrérDestilleringAction() {
+        if (erTom(cbBatch) || erTom(cbAnsvarlig) || erTom(dpStartDato)
+                || erTom(dpSlutDato) || erTom(txfAlkoProcent) || erTom(txfMængde)) {
+            GuiAlert.visUdfyldAlleFelter();
+            return;
+        }
+
+        Double alkoholprocent = læsDecimaltal(txfAlkoProcent, "Alkoholprocent");
+        if (alkoholprocent == null) {
+            return;
+        }
+        Double mængde = læsDecimaltal(txfMængde, "Mængde");
+        if (mængde == null) {
+            return;
+        }
+
         MaltBatch batch = cbBatch.getValue();
         Medarbejder ansvarlig = cbAnsvarlig.getValue();
         LocalDate startDato = dpStartDato.getValue();
         LocalDate slutDato = dpSlutDato.getValue();
-        String alkoholProcentTekst = txfAlkoProcent.getText().trim();
-        String mængdeTekst = txfMængde.getText().trim();
         String rygemateriale = txfRøgelse.getText().trim();
         String kommentar = txaKommentar.getText().trim();
-        int alkoholprocent;
-        int mængde;
 
-        if (batch == null || ansvarlig == null || startDato == null
-                || slutDato == null || alkoholProcentTekst.isEmpty() || mængdeTekst.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Manglende information");
-            alert.setHeaderText("Husk at udfylde alle felter");
-            alert.setContentText("Husk at udfylde alle felter der har (*)");
-            alert.showAndWait();
-            return;
-
-        }
-        try {
-            alkoholprocent = Integer.parseInt(alkoholProcentTekst);
-
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("'Alkoholprocenten' skal være tal");
-            alert.showAndWait();
-            return;
-
-        }
-        try {
-            mængde = Integer.parseInt(mængdeTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("'Mængde' skal være tal");
-            alert.showAndWait();
-            return;
-        }
         try {
             Controller.registrerDestillering(startDato, slutDato, mængde, alkoholprocent, rygemateriale, kommentar, batch, ansvarlig);
         } catch (IllegalArgumentException e) {
@@ -169,17 +147,15 @@ public class RegistrérDestilleringsPane extends GridPane {
         }
         updateRegistreredeDestilleringer();
 
-        dpStartDato.setValue(null);
-        dpSlutDato.setValue(null);
-        txfMængde.clear();
-        txfAlkoProcent.clear();
-        txfRøgelse.clear();
-        txaKommentar.clear();
-        cbBatch.setValue(null);
-        cbAnsvarlig.setValue(null);
-
+        ryd(dpStartDato);
+        ryd(dpSlutDato);
+        ryd(txfMængde);
+        ryd(txfAlkoProcent);
+        ryd(txfRøgelse);
+        ryd(txaKommentar);
+        ryd(cbBatch);
+        ryd(cbAnsvarlig);
     }
 
 
 }
-

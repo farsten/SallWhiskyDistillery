@@ -2,9 +2,10 @@ package model;
 
 import org.jetbrains.annotations.Nullable;
 
-import java.io.Serializable;
+import java.util.ArrayList;
 
-public class Lagerplacering implements Serializable {
+//En plads er det mindste niveau og har ingen componenter
+public class Lagerplacering implements LagerComponent {
     private final int reol;
     private final int hylde;
     private final int plads;
@@ -18,14 +19,6 @@ public class Lagerplacering implements Serializable {
         this.lager = lager;
     }
 
-    public int getReol() {
-        return reol;
-    }
-
-    public int getHylde() {
-        return hylde;
-    }
-
     public int getPlads() {
         return plads;
     }
@@ -34,16 +27,27 @@ public class Lagerplacering implements Serializable {
         return lager;
     }
 
-    public @Nullable Fad getFad() {
-        return fad;
-    }
-
     public boolean erLedig() {
         return fad == null;
     }
 
     public void setFad(@Nullable Fad fad) {
         this.fad = fad;
+    }
+
+    @Override
+    public int getAntalPladser() {
+        return 1;
+    }
+
+    //sig selv, hvis den er ledig
+    @Override
+    public ArrayList<Lagerplacering> getLedigePladser() {
+        ArrayList<Lagerplacering> ledige = new ArrayList<>();
+        if (erLedig()) {
+            ledige.add(this);
+        }
+        return ledige;
     }
 
     @Override

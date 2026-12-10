@@ -1,44 +1,33 @@
 package gui;
 
 import controller.Controller;
-import javafx.geometry.Insets;
 import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
 import model.MaltBatch;
 import model.Mark;
 import java.time.LocalDate;
 
-public class RegistrérMarkOgMaltPane extends GridPane {
+public class RegistrérMarkOgMaltPane extends FormularLeaf {
     DatePicker dpHøstDato;
     TextField txfKornsort;
     ComboBox<Mark> cbMarker;
-    ListView<MaltBatch> lvwBatches = new ListView();
+    ListView<MaltBatch> lvwBatches = new ListView<>();
     TextField txfMarkNavn;
-    ListView<Mark> lvwMarker = new ListView();
+    ListView<Mark> lvwMarker = new ListView<>();
 
     public RegistrérMarkOgMaltPane() {
         initContent();
     }
 
     private void initContent() {
-        setPadding(new Insets(20));
-        setHgap(10);
-        setVgap(10);
-
-        Label lblRegistrérMark = new Label("Registrér mark");
+        Label lblRegistrérMark = opretOverskrift("Registrér mark");
         add(lblRegistrérMark, 0, 0);
 
-        // Overskriftens farve, tykkelse og størrelse
-        lblRegistrérMark.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
-
-        //labels for mark-ID og mark-navn
+        //label for mark-navn
         Label lblMarkNavn = new Label("Markens navn   (*)");
         add(lblMarkNavn, 0, 1);
 
-        //Textfields for mark-ID og mark-navn
-
+        //Textfield for mark-navn
         txfMarkNavn = new TextField();
-
         add(txfMarkNavn, 0, 2);
 
         //Registrér button
@@ -46,18 +35,14 @@ public class RegistrérMarkOgMaltPane extends GridPane {
         add(btnRegistrérMark, 2, 2);
         btnRegistrérMark.setOnAction(event -> registrérMarkAction());
 
-        Label lblMarker = new Label("Registrerede marker");
-        lblMarker.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
+        Label lblMarker = opretOverskrift("Registrerede marker");
         add(lblMarker, 6, 0);
         add(lvwMarker, 6, 1, 4, 3);
         lvwMarker.setPrefSize(300, 200);
 
-        updateMarkListView();
-
         //Overskrift for malt
-        Label lblRegistrérMaltBatch = new Label("Registrér maltbatch");
+        Label lblRegistrérMaltBatch = opretOverskrift("Registrér maltbatch");
         add(lblRegistrérMaltBatch, 0, 4, 2, 1);
-        lblRegistrérMaltBatch.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         //Labels for høstdato, kornsort og "vælg mark"
         Label lblHøstDato = new Label("Høstdato   (*)");
@@ -81,18 +66,20 @@ public class RegistrérMarkOgMaltPane extends GridPane {
         Button btnRegistrérMalt = new Button("Registrér");
         add(btnRegistrérMalt, 3, 8);
 
-        Label lblRegistreredeBatches = new Label("Registrerede maltbatches");
-        lblRegistreredeBatches.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
+        Label lblRegistreredeBatches = opretOverskrift("Registrerede maltbatches");
         add(lblRegistreredeBatches, 6, 4);
         add(lvwBatches, 6, 5, 4, 6);
         lvwBatches.setPrefSize(300, 200);
 
         btnRegistrérMalt.setOnAction(event -> registrérBatchAction());
+        opdater();
+    }
+
+    @Override
+    public void opdater() {
+        updateMarkListView();
         updateRegistreredeBatches();
         updateVælgMarkComboBox();
-        //____________________________________________________________
-
-
     }
 
     private void updateMarkListView() {
@@ -100,18 +87,12 @@ public class RegistrérMarkOgMaltPane extends GridPane {
     }
 
     public void registrérMarkAction() {
-        String markNavn = txfMarkNavn.getText().trim();
-
-
-        if (markNavn.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Manglende information");
-            alert.setHeaderText("Husk at udfylde alle felter");
-            alert.setContentText("Udfyld markens navn");
-
-            alert.showAndWait();
+        if (erTom(txfMarkNavn)) {
+            GuiAlert.visUdfyldAlleFelter();
             return;
         }
+        String markNavn = txfMarkNavn.getText().trim();
+
         try {
             Controller.opretMark(markNavn);
         } catch (IllegalArgumentException e) {
@@ -120,31 +101,26 @@ public class RegistrérMarkOgMaltPane extends GridPane {
         }
         updateMarkListView();
         updateVælgMarkComboBox();
-        txfMarkNavn.clear();
+        ryd(txfMarkNavn);
     }
 
     private void updateRegistreredeBatches() {
         lvwBatches.getItems().setAll(Controller.getMaltBatch());
     }
 
-    public void updateVælgMarkComboBox() {
+    private void updateVælgMarkComboBox() {
         cbMarker.getItems().setAll(Controller.getMarker());
     }
 
     public void registrérBatchAction() {
+        if (erTom(dpHøstDato) || erTom(cbMarker) || erTom(txfKornsort)) {
+            GuiAlert.visUdfyldAlleFelter();
+            return;
+        }
         LocalDate høstDato = dpHøstDato.getValue();
         Mark mark = cbMarker.getValue();
         String kornsort = txfKornsort.getText().trim();
-        if (høstDato == null || mark == null || kornsort.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
 
-            alert.setTitle("Manglende information");
-            alert.setHeaderText("Husk at udfylde alle felter");
-            alert.setContentText("Udfyld batch-ID, høstdato, kornsort og vælg mark");
-
-            alert.showAndWait();
-            return;
-        }
         try {
             Controller.opretMaltBatch(kornsort, høstDato, mark);
         } catch (IllegalArgumentException e) {
@@ -153,10 +129,9 @@ public class RegistrérMarkOgMaltPane extends GridPane {
         }
         updateRegistreredeBatches();
 
-        dpHøstDato.setValue(null);
-        cbMarker.setValue(null);
-        txfKornsort.clear();
-
+        ryd(dpHøstDato);
+        ryd(cbMarker);
+        ryd(txfKornsort);
     }
 
 }

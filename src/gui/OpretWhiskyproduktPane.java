@@ -1,16 +1,14 @@
 package gui;
 
 import controller.Controller;
-import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.GridPane;
 import model.Blanding;
 import model.Whisky;
 
 import java.time.LocalDate;
 
-public class OpretWhiskyproduktPane extends GridPane {
+public class OpretWhiskyproduktPane extends FormularLeaf {
     DatePicker dpTappeDato;
     ComboBox<Blanding> cbBlanding;
     TextField txfLiter; //flaskens kapacitet
@@ -23,17 +21,11 @@ public class OpretWhiskyproduktPane extends GridPane {
     }
 
     private void initContent() {
-        setPadding(new Insets(20));
-        setHgap(10);
-        setVgap(10);
-
         //Overskrift
-        Label lblOpretWhisky = new Label("Opret whiskyprodukt");
+        Label lblOpretWhisky = opretOverskrift("Opret whiskyprodukt");
         add(lblOpretWhisky, 0, 0, 2, 1);
-        // Overskriftens farve, tykkelse og størrelse
-        lblOpretWhisky.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
-        //Label for produkt-ID, flaskeNr, dato, blanding, liter
+        //Label for dato, blanding, flaskens størrelse og antal flasker
         Label lblDato = new Label("Dato for tapning");
         Label lblBlanding = new Label("Vælg blanding");
         Label lblFlaskeKapacitet = new Label("Ml for flaske");
@@ -45,7 +37,7 @@ public class OpretWhiskyproduktPane extends GridPane {
         add(lblFlaskeKapacitet, 0, 5);
         add(lblAntalFlaskerProduceres, 2, 5);
 
-        /*Textfields og comboboxes produkt-ID, blanding,
+        /*Textfields og comboboxes for blanding,
         flaskekapacitet og Datepicker for tappedato */
         cbBlanding = new ComboBox<>();
         txfLiter = new TextField();
@@ -64,10 +56,8 @@ public class OpretWhiskyproduktPane extends GridPane {
         btnProducer.setOnAction(event -> producerWhiskyAction());
 
         //overskrift
-        Label lblRegistreredeWhiskyProdukter = new Label("Registrerede whiskyprodukter");
+        Label lblRegistreredeWhiskyProdukter = opretOverskrift("Registrerede whiskyprodukter");
         add(lblRegistreredeWhiskyProdukter, 7, 0, 2, 1);
-        // Overskriftens farve, tykkelse og størrelse
-        lblRegistreredeWhiskyProdukter.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         //TableView for produkt-id og navn
         tbvwIDNavn = new TableView<>();
@@ -86,8 +76,6 @@ public class OpretWhiskyproduktPane extends GridPane {
         tbvwIDNavn.getColumns().add(colTappeDato);
         tbvwIDNavn.getColumns().add(colFlaskeNr);
         add(tbvwIDNavn, 7, 2, 8, 10);
-        updateWhiskyTableView();
-        updateBlandingComboBox();
 
         Label lblSamletAntalLiterIBlanding = new Label("Liter tilbage: -");
         add(lblSamletAntalLiterIBlanding, 0, 4);
@@ -101,6 +89,13 @@ public class OpretWhiskyproduktPane extends GridPane {
             }
         });
 
+        opdater();
+    }
+
+    @Override
+    public void opdater() {
+        updateWhiskyTableView();
+        updateBlandingComboBox();
     }
 
     private void updateWhiskyTableView() {
@@ -108,7 +103,7 @@ public class OpretWhiskyproduktPane extends GridPane {
 
     }
 
-    public void updateBlandingComboBox() {
+    private void updateBlandingComboBox() {
         cbBlanding.getItems().clear();
         for (Blanding blanding : Controller.getBlandinger()) {
             if (Controller.beregnLiterTilbageBlanding(blanding) > 0.000001) {
@@ -119,39 +114,25 @@ public class OpretWhiskyproduktPane extends GridPane {
     }
 
     public void producerWhiskyAction() {
+        if (erTom(dpTappeDato) || erTom(cbBlanding) || erTom(txfLiter) || erTom(txfAntalFlaskerProduceres)) {
+            GuiAlert.visUdfyldAlleFelter();
+            return;
+        }
+
+        //ml omregnes til liter
+        Integer ml = læsHeltal(txfLiter, "Ml for flaske");
+        if (ml == null) {
+            return;
+        }
+        double flaskeKapacitet = ml / 1000.0;
+
+        Integer antalFlasker = læsHeltal(txfAntalFlaskerProduceres, "Antal flasker");
+        if (antalFlasker == null) {
+            return;
+        }
+
         LocalDate datoForTapning = dpTappeDato.getValue();
         Blanding blanding = cbBlanding.getValue();
-        String flaskeKapacitetTekst = txfLiter.getText().trim();
-        String antalFlaskerTekst = txfAntalFlaskerProduceres.getText().trim();
-
-        double flaskeKapacitet;
-        int antalFlasker;
-
-        if (datoForTapning == null || blanding == null || flaskeKapacitetTekst.isEmpty() || antalFlaskerTekst.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Manglende information");
-            alert.setHeaderText("Husk at udfylde alle felter med (*)");
-            alert.showAndWait();
-            return;
-        }
-
-        try {
-            flaskeKapacitet = Integer.parseInt(flaskeKapacitetTekst) / 1000.0;
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("'Ml for flaske' skal være et heltal");
-            alert.showAndWait();
-            return;
-        }
-
-        try {
-            antalFlasker = Integer.parseInt(antalFlaskerTekst);
-        } catch (NumberFormatException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("'Antal flasker' skal være et heltal");
-            alert.showAndWait();
-            return;
-        }
 
         try {
             Controller.opretWhisky(blanding, datoForTapning, antalFlasker, flaskeKapacitet);
@@ -162,10 +143,9 @@ public class OpretWhiskyproduktPane extends GridPane {
 
         updateWhiskyTableView();
         updateBlandingComboBox();
-        dpTappeDato.setValue(null);
-        cbBlanding.setValue(null);
-        txfLiter.clear();
-        txfAntalFlaskerProduceres.clear();
+        ryd(dpTappeDato);
+        ryd(cbBlanding);
+        ryd(txfLiter);
+        ryd(txfAntalFlaskerProduceres);
     }
 }
-

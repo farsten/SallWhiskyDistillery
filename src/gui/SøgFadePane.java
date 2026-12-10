@@ -1,16 +1,14 @@
 package gui;
 
 import controller.Controller;
-import javafx.geometry.Insets;
 import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
 import model.Fad;
 import model.Lager;
 import model.Lagerplacering;
 
 import java.util.ArrayList;
 
-public class SøgFadePane extends GridPane {
+public class SøgFadePane extends FormularLeaf {
 
     TextField txfTidligereIndhold;
     ComboBox<Lager> cbLager;
@@ -22,20 +20,13 @@ public class SøgFadePane extends GridPane {
     }
 
     private void initContent() {
-        setPadding(new Insets(20));
-        setHgap(10);
-        setVgap(10);
-
-        Label lblSøgFade = new Label("Søg fade");
+        Label lblSøgFade = opretOverskrift("Søg fade");
         add(lblSøgFade, 0, 0);
-
-        lblSøgFade.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         Label lblTidligereIndhold = new Label("Tidligere indhold");
         Label lblKlarTilTapning = new Label("Fade, der har lagret i mindst 3 år");
         Label lblLager = new Label("Vælg lager");
-        lblResultat = new Label("Resultat");
-        lblResultat.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
+        lblResultat = opretOverskrift("Resultat");
         add(lblTidligereIndhold, 0, 1);
         add(lblKlarTilTapning, 0, 3);
         add(lblLager, 0, 5);
@@ -62,10 +53,15 @@ public class SøgFadePane extends GridPane {
         add(btnLedigePladser, 1, 6);
         btnLedigePladser.setOnAction(event -> ledigePladserAction());
 
+        opdater();
+    }
+
+    @Override
+    public void opdater() {
         updateLagerComboBox();
     }
 
-    public void updateLagerComboBox() {
+    private void updateLagerComboBox() {
         cbLager.getItems().setAll(Controller.getLagre());
     }
 
@@ -83,16 +79,11 @@ public class SøgFadePane extends GridPane {
     }
 
     public void søgTidligereIndholdAction() {
-        String søgeord = txfTidligereIndhold.getText().trim();
-
-        if (søgeord.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Manglende information");
-            alert.setHeaderText("Husk at udfylde feltet");
-            alert.setContentText("Udfyld tidligere indhold");
-            alert.showAndWait();
+        if (erTom(txfTidligereIndhold)) {
+            GuiAlert.visInfo("Husk at udfylde feltet", "Udfyld tidligere indhold");
             return;
         }
+        String søgeord = txfTidligereIndhold.getText().trim();
 
         try {
             visFade(Controller.findFadeEfterTidligereIndhold(søgeord), "Fade med tidligere indhold: " + søgeord);
@@ -106,17 +97,12 @@ public class SøgFadePane extends GridPane {
     }
 
     public void ledigePladserAction() {
-        Lager lager = cbLager.getValue();
-
-        if (lager == null) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setHeaderText("Husk at vælge et lager");
-            alert.setContentText("Vælg det lager, du vil se ledige pladser på");
-            alert.showAndWait();
+        if (erTom(cbLager)) {
+            GuiAlert.visInfo("Husk at vælge et lager", "Vælg det lager, du vil se ledige pladser på");
             return;
         }
 
-        ArrayList<Lagerplacering> ledige = Controller.findLedigePladser(lager);
+        ArrayList<Lagerplacering> ledige = Controller.findLedigePladser(cbLager.getValue());
         lvwResultat.getItems().clear();
         for (Lagerplacering placering : ledige) {
             lvwResultat.getItems().add(placering.toString());

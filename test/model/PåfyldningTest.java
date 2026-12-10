@@ -27,9 +27,8 @@ class PåfyldningTest {
 
         Påfyldning p1 = new Påfyldning(1, slut, fad, 23, 48, destillering);
 
-        assertEquals(1, p1.getPåfyldningId());
+        assertEquals(1, p1.getId());
         assertEquals(slut, p1.getDato());
-        assertEquals(fad, p1.getFad());
         assertEquals(23, p1.getLiter());
         assertEquals(48, p1.getAlkoholprocent());
         assertEquals(destillering, p1.getDestillering());

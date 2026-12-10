@@ -1,15 +1,13 @@
 package gui;
 
 import controller.Controller;
-import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.GridPane;
 import model.Medarbejder;
 
-public class OpretMedarbejderPane extends GridPane {
+public class OpretMedarbejderPane extends FormularLeaf {
     TextField txfNavn;
     ListView<Medarbejder> lvwMedarbejdere;
 
@@ -18,22 +16,15 @@ public class OpretMedarbejderPane extends GridPane {
     }
 
     private void initContent() {
-        setPadding(new Insets(20));
-        setHgap(10);
-        setVgap(10);
-
         //Overskrift
-        Label lblOpretMedarbejder = new Label("Opret medarbejder");
+        Label lblOpretMedarbejder = opretOverskrift("Opret medarbejder");
         add(lblOpretMedarbejder, 0, 0);
-        // Overskriftens farve, tykkelse og størrelse
-        lblOpretMedarbejder.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         //Labels for oprettelse og registrerede navne
         Label lblNavn = new Label("Navn   (*)");
-        Label lblMedarbejdere = new Label("Registrerede medarbejdere");
+        Label lblMedarbejdere = opretOverskrift("Registrerede medarbejdere");
         add(lblNavn, 0, 1);
         add(lblMedarbejdere, 6, 0);
-        lblMedarbejdere.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
         txfNavn = new TextField();
         add(txfNavn, 0, 2);
@@ -46,6 +37,11 @@ public class OpretMedarbejderPane extends GridPane {
         lvwMedarbejdere.setPrefSize(200, 300);
 
         btnOpret.setOnAction(event -> opretAction());
+        opdater();
+    }
+
+    @Override
+    public void opdater() {
         updateListViewMedarbejdere();
     }
 
@@ -54,12 +50,17 @@ public class OpretMedarbejderPane extends GridPane {
     }
 
     private void opretAction() {
+        if (erTom(txfNavn)) {
+            GuiAlert.visUdfyldAlleFelter();
+            return;
+        }
         try {
             Controller.opretMedarbejder(txfNavn.getText().trim());
         } catch (IllegalArgumentException e) {
             GuiAlert.visFejl("Medarbejder kunne ikke oprettes", e.getMessage());
+            return;
         }
         updateListViewMedarbejdere();
-        txfNavn.clear();
+        ryd(txfNavn);
     }
 }

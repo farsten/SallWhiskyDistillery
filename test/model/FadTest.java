@@ -66,15 +66,6 @@ class FadTest {
         assertNull(resultat.getTidligereIndhold());
     }
 
-    //setSlutMængde()
-
-    @Test
-    void setSlutMængde_TC1() {
-        f1.setSlutMængde(180);
-
-        assertEquals(180, f1.getSlutMængde());
-    }
-
     //addPåfyldning()
 
     @Test
@@ -180,7 +171,6 @@ class FadTest {
         f1.setLagerplacering(p2);
 
         assertSame(p2, f1.getLagerplacering());
-        assertSame(f1, p2.getFad());
         assertFalse(p2.erLedig());
     }
 

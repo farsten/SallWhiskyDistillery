@@ -2,7 +2,7 @@ package model;
 
 import java.io.Serializable;
 
-public class Mark implements Serializable {
+public class Mark implements Serializable, HarId {
     private final int markId;
     private final String navn;
 
@@ -11,7 +11,8 @@ public class Mark implements Serializable {
         this.navn = navn;
     }
 
-    public int getMarkId() {
+    @Override
+    public int getId() {
         return markId;
     }
 
