@@ -332,6 +332,7 @@ public class Controller {
 
     //Data
     // true hvis der ikke er gemt noget endnu (bruges til at oprette testdata ved første opstart)
+    //Lavet via her da GUI ikke må kalde storage metoden direkte
     public static boolean erTom() {
         return Storage.erTom();
     }
