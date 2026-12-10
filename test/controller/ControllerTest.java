@@ -28,15 +28,23 @@ class ControllerTest {
     }
 
     //Hjælpemetoder
-
     private Destillering lavDestillering() {
+        return lavDestillering(400);
+    }
+
+    private Destillering lavDestillering(double liter) {
         return Controller.registrerDestillering(LocalDate.of(2021, 2, 20),
-                LocalDate.of(2021, 2, 22), 400, 68.5, "", "", maltBatch, medarbejder);
+                LocalDate.of(2021, 2, 22), liter, 68.5, "", "", maltBatch, medarbejder);
     }
 
     // Fad påfyldt i 2021, så det er klar til tapning
+
     private Fad lavKlartFad(Destillering destillering, double liter) {
-        Fad fad = Controller.opretFad(130, "Casknolia", "Sherry");
+        return lavKlartFad(destillering, liter, 130);
+    }
+
+    private Fad lavKlartFad(Destillering destillering, double liter, int størrelse) {
+        Fad fad = Controller.opretFad(størrelse, "Casknolia", "Sherry");
         Controller.registrerPåfyldning(LocalDate.of(2021, 3, 1), liter, 63, fad, destillering);
         return fad;
     }
@@ -68,8 +76,167 @@ class ControllerTest {
         Controller.registrerPåfyldning(dato, 50, 63, fad, d);
     }
 
-    // opretMark()
+    //Hjælpemetode til findWhisky
+    private Whisky lavWhisky(){
+        Destillering d = lavDestillering();
+        Fad fad = lavKlartFad(d, 100);
 
+        Blanding blanding = Controller.opretBlanding(
+                BLANDINGSDATO, "A", 52.2, 0, null, "");
+
+        Controller.tilføjFadTilBlanding(blanding, fad, 100);
+
+        return Controller.opretWhisky(blanding, BLANDINGSDATO, 1, 0.7).get(0);
+    }
+
+    private Påfyldning lavPåfyldning() {
+        Fad fad = Controller.findFad(1);
+        Destillering d = lavDestillering();
+
+        return Controller.registrerPåfyldning(
+                LocalDate.of(2021, 2, 28), 100, 63, fad, d);
+    }
+
+    private Blanding lavBlanding() {
+        return Controller.opretBlanding(
+                BLANDINGSDATO, "A", 52.2, 0, null, "");
+    }
+
+    private void basisdataFindWhiskyerIBlanding() {
+        Destillering d = lavDestillering();
+
+        Fad f1 = lavKlartFad(d, 100);
+        Fad f2 = lavKlartFad(d, 100);
+
+        Blanding b1 = lavBlanding();
+        Blanding b2 = lavBlanding();
+        Blanding b3 = lavBlanding();
+
+        Controller.tilføjFadTilBlanding(b1, f1, 100);
+        Controller.tilføjFadTilBlanding(b2, f2, 100);
+
+        Controller.opretWhisky(b1, BLANDINGSDATO, 2, 0.7);
+        Controller.opretWhisky(b2, BLANDINGSDATO, 1, 0.7);
+    }
+
+    private Destillering lavDestilleringMedNr(int newMakeNr) {
+        Destillering d = new Destillering(
+                newMakeNr,
+                LocalDate.of(2021, 2, 20),
+                LocalDate.of(2021, 2, 22),
+                400, 68.5, null, "", maltBatch, medarbejder);
+
+        Storage.addDestillering(d);
+
+        return d;
+    }
+
+    private Mark lavMarkMedId(int markId, String navn) {
+        Mark mark = new Mark(markId, navn);
+        Storage.addMark(mark);
+        return mark;
+    }
+
+    private MaltBatch lavMaltBatchMedId(int batchId, String kornsort) {
+        MaltBatch batch = new MaltBatch(
+                batchId, kornsort,
+                LocalDate.of(2020, 8, 15), mark);
+
+        Storage.addMaltBatch(batch);
+
+        return batch;
+    }
+
+    private Fad lavFadMedId(int fadId) {
+        Fad fad = new Fad(fadId, 200, "L", "Vin");
+
+        Storage.addFad(fad);
+
+        return fad;
+    }
+
+    private Påfyldning lavPåfyldningMedId(int påfyldningId,
+                                          Destillering d) {
+        Fad fad = Controller.findFad(1);
+
+        Påfyldning påfyldning = new Påfyldning(
+                påfyldningId,
+                LocalDate.of(2021, 2, 28),
+                fad, 50, 63, d);
+
+        Storage.addPåfyldning(påfyldning);
+
+        return påfyldning;
+    }
+
+    private Lager lavLagerMedId(int lagerId, String adresse) {
+        Lager lager = new Lager(lagerId, adresse);
+
+        Storage.addLager(lager);
+
+        return lager;
+    }
+
+    private Blanding lavBlandingMedId(int blandingId, String navn) {
+        Blanding blanding = new Blanding(
+                blandingId, BLANDINGSDATO, navn,
+                52.2, 0.0, null, "");
+
+        Storage.addBlanding(blanding);
+
+        return blanding;
+    }
+
+    private Medarbejder lavMedarbejderMedId(int medarbejderId, String navn) {
+        Medarbejder medarbejder = new Medarbejder(medarbejderId, navn);
+
+        Storage.addMedarbejdere(medarbejder);
+
+        return medarbejder;
+    }
+
+    private Whisky lavWhiskyMedId(int whiskyId, int flaskeNr,
+                                  Blanding blanding) {
+        Whisky whisky = new Whisky(
+                whiskyId, flaskeNr, BLANDINGSDATO, 0.7, blanding);
+
+        Storage.addWhisky(whisky);
+
+        return whisky;
+    }
+
+    private void påfyldDestillering(Destillering d, double liter) {
+        Fad fad = Controller.findFad(1);
+
+        Controller.registrerPåfyldning(
+                LocalDate.of(2021, 2, 28), liter, 63, fad, d);
+    }
+
+    private Blanding lavKlarBlanding() {
+        Destillering d = lavDestillering();
+        Fad fad = lavKlartFad(d, 100);
+
+        Blanding blanding = lavBlanding();
+
+        Controller.tilføjFadTilBlanding(blanding, fad, 100);
+
+        return blanding;
+    }
+
+    private Blanding lavKlarBlandingMedVand() {
+        Destillering d = lavDestillering();
+        Fad fad = lavKlartFad(d, 100);
+
+        Blanding blanding = Controller.opretBlanding(
+                BLANDINGSDATO, "A", 46, 20, "Dal", "");
+
+        Controller.tilføjFadTilBlanding(blanding, fad, 100);
+
+        return blanding;
+    }
+
+
+    // opretMark()
     @Test
     void opretMark_TC1() {
         Storage.ryd();
@@ -1103,7 +1270,7 @@ class ControllerTest {
                 () -> Controller.opretReol(lager, 1, 0, 4)
         );
 
-        assertEquals("Antal hylder og pladser skal være større end 0",
+        assertEquals("Antal reoler, hylder og pladser skal være større end 0",
                 exception.getMessage());
         assertEquals(0, lager.getAntalPladser());
     }
@@ -1931,6 +2098,21 @@ class ControllerTest {
         assertEquals(50, Controller.beregnUdtagetLiterFadTilBlanding(fad));
     }
 
+    @Test
+    void tilføjFadTilBlanding_TC13() {
+        Fad fad = lavKlartFad(lavDestillering(), 100);
+        Blanding blanding = lavBlanding();
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.tilføjFadTilBlanding(blanding, fad, -1));
+
+        assertEquals("Liter kan ikke være 0 eller under",
+                exception.getMessage());
+        assertTrue(blanding.getFadList().isEmpty());
+    }
+
+
     //opretWhisky()
 
     @Test
@@ -2060,6 +2242,60 @@ class ControllerTest {
         assertTrue(Controller.findWhiskyerIBlanding(blanding).isEmpty());
     }
 
+    @Test
+    void opretWhisky_TC10() {
+        Blanding blanding = lavKlarBlanding();
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.opretWhisky(
+                        blanding, BLANDINGSDATO, -1, 0.7));
+
+        assertEquals("Antal flasker og flaskestørrelse skal være større end 0",
+                exception.getMessage());
+    }
+
+    @Test
+    void opretWhisky_TC11() {
+        Blanding blanding = lavKlarBlanding();
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.opretWhisky(
+                        blanding, BLANDINGSDATO, 1, 0));
+
+        assertEquals("Antal flasker og flaskestørrelse skal være større end 0",
+                exception.getMessage());
+    }
+
+    @Test
+    void opretWhisky_TC12() {
+        Blanding blanding = lavKlarBlanding();
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.opretWhisky(
+                        blanding, BLANDINGSDATO, 1, -1));
+
+        assertEquals("Antal flasker og flaskestørrelse skal være større end 0",
+                exception.getMessage());
+    }
+
+    @Test
+    void opretWhisky_TC13() {
+        Fad fad = lavKlartFad(lavDestillering(), 100);
+        Blanding blanding = lavBlanding();
+
+        Controller.tilføjFadTilBlanding(blanding, fad, 10);
+
+        ArrayList<Whisky> resultat = Controller.opretWhisky(
+                blanding, BLANDINGSDATO, 10, 1.0);
+
+        assertEquals(10, resultat.size());
+        assertEquals(0.0,
+                Controller.beregnLiterTilbageBlanding(blanding));
+    }
+
     //visWhiskyHistorik()
 
     @Test
@@ -2080,7 +2316,9 @@ class ControllerTest {
         assertTrue(resultat.contains("Første udgivelse (52.2%)"));
         assertTrue(resultat.contains("Flaske 1 af 5, 0.7 liter, tappet 2026-11-01"));
         assertTrue(resultat.contains("Beskrivelse: Første whisky fra Sall"));
+        assertTrue(resultat.contains("Blanding: 2026-11-01, 100.0 liter fra fade"));
         assertTrue(resultat.contains("Fortyndet med 20.0 liter vand fra Begravet dal under destilleriet"));
+        assertTrue(resultat.contains("Type: Single cask (fra 1 fad)"));
         assertTrue(resultat.contains("100.0 liter fra fad #" + fad.getFadId() + ", tidligere Sherry, fra Casknolia"));
         assertTrue(resultat.contains("Placering: Lager 1 (Sall), reol 3, hylde 2, plads 1"));
         assertTrue(resultat.contains("100.0 liter påfyldt 2021-02-28 fra NM 1"));
@@ -2136,4 +2374,1058 @@ class ControllerTest {
         assertEquals("Whisky nr. -1 findes ikke",
                 exception.getMessage());
     }
+
+
+    //findMark()
+    @Test
+    void findMark_TC1(){
+        Mark resultat = Controller.findMark(1);
+
+        assertNotNull(resultat);
+        assertEquals(1, resultat.getMarkId());
+        assertEquals("Stadsgård", resultat.getNavn());
+        assertSame(mark, resultat);
+    }
+    @Test
+    void findMark_TC2() {
+        Mark resultat = Controller.findMark(99);
+
+        assertNull(resultat);
+    }
+
+    @Test
+    void findMark_TC3() {
+        Mark resultat = Controller.findMark(-1);
+
+        assertNull(resultat);
+    }
+
+    //findFad()
+    @Test
+    void findFad_TC1(){
+        Fad resultat = Controller.findFad(1);
+
+        assertNotNull(resultat);
+        assertEquals(1, resultat.getFadId());
+        assertEquals(200, resultat.getStørrelse());
+        assertEquals("L", resultat.getLeverandør());
+        assertEquals("Vin", resultat.getTidligereIndhold());
+    }
+
+    @Test
+    void findFad_TC2(){
+        Fad resultat = Controller.findFad(99);
+
+        assertNull(resultat);
+    }
+
+    @Test
+    void findFad_TC3(){
+        Fad resultat = Controller.findFad(-1);
+
+        assertNull(resultat);
+    }
+
+    // findMaltBatch
+    @Test
+    void findMaltBatch_TC1(){
+        MaltBatch resultat = Controller.findMaltBatch(1);
+
+        assertNotNull(resultat);
+        assertEquals(1, resultat.getBatchId());
+        assertEquals("Evergreen", resultat.getKornsort());
+        assertEquals(LocalDate.of(2020,8,15), resultat.getHøstDato());
+        assertSame(mark,resultat.getMark());
+        assertSame(maltBatch, resultat);
+
+    }
+
+    @Test
+    void findMaltBatch_TC2(){
+        MaltBatch resultat = Controller.findMaltBatch(99);
+
+        assertNull(resultat);
+    }
+
+
+    @Test
+    void findMaltBatch_TC3(){
+        MaltBatch resultat = Controller.findMaltBatch(-1);
+
+        assertNull(resultat);
+
+    }
+
+    //findMedarbejder
+    @Test
+    void findMedarbejder_Tc1(){
+        Medarbejder resultat = Controller.findMedarbejder(1);
+
+        assertNotNull(resultat);
+        assertEquals(1, resultat.getMedarbejderId());
+        assertEquals("Snævar", resultat.getNavn());
+    }
+
+    @Test
+    void findMedarbejder_Tc2(){
+        Medarbejder resultat = Controller.findMedarbejder(99);
+
+        assertNull(resultat);
+
+    }
+
+    @Test
+    void findMedarbejder_Tc3(){
+        Medarbejder resultat = Controller.findMedarbejder(-1);
+
+        assertNull(resultat);
+
+    }
+
+    //findDestillering
+    @Test
+    void findDestillering_TC1(){
+        Destillering d = lavDestillering();
+        Destillering resultat = Controller.findDestillering(1);
+
+        assertNotNull(resultat);
+        assertEquals(1, resultat.getNewMakeNr());
+        assertEquals(LocalDate.of(2021, 2, 20), resultat.getStartDato());
+        assertEquals(LocalDate.of(2021, 2, 22), resultat.getSlutDato());
+        assertEquals(400, resultat.getMængdeLiter());
+        assertEquals(68.5, resultat.getAlkoholprocent());
+        assertNull(resultat.getRygemateriale());
+        assertEquals("", resultat.getKommentar());
+        assertSame(maltBatch, resultat.getMaltBatch());
+        assertSame(medarbejder, resultat.getMedarbejder());
+        assertSame(d, resultat);
+    }
+
+    @Test
+    void findDestillering_TC2(){
+        lavDestillering();
+        Destillering resultat = Controller.findDestillering(99);
+
+        assertNull(resultat);
+    }
+
+    @Test
+    void findDestillering_TC3(){
+        lavDestillering();
+        Destillering resultat = Controller.findDestillering(-1);
+
+        assertNull(resultat);
+    }
+
+    //findWhisky
+    @Test
+    void findWhisky_TC1(){
+        Whisky whisky = lavWhisky();
+        Whisky resultat = Controller.findWhisky(1);
+
+        assertNotNull(resultat);
+        assertEquals(1, resultat.getWhiskyId());
+        assertEquals(1, resultat.getFlaskeNr());
+        assertEquals(BLANDINGSDATO, resultat.getTappeDato());
+        assertEquals(0.7, resultat.getLiter());
+        assertSame(whisky.getBlanding(), resultat.getBlanding());
+        assertSame(whisky, resultat);
+    }
+
+    @Test
+    void findWhisky_TC2(){
+        lavWhisky();
+        Whisky resultat = Controller.findWhisky(99);
+
+        assertNull(resultat);
+    }
+
+    @Test
+    void findWhisky_TC3(){
+        Storage.ryd();
+        Whisky resultat = Controller.findWhisky(-1);
+
+        assertNull(resultat);
+    }
+
+    //findPåfyldning
+    @Test
+    void findPåfyldning_TC1(){
+        Påfyldning påfyldning = lavPåfyldning();
+        Påfyldning resultat = Controller.findPåfyldning(1);
+
+        assertNotNull(resultat);
+        assertEquals(1, resultat.getPåfyldningId());
+        assertEquals(LocalDate.of(2021,2,28), resultat.getDato());
+        assertEquals(100, resultat.getLiter());
+        assertEquals(63, resultat.getAlkoholprocent());
+        assertSame(påfyldning.getDestillering(), resultat.getDestillering());
+        assertSame(påfyldning, resultat);
+    }
+
+    @Test
+    void findPåfyldning_TC2(){
+        lavPåfyldning();
+
+        Påfyldning resultat = Controller.findPåfyldning(99);
+
+        assertNull(resultat);
+    }
+
+    @Test
+    void findPåfyldning_TC3(){
+        Storage.ryd();
+
+        Påfyldning resultat = Controller.findPåfyldning(-1);
+
+        assertNull(resultat);
+    }
+
+
+    //  findLager()
+    @Test
+    void findLager_TC1(){
+        Lager lager = Controller.opretLager("Sall");
+
+        Lager resultat = Controller.findLager(1);
+
+        assertNotNull(resultat);
+        assertEquals(1,resultat.getLagerId());
+        assertEquals("Sall", resultat.getAdresse());
+        assertSame(lager, resultat);
+    }
+
+    @Test
+    void findLager_TC2(){
+        Controller.opretLager("Sall");
+
+        Lager resultat = Controller.findLager(99);
+
+        assertNull(resultat);
+    }
+
+    @Test
+    void findLager_TC3(){
+        Storage.ryd();
+
+        Lager resultat = Controller.findLager(-1);
+
+        assertNull(resultat);
+    }
+
+
+    //findBlanding()
+    @Test
+    void findBlanding_TC1() {
+        Blanding blanding = lavBlanding();
+
+        Blanding resultat = Controller.findBlanding(1);
+
+        assertNotNull(resultat);
+        assertEquals(1, resultat.getBlandingId());
+        assertEquals(BLANDINGSDATO, resultat.getDato());
+        assertEquals("A", resultat.getNavn());
+        assertEquals(52.2, resultat.getAlkoholprocent());
+        assertEquals(0, resultat.getVandLiter());
+        assertNull(resultat.getVandKilde());
+        assertEquals("", resultat.getBeskrivelse());
+        assertSame(blanding, resultat);
+    }
+
+    @Test
+    void findBlanding_TC2() {
+        lavBlanding();
+
+        Blanding resultat = Controller.findBlanding(99);
+
+        assertNull(resultat);
+    }
+
+    @Test
+    void findBlanding_TC3() {
+        lavBlanding();
+
+        Blanding resultat = Controller.findBlanding(-1);
+
+        assertNull(resultat);
+    }
+
+
+
+    //findWhiskyerIBlanding()
+
+    @Test
+    void findWhiskyerIBlanding_TC1() {
+        basisdataFindWhiskyerIBlanding();
+
+        Blanding b1 = Controller.findBlanding(1);
+
+        ArrayList<Whisky> resultat =
+                Controller.findWhiskyerIBlanding(b1);
+
+        assertEquals(2, resultat.size());
+        assertTrue(resultat.contains(Controller.findWhisky(1)));
+        assertTrue(resultat.contains(Controller.findWhisky(2)));
+        assertFalse(resultat.contains(Controller.findWhisky(3)));
+    }
+
+    @Test
+    void findWhiskyerIBlanding_TC2() {
+        basisdataFindWhiskyerIBlanding();
+
+        Blanding b2 = Controller.findBlanding(2);
+
+        ArrayList<Whisky> resultat =
+                Controller.findWhiskyerIBlanding(b2);
+
+        assertEquals(1, resultat.size());
+        assertSame(Controller.findWhisky(3), resultat.get(0));
+    }
+
+    @Test
+    void findWhiskyerIBlanding_TC3() {
+        basisdataFindWhiskyerIBlanding();
+
+        Blanding b3 = Controller.findBlanding(3);
+
+        ArrayList<Whisky> resultat =
+                Controller.findWhiskyerIBlanding(b3);
+
+        assertTrue(resultat.isEmpty());
+    }
+
+    @Test
+    void findWhiskyerIBlanding_TC4() {
+        basisdataFindWhiskyerIBlanding();
+
+        Blanding b1 = Controller.findBlanding(1);
+
+        Storage.ryd();
+
+        ArrayList<Whisky> resultat =
+                Controller.findWhiskyerIBlanding(b1);
+
+        assertTrue(resultat.isEmpty());
+    }
+
+    @Test
+    void findWhiskyerIBlanding_TC5() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.findWhiskyerIBlanding(null));
+
+        assertEquals("Der skal vælges en blanding",
+                exception.getMessage());
+    }
+
+
+    //næsteNewMakeNr()
+
+    @Test
+    void næsteNewMakeNr_TC1() {
+        int resultat = Controller.næsteNewMakeNr();
+
+        assertEquals(1, resultat);
+    }
+
+    @Test
+    void næsteNewMakeNr_TC2() {
+        lavDestilleringMedNr(1);
+        lavDestilleringMedNr(2);
+        lavDestilleringMedNr(5);
+
+        int resultat = Controller.næsteNewMakeNr();
+
+        assertEquals(6, resultat);
+    }
+
+    @Test
+    void næsteNewMakeNr_TC3() {
+        lavDestilleringMedNr(5);
+        lavDestilleringMedNr(1);
+        lavDestilleringMedNr(3);
+
+        int resultat = Controller.næsteNewMakeNr();
+
+        assertEquals(6, resultat);
+    }
+
+
+    //næsteMarkId()
+
+    @Test
+    void næsteMarkId_TC1() {
+        Storage.ryd();
+
+        int resultat = Controller.næsteMarkId();
+
+        assertEquals(1, resultat);
+    }
+
+    @Test
+    void næsteMarkId_TC2() {
+        Storage.ryd();
+
+        lavMarkMedId(1, "Stadsgård");
+        lavMarkMedId(2, "Mosevang");
+        lavMarkMedId(5, "Sall");
+
+        int resultat = Controller.næsteMarkId();
+
+        assertEquals(6, resultat);
+    }
+
+    @Test
+    void næsteMarkId_TC3() {
+        Storage.ryd();
+
+        lavMarkMedId(5, "Stadsgård");
+        lavMarkMedId(1, "Mosevang");
+        lavMarkMedId(3, "Sall");
+
+        int resultat = Controller.næsteMarkId();
+
+        assertEquals(6, resultat);
+    }
+
+
+
+    //næsteBatchId()
+
+    @Test
+    void næsteBatchId_TC1() {
+        Storage.ryd();
+
+        int resultat = Controller.næsteBatchId();
+
+        assertEquals(1, resultat);
+    }
+
+    @Test
+    void næsteBatchId_TC2() {
+        Storage.ryd();
+        mark = Controller.opretMark("Stadsgård");
+
+        lavMaltBatchMedId(1, "Evergreen");
+        lavMaltBatchMedId(2, "Irina");
+        lavMaltBatchMedId(5, "Laureate");
+
+        int resultat = Controller.næsteBatchId();
+
+        assertEquals(6, resultat);
+    }
+
+    @Test
+    void næsteBatchId_TC3() {
+        Storage.ryd();
+        mark = Controller.opretMark("Stadsgård");
+
+        lavMaltBatchMedId(5, "Evergreen");
+        lavMaltBatchMedId(1, "Irina");
+        lavMaltBatchMedId(3, "Laureate");
+
+        int resultat = Controller.næsteBatchId();
+
+        assertEquals(6, resultat);
+    }
+
+
+    //næsteFadId()
+
+    @Test
+    void næsteFadId_TC1() {
+        Storage.ryd();
+
+        int resultat = Controller.næsteFadId();
+
+        assertEquals(1, resultat);
+    }
+
+    @Test
+    void næsteFadId_TC2() {
+        Storage.ryd();
+
+        lavFadMedId(1);
+        lavFadMedId(2);
+        lavFadMedId(5);
+
+        int resultat = Controller.næsteFadId();
+
+        assertEquals(6, resultat);
+    }
+
+    @Test
+    void næsteFadId_TC3() {
+        Storage.ryd();
+
+        lavFadMedId(5);
+        lavFadMedId(1);
+        lavFadMedId(3);
+
+        int resultat = Controller.næsteFadId();
+
+        assertEquals(6, resultat);
+    }
+
+
+    //næstePåfyldningId()
+
+    @Test
+    void næstePåfyldningId_TC1() {
+        int resultat = Controller.næstePåfyldningId();
+
+        assertEquals(1, resultat);
+    }
+
+    @Test
+    void næstePåfyldningId_TC2() {
+        Destillering d = lavDestillering();
+
+        lavPåfyldningMedId(1, d);
+        lavPåfyldningMedId(2, d);
+        lavPåfyldningMedId(5, d);
+
+        int resultat = Controller.næstePåfyldningId();
+
+        assertEquals(6, resultat);
+    }
+
+    @Test
+    void næstePåfyldningId_TC3() {
+        Destillering d = lavDestillering();
+
+        lavPåfyldningMedId(5, d);
+        lavPåfyldningMedId(1, d);
+        lavPåfyldningMedId(3, d);
+
+        int resultat = Controller.næstePåfyldningId();
+
+        assertEquals(6, resultat);
+    }
+
+
+    //næsteLagerId()
+
+    @Test
+    void næsteLagerId_TC1() {
+        int resultat = Controller.næsteLagerId();
+
+        assertEquals(1, resultat);
+    }
+
+    @Test
+    void næsteLagerId_TC2() {
+        lavLagerMedId(1, "Sall");
+        lavLagerMedId(2, "Aarhus");
+        lavLagerMedId(5, "Hammel");
+
+        int resultat = Controller.næsteLagerId();
+
+        assertEquals(6, resultat);
+    }
+
+    @Test
+    void næsteLagerId_TC3() {
+        lavLagerMedId(5, "Sall");
+        lavLagerMedId(1, "Aarhus");
+        lavLagerMedId(3, "Hammel");
+
+        int resultat = Controller.næsteLagerId();
+
+        assertEquals(6, resultat);
+    }
+
+
+
+    //næsteBlandingId()
+
+    @Test
+    void næsteBlandingId_TC1() {
+        int resultat = Controller.næsteBlandingId();
+
+        assertEquals(1, resultat);
+    }
+
+    @Test
+    void næsteBlandingId_TC2() {
+        lavBlandingMedId(1, "A");
+        lavBlandingMedId(2, "B");
+        lavBlandingMedId(5, "C");
+
+        int resultat = Controller.næsteBlandingId();
+
+        assertEquals(6, resultat);
+    }
+
+    @Test
+    void næsteBlandingId_TC3() {
+        lavBlandingMedId(5, "A");
+        lavBlandingMedId(1, "B");
+        lavBlandingMedId(3, "C");
+
+        int resultat = Controller.næsteBlandingId();
+
+        assertEquals(6, resultat);
+    }
+
+
+    //næsteMedarbejderId()
+
+    @Test
+    void næsteMedarbejderId_TC1() {
+        Storage.ryd();
+
+        int resultat = Controller.næsteMedarbejderId();
+
+        assertEquals(1, resultat);
+    }
+
+    @Test
+    void næsteMedarbejderId_TC2() {
+        Storage.ryd();
+
+        lavMedarbejderMedId(1, "Snævar");
+        lavMedarbejderMedId(2, "Anders");
+        lavMedarbejderMedId(5, "Peter");
+
+        int resultat = Controller.næsteMedarbejderId();
+
+        assertEquals(6, resultat);
+    }
+
+    @Test
+    void næsteMedarbejderId_TC3() {
+        Storage.ryd();
+
+        lavMedarbejderMedId(5, "Snævar");
+        lavMedarbejderMedId(1, "Anders");
+        lavMedarbejderMedId(3, "Peter");
+
+        int resultat = Controller.næsteMedarbejderId();
+
+        assertEquals(6, resultat);
+    }
+
+
+    //næsteWhiskyId()
+
+    @Test
+    void næsteWhiskyId_TC1() {
+        Storage.ryd();
+
+        int resultat = Controller.næsteWhiskyId();
+
+        assertEquals(1, resultat);
+    }
+
+    @Test
+    void næsteWhiskyId_TC2() {
+        Blanding blanding = lavBlanding();
+
+        lavWhiskyMedId(1, 1, blanding);
+        lavWhiskyMedId(2, 2, blanding);
+        lavWhiskyMedId(5, 3, blanding);
+
+        int resultat = Controller.næsteWhiskyId();
+
+        assertEquals(6, resultat);
+    }
+
+    @Test
+    void næsteWhiskyId_TC3() {
+        Blanding blanding = lavBlanding();
+
+        lavWhiskyMedId(5, 1, blanding);
+        lavWhiskyMedId(1, 2, blanding);
+        lavWhiskyMedId(3, 3, blanding);
+
+        int resultat = Controller.næsteWhiskyId();
+
+        assertEquals(6, resultat);
+    }
+
+    @Test
+    void næsteWhiskyId_TC4() {
+        Blanding blanding = lavBlanding();
+
+        lavWhiskyMedId(-2, 1, blanding);
+        lavWhiskyMedId(-1, 2, blanding);
+
+        int resultat = Controller.næsteWhiskyId();
+
+        assertEquals(1, resultat);
+    }
+
+
+    //beregnResterendeLiterDestillering()
+
+    @Test
+    void beregnResterendeLiterDestillering_TC1() {
+        Destillering d = lavDestillering(200);
+
+        double resultat =
+                Controller.beregnResterendeLiterDestillering(d);
+
+        assertEquals(200.0, resultat);
+    }
+
+    @Test
+    void beregnResterendeLiterDestillering_TC2() {
+        Destillering d = lavDestillering(200);
+        påfyldDestillering(d, 50);
+
+        double resultat =
+                Controller.beregnResterendeLiterDestillering(d);
+
+        assertEquals(150.0, resultat);
+    }
+
+    @Test
+    void beregnResterendeLiterDestillering_TC3() {
+        Destillering d = lavDestillering(200);
+        påfyldDestillering(d, 50);
+        påfyldDestillering(d, 70);
+
+        double resultat =
+                Controller.beregnResterendeLiterDestillering(d);
+
+        assertEquals(80.0, resultat);
+    }
+
+    @Test
+    void beregnResterendeLiterDestillering_TC4() {
+        Destillering d = lavDestillering(200);
+        påfyldDestillering(d, 200);
+
+        double resultat =
+                Controller.beregnResterendeLiterDestillering(d);
+
+        assertEquals(0.0, resultat);
+    }
+
+    @Test
+    void beregnResterendeLiterDestillering_TC5() {
+        Destillering d1 = lavDestillering(200);
+        Destillering d2 = lavDestillering(200);
+
+        påfyldDestillering(d2, 50);
+
+        double resultat =
+                Controller.beregnResterendeLiterDestillering(d1);
+
+        assertEquals(200.0, resultat);
+    }
+
+    @Test
+    void beregnResterendeLiterDestillering_TC6() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.beregnResterendeLiterDestillering(null));
+
+        assertEquals("Der skal vælges en destillering",
+                exception.getMessage());
+    }
+
+
+    //beregnUdtagetLiterFadTilBlanding()
+
+    @Test
+    void beregnUdtagetLiterFadTilBlanding_TC1() {
+        Fad fad = lavKlartFad(lavDestillering(), 100);
+
+        double resultat =
+                Controller.beregnUdtagetLiterFadTilBlanding(fad);
+
+        assertEquals(0.0, resultat);
+    }
+
+    @Test
+    void beregnUdtagetLiterFadTilBlanding_TC2() {
+        Fad fad = lavKlartFad(lavDestillering(), 100);
+        Blanding blanding = lavBlanding();
+
+        Controller.tilføjFadTilBlanding(blanding, fad, 50);
+
+        double resultat =
+                Controller.beregnUdtagetLiterFadTilBlanding(fad);
+
+        assertEquals(50.0, resultat);
+    }
+
+    @Test
+    void beregnUdtagetLiterFadTilBlanding_TC3() {
+        Fad fad = lavKlartFad(lavDestillering(), 100);
+
+        Blanding b1 = lavBlanding();
+        Blanding b2 = lavBlanding();
+
+        Controller.tilføjFadTilBlanding(b1, fad, 50);
+        Controller.tilføjFadTilBlanding(b2, fad, 30);
+
+        double resultat =
+                Controller.beregnUdtagetLiterFadTilBlanding(fad);
+
+        assertEquals(80.0, resultat);
+    }
+
+    @Test
+    void beregnUdtagetLiterFadTilBlanding_TC4() {
+        Destillering d = lavDestillering();
+
+        Fad f1 = lavKlartFad(d, 100);
+        Fad f2 = lavKlartFad(d, 100);
+
+        Blanding blanding = lavBlanding();
+
+        Controller.tilføjFadTilBlanding(blanding, f2, 50);
+
+        double resultat =
+                Controller.beregnUdtagetLiterFadTilBlanding(f1);
+
+        assertEquals(0.0, resultat);
+    }
+
+    @Test
+    void beregnUdtagetLiterFadTilBlanding_TC5() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.beregnUdtagetLiterFadTilBlanding(null));
+
+        assertEquals("Der skal vælges et fad",
+                exception.getMessage());
+    }
+
+
+    //beregnTappetLiter()
+
+    @Test
+    void beregnTappetLiter_TC1() {
+        Blanding blanding = lavKlarBlanding();
+
+        double resultat =
+                Controller.beregnTappetLiter(blanding);
+
+        assertEquals(0.0, resultat);
+    }
+
+    @Test
+    void beregnTappetLiter_TC2() {
+        Blanding blanding = lavKlarBlanding();
+
+        Controller.opretWhisky(blanding, BLANDINGSDATO, 1, 0.5);
+
+        double resultat =
+                Controller.beregnTappetLiter(blanding);
+
+        assertEquals(0.5, resultat);
+    }
+
+    @Test
+    void beregnTappetLiter_TC3() {
+        Blanding blanding = lavKlarBlanding();
+
+        Controller.opretWhisky(blanding, BLANDINGSDATO, 3, 0.5);
+
+        double resultat =
+                Controller.beregnTappetLiter(blanding);
+
+        assertEquals(1.5, resultat);
+    }
+
+    @Test
+    void beregnTappetLiter_TC4() {
+        Blanding b1 = lavKlarBlanding();
+        Blanding b2 = lavKlarBlanding();
+
+        Controller.opretWhisky(b2, BLANDINGSDATO, 3, 0.5);
+
+        double resultat =
+                Controller.beregnTappetLiter(b1);
+
+        assertEquals(0.0, resultat);
+    }
+
+    @Test
+    void beregnTappetLiter_TC5() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.beregnTappetLiter(null));
+
+        assertEquals("Der skal vælges en blanding",
+                exception.getMessage());
+    }
+
+
+    //beregnLiterTilbageFad()
+
+    @Test
+    void beregnLiterTilbageFad_TC1() {
+        Fad fad = lavKlartFad(lavDestillering(), 100, 200);
+
+        double resultat = Controller.beregnLiterTilbageFad(fad);
+
+        assertEquals(100.0, resultat);
+    }
+
+    @Test
+    void beregnLiterTilbageFad_TC2() {
+        Fad fad = lavKlartFad(lavDestillering(), 100, 200);
+        Blanding blanding = lavBlanding();
+
+        Controller.tilføjFadTilBlanding(blanding, fad, 40);
+
+        double resultat = Controller.beregnLiterTilbageFad(fad);
+
+        assertEquals(60.0, resultat);
+    }
+
+    @Test
+    void beregnLiterTilbageFad_TC3() {
+        Fad fad = lavKlartFad(lavDestillering(), 100, 200);
+
+        Blanding b1 = lavBlanding();
+        Blanding b2 = lavBlanding();
+
+        Controller.tilføjFadTilBlanding(b1, fad, 40);
+        Controller.tilføjFadTilBlanding(b2, fad, 30);
+
+        double resultat = Controller.beregnLiterTilbageFad(fad);
+
+        assertEquals(30.0, resultat);
+    }
+
+    @Test
+    void beregnLiterTilbageFad_TC4() {
+        Fad fad = lavKlartFad(lavDestillering(), 100, 200);
+        Blanding blanding = lavBlanding();
+
+        Controller.tilføjFadTilBlanding(blanding, fad, 100);
+
+        double resultat = Controller.beregnLiterTilbageFad(fad);
+
+        assertEquals(0.0, resultat);
+    }
+
+    @Test
+    void beregnLiterTilbageFad_TC5() {
+        Destillering d = lavDestillering();
+
+        Fad f1 = lavKlartFad(d, 100, 200);
+        Fad f2 = lavKlartFad(d, 100, 200);
+
+        Blanding blanding = lavBlanding();
+
+        Controller.tilføjFadTilBlanding(blanding, f2, 40);
+
+        double resultat = Controller.beregnLiterTilbageFad(f1);
+
+        assertEquals(100.0, resultat);
+    }
+
+    @Test
+    void beregnLiterTilbageFad_TC6() {
+        Fad fad = Controller.findFad(1);
+
+        double resultat = Controller.beregnLiterTilbageFad(fad);
+
+        assertEquals(0.0, resultat);
+    }
+
+    @Test
+    void beregnLiterTilbageFad_TC7() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.beregnLiterTilbageFad(null));
+
+        assertEquals("Der skal vælges et fad",
+                exception.getMessage());
+    }
+
+
+
+    //beregnLiterTilbageBlanding()
+
+    @Test
+    void beregnLiterTilbageBlanding_TC1() {
+        Blanding b1 = lavKlarBlandingMedVand();
+
+        double resultat = Controller.beregnLiterTilbageBlanding(b1);
+
+        assertEquals(120.0, resultat);
+    }
+
+    @Test
+    void beregnLiterTilbageBlanding_TC2() {
+        Blanding b1 = lavKlarBlandingMedVand();
+
+        Controller.opretWhisky(b1, BLANDINGSDATO.plusDays(1), 20, 0.5);
+
+        double resultat = Controller.beregnLiterTilbageBlanding(b1);
+
+        assertEquals(110.0, resultat);
+    }
+
+    @Test
+    void beregnLiterTilbageBlanding_TC3() {
+        Blanding b1 = lavKlarBlandingMedVand();
+
+        Controller.opretWhisky(b1, BLANDINGSDATO.plusDays(1), 20, 0.5);
+        Controller.opretWhisky(b1, BLANDINGSDATO.plusDays(1), 10, 1.0);
+
+        double resultat = Controller.beregnLiterTilbageBlanding(b1);
+
+        assertEquals(100.0, resultat);
+    }
+
+    @Test
+    void beregnLiterTilbageBlanding_TC4() {
+        Blanding b1 = lavKlarBlandingMedVand();
+
+        Controller.opretWhisky(b1, BLANDINGSDATO.plusDays(1), 240, 0.5);
+
+        double resultat = Controller.beregnLiterTilbageBlanding(b1);
+
+        assertEquals(0.0, resultat);
+    }
+
+    @Test
+    void beregnLiterTilbageBlanding_TC5() {
+        Blanding b1 = lavKlarBlandingMedVand();
+        Blanding b2 = lavKlarBlanding();
+
+        Controller.opretWhisky(b2, BLANDINGSDATO.plusDays(1), 20, 0.5);
+
+        double resultat = Controller.beregnLiterTilbageBlanding(b1);
+
+        assertEquals(120.0, resultat);
+    }
+
+    @Test
+    void beregnLiterTilbageBlanding_TC6() {
+        Blanding b2 = lavKlarBlanding();
+
+        double resultat = Controller.beregnLiterTilbageBlanding(b2);
+
+        assertEquals(100.0, resultat);
+    }
+
+    @Test
+    void beregnLiterTilbageBlanding_TC7() {
+        Blanding b3 = lavBlanding();
+
+        double resultat = Controller.beregnLiterTilbageBlanding(b3);
+
+        assertEquals(0.0, resultat);
+    }
+
+    @Test
+    void beregnLiterTilbageBlanding_TC8() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.beregnLiterTilbageBlanding(null));
+
+        assertEquals("Der skal vælges en blanding",
+                exception.getMessage());
+    }
+
 }
