@@ -9,6 +9,7 @@ public class FadeLagerPane extends TabPane {
     private AdministrerLagerPane administrerLagerPane;
     private RegistrérFadplaceringPane fadplaceringPane;
     private SøgFadePane søgFadePane;
+
     public FadeLagerPane() {
         initContent();
     }
@@ -69,9 +70,10 @@ public class FadeLagerPane extends TabPane {
         påfyldningPane.updateAlleComboBoxes();
     }
 
-    public void updateFadplaceringPane(){
+    public void updateFadplaceringPane() {
         fadplaceringPane.updateAlleComboBoxes();
     }
+
     private void farverPåTabs(Tab tab) {
 
         Label label = new Label(tab.getText());

@@ -5,11 +5,6 @@ import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import model.Fad;
-import storage.Storage;
-
-import javax.swing.text.LabelView;
-import java.util.ArrayList;
-import java.util.List;
 
 public class RegistrérFadPane extends GridPane {
 
@@ -97,8 +92,8 @@ public class RegistrérFadPane extends GridPane {
             return;
         }
         try {
-            Controller.opretFad( kapacitet, leverandør, tidligereIndhold);
-        } catch (IllegalArgumentException e){
+            Controller.opretFad(kapacitet, leverandør, tidligereIndhold);
+        } catch (IllegalArgumentException e) {
             GuiAlert.visFejl("Fad kunne ikke registreres", e.getMessage());
             return;
         }

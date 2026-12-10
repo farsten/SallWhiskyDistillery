@@ -7,12 +7,12 @@ import javafx.scene.control.TabPane;
 
 
 public class HistorikPane extends TabPane {
-    public HistorikPane(){
+    public HistorikPane() {
         initContent();
     }
 
-    private void initContent(){
-       //Underfane
+    private void initContent() {
+        //Underfane
         Tab historikTab = new Tab("Historik");
 
         getTabs().add(historikTab);
@@ -24,6 +24,7 @@ public class HistorikPane extends TabPane {
         farverPåTabs(historikTab);
 
     }
+
     private void farverPåTabs(Tab tab) {
 
         Label label = new Label(tab.getText());

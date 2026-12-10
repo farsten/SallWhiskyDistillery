@@ -42,12 +42,12 @@ public class ProduktionsPane extends TabPane {
 
         //Efter oprettelse af maltbatch, fremgår nyt maltbatch i destilleringsTab
         destilleringTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
-            if(isSelected) {
+            if (isSelected) {
                 destilleringsPane.updateMaltBatchComboBox();
             }
         });
         destilleringTab.selectedProperty().addListener((obs, oldValue, isSelected) -> {
-            if(isSelected) {
+            if (isSelected) {
                 destilleringsPane.updateDestilleringsAnsvarlig();
             }
         });

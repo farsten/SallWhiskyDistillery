@@ -70,7 +70,7 @@ public class OpretBlandingPane extends GridPane {
         add(lblLiterPrFad, 6, 3, 2, 1);
         add(lblValgteFade, 6, 5);
         add(lblSamletLiter, 6, 11);
-        add(lblBlandFade,6,0,4,1);
+        add(lblBlandFade, 6, 0, 4, 1);
         lblBlandFade.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
 
 

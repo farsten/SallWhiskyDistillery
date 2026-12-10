@@ -38,7 +38,7 @@ public class AdministrerLagerPane extends GridPane {
         Label lblVælgLager = new Label("Vælg lager");
         add(lblTilføjReolTilLager, 0, 4, 3, 1);
         lblTilføjReolTilLager.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;" + "-fx-font-size: 18px;");
-        add(lblVælgLager,0,6);
+        add(lblVælgLager, 0, 6);
         add(lblAdresse, 0, 1);
         add(lblReoler, 0, 8);
         add(lblHylderPrReol, 2, 8);
@@ -54,7 +54,7 @@ public class AdministrerLagerPane extends GridPane {
         add(txfReoler, 0, 9);
         add(txfHylder, 2, 9);
         add(txfPladser, 0, 11);
-        add(cbLagre, 0, 7,1,1);
+        add(cbLagre, 0, 7, 1, 1);
         cbLagre.setPrefWidth(200);
 
 
@@ -82,7 +82,7 @@ public class AdministrerLagerPane extends GridPane {
         lvwLagre.getItems().setAll(Controller.getLagre());
     }
 
-    private void updateLagerComboBox(){
+    private void updateLagerComboBox() {
         cbLagre.getItems().setAll(Controller.getLagre());
     }
 

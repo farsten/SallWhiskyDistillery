@@ -31,7 +31,7 @@ public class Lager implements Serializable {
         if (reoler.containsKey(reol)) {
             throw new IllegalArgumentException("Reol " + reol + " findes allerede");
         }
-        if (reol <= 0 || antalHylder <= 0 || pladserPrHylde <= 0 ) {
+        if (reol <= 0 || antalHylder <= 0 || pladserPrHylde <= 0) {
             throw new IllegalArgumentException("Antal reoler, hylder og pladser skal være større end 0");
         }
 
@@ -83,6 +83,7 @@ public class Lager implements Serializable {
         }
         return ledige;
     }
+
     public int getHøjesteReolNr() {
         int højeste = 0;
 

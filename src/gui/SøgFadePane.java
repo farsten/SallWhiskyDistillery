@@ -68,7 +68,7 @@ public class SøgFadePane extends GridPane {
     public void updateLagerComboBox() {
         cbLager.getItems().setAll(Controller.getLagre());
     }
-    
+
     private String fadTekst(Fad fad) {
         return "FadID: " + fad.getFadId() + ", tidligere indhold: " + fad.getTidligereIndhold()
                 + ", " + Controller.beregnLiterTilbageFad(fad) + " liter tilbage, " + fad.getPlacering();

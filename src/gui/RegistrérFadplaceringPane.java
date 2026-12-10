@@ -7,7 +7,6 @@ import javafx.scene.layout.GridPane;
 import model.Fad;
 import model.Lager;
 import model.Lagerplacering;
-import storage.Storage;
 
 public class RegistrérFadplaceringPane extends GridPane {
     ComboBox<Fad> cbFad;

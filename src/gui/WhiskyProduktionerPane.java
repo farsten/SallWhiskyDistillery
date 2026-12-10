@@ -6,10 +6,12 @@ import javafx.scene.control.TabPane;
 
 public class WhiskyProduktionerPane extends TabPane {
     OpretBlandingPane opretBlandingPane;
-    public WhiskyProduktionerPane(){
+
+    public WhiskyProduktionerPane() {
         initContent();
     }
-    private void initContent(){
+
+    private void initContent() {
         //underfaner
         Tab opretBlandingTab = new Tab("Opret blanding");
         Tab opretWhiskyTab = new Tab("Opret whiskyprodukt");
@@ -43,9 +45,11 @@ public class WhiskyProduktionerPane extends TabPane {
 
 
     }
+
     public void updateOpretBlandingPane() {
         opretBlandingPane.updateFadComboBox();
     }
+
     private void farverPåTabs(Tab tab) {
 
         Label label = new Label(tab.getText());

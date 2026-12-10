@@ -7,14 +7,11 @@ import javafx.scene.layout.GridPane;
 import model.Destillering;
 import model.Fad;
 import model.Påfyldning;
-import org.w3c.dom.Text;
-import storage.Storage;
 
 import java.time.LocalDate;
 
 public class RegistrérPåfyldningPane extends GridPane {
     ComboBox<Destillering> cbDestillering;
-    TextField txfPåfyldningsID;
     ComboBox<Fad> cbFad;
     DatePicker dpPåfyldningsdato;
     TextField txfAntalLiter;
@@ -61,7 +58,7 @@ public class RegistrérPåfyldningPane extends GridPane {
         txfAntalLiter = new TextField();
         txfAlkoProcent = new TextField();
         lvwRegisteredePåfyldninger = new ListView<>();
-        add(cbDestillering, 0, 4,3,1);
+        add(cbDestillering, 0, 4, 3, 1);
         cbDestillering.setPrefWidth(300);
         add(cbFad, 0, 6, 3, 1);
         cbFad.setPrefWidth(300);

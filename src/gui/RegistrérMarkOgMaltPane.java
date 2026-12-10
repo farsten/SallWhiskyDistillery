@@ -6,8 +6,6 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import model.MaltBatch;
 import model.Mark;
-import storage.Storage;
-
 import java.time.LocalDate;
 
 public class RegistrérMarkOgMaltPane extends GridPane {

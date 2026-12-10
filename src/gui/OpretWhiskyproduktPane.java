@@ -6,9 +6,7 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.GridPane;
 import model.Blanding;
-import model.Fad;
 import model.Whisky;
-import storage.Storage;
 
 import java.time.LocalDate;
 
@@ -92,7 +90,7 @@ public class OpretWhiskyproduktPane extends GridPane {
         updateBlandingComboBox();
 
         Label lblSamletAntalLiterIBlanding = new Label("Liter tilbage: -");
-        add(lblSamletAntalLiterIBlanding,0,4);
+        add(lblSamletAntalLiterIBlanding, 0, 4);
 
         cbBlanding.valueProperty().addListener((obs, oldValue, newValue) -> {
             if (newValue != null) {

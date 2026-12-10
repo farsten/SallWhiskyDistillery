@@ -7,7 +7,6 @@ import javafx.scene.layout.GridPane;
 import model.Destillering;
 import model.MaltBatch;
 import model.Medarbejder;
-import storage.Storage;
 
 import java.time.LocalDate;
 
@@ -86,8 +85,8 @@ public class RegistrérDestilleringsPane extends GridPane {
         add(txfRøgelse, 0, 8);
 
         txaKommentar = new TextArea();
-        add(txaKommentar, 2, 8,1,2);
-        txaKommentar.setPrefSize(200,200);
+        add(txaKommentar, 2, 8, 1, 2);
+        txaKommentar.setPrefSize(200, 200);
         //Registrér button
         Button btnRegistrérDestillering = new Button("Registrér");
 
@@ -164,7 +163,7 @@ public class RegistrérDestilleringsPane extends GridPane {
         }
         try {
             Controller.registrerDestillering(startDato, slutDato, mængde, alkoholprocent, rygemateriale, kommentar, batch, ansvarlig);
-        } catch (IllegalArgumentException e){
+        } catch (IllegalArgumentException e) {
             GuiAlert.visFejl("Destillering kunne ikke registreres", e.getMessage());
             return;
         }
