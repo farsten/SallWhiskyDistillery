@@ -48,7 +48,7 @@ public class OpretMedarbejderPane extends GridPane {
         updateListViewMedarbejdere();
     }
     private void updateListViewMedarbejdere (){
-        lvwMedarbejdere.getItems().setAll(Storage.getMedarbejdere());
+        lvwMedarbejdere.getItems().setAll(Controller.getMedarbejdere());
     }
     private void opretAction(){
         try{

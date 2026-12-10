@@ -67,7 +67,7 @@ public class RegistrérFadPane extends GridPane {
     }
 
     private void updateFadListView() {
-        lvwFade.getItems().setAll(Storage.getFade());
+        lvwFade.getItems().setAll(Controller.getFade());
     }
 
     public void registrérFadAction() {

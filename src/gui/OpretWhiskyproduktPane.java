@@ -106,13 +106,13 @@ public class OpretWhiskyproduktPane extends GridPane {
     }
 
     private void updateWhiskyTableView() {
-        tbvwIDNavn.getItems().setAll(Storage.getWhiskyer());
+        tbvwIDNavn.getItems().setAll(Controller.getWhiskyer());
 
     }
 
     public void updateBlandingComboBox() {
         cbBlanding.getItems().clear();
-        for (Blanding blanding : Storage.getBlandinger()) {
+        for (Blanding blanding : Controller.getBlandinger()) {
             if (Controller.beregnLiterTilbageBlanding(blanding) > 0.000001) {
                 cbBlanding.getItems().add(blanding);
             }

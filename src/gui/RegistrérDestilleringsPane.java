@@ -111,15 +111,15 @@ public class RegistrérDestilleringsPane extends GridPane {
     }
 
     private void updateRegistreredeDestilleringer() {
-        lvwDestilleringer.getItems().setAll(Storage.getDestilleringer());
+        lvwDestilleringer.getItems().setAll(Controller.getDestilleringer());
     }
 
     public void updateMaltBatchComboBox() {
-        cbBatch.getItems().setAll(Storage.getMaltBatch());
+        cbBatch.getItems().setAll(Controller.getMaltBatch());
     }
 
     public void updateDestilleringsAnsvarlig() {
-        cbAnsvarlig.getItems().setAll(Storage.getMedarbejdere());
+        cbAnsvarlig.getItems().setAll(Controller.getMedarbejdere());
     }
 
     public void registrérDestilleringAction() {

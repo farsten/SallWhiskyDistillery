@@ -82,15 +82,15 @@ public class RegistrérPåfyldningPane extends GridPane {
     }
 
     private void updatePåfyldningListView() {
-        lvwRegisteredePåfyldninger.getItems().setAll(Storage.getPåfyldninger());
+        lvwRegisteredePåfyldninger.getItems().setAll(Controller.getPåfyldninger());
     }
 
     public void updateDestilleringComboBox() {
-        cbDestillering.getItems().setAll(Storage.getDestilleringer());
+        cbDestillering.getItems().setAll(Controller.getDestilleringer());
     }
 
     public void updateFadComboBox() {
-        cbFad.getItems().setAll(Storage.getFade());
+        cbFad.getItems().setAll(Controller.getFade());
     }
 
     public void updateAlleComboBoxes() {

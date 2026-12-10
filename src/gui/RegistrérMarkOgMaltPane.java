@@ -98,7 +98,7 @@ public class RegistrérMarkOgMaltPane extends GridPane {
     }
 
     private void updateMarkListView() {
-        lvwMarker.getItems().setAll(Storage.getMarker());
+        lvwMarker.getItems().setAll(Controller.getMarker());
     }
 
     public void registrérMarkAction() {
@@ -126,11 +126,11 @@ public class RegistrérMarkOgMaltPane extends GridPane {
     }
 
     private void updateRegistreredeBatches() {
-        lvwBatches.getItems().setAll(Storage.getMaltBatch());
+        lvwBatches.getItems().setAll(Controller.getMaltBatch());
     }
 
     public void updateVælgMarkComboBox() {
-        cbMarker.getItems().setAll(Storage.getMarker());
+        cbMarker.getItems().setAll(Controller.getMarker());
     }
 
     public void registrérBatchAction() {
