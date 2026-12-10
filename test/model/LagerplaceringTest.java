@@ -9,18 +9,12 @@ import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.*;
 
 class LagerplaceringTest {
-    private static final LocalDate TAPPEDATO = LocalDate.of(2026, 11, 1);
-
     private Fad f1;
-    private Fad f2;
-    private Fad f3;
     private Lager lager;
 
     @BeforeEach
     void setUp() {
         f1 = new Fad(1, 200, "L", "Bourbon");
-        f2 = new Fad(2, 200, "L", "Bourbon");
-        f3 = new Fad(3, 200, "L", "Bourbon");
         lager = new Lager(21, "Erhvervsakademi");
     }
 
