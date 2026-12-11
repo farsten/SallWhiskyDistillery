@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -51,5 +52,34 @@ class LagerplaceringTest {
 
         l1.setFad(f1);
         assertFalse(l1.erLedig());
+    }
+
+    //getAntalPladser()
+    @Test
+    void getAntalPladser_TC1() {
+        Lagerplacering l1 = new Lagerplacering(1, 2, 3, lager);
+
+        assertEquals(1, l1.getAntalPladser());
+    }
+
+    //getLedigePladser()
+    @Test
+    void getLedigePladser_TC1() {
+        Lagerplacering l1 = new Lagerplacering(1, 2, 3, lager);
+
+        ArrayList<Lagerplacering> resultat = l1.getLedigePladser();
+
+        assertEquals(1, resultat.size());
+        assertSame(l1, resultat.get(0));
+    }
+
+    @Test
+    void getLedigePladser_TC2() {
+        Lagerplacering l1 = new Lagerplacering(1, 2, 3, lager);
+        l1.setFad(f1);
+
+        ArrayList<Lagerplacering> resultat = l1.getLedigePladser();
+
+        assertTrue(resultat.isEmpty());
     }
 }

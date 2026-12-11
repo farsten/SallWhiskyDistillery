@@ -1143,6 +1143,40 @@ class ControllerTest {
         assertTrue(Controller.getPåfyldninger().isEmpty());
     }
 
+    @Test
+    void registrerPåfyldning_TC16() {
+        Fad fad = basisdataPåfyldning();
+        Destillering d = lavDestillering();
+        Controller.registrerPåfyldning(LocalDate.of(2021, 2, 28), 130, 63, fad, d);
+        Blanding blanding = lavBlanding();
+        Controller.tilføjFadTilBlanding(blanding, fad, 130);
+
+        Påfyldning resultat = Controller.registrerPåfyldning(
+                LocalDate.of(2026, 11, 2), 100, 63, fad, d);
+
+        assertNotNull(resultat);
+        assertEquals(100, Controller.beregnLiterTilbageFad(fad));
+    }
+
+    @Test
+    void registrerPåfyldning_TC17() {
+        Fad fad = basisdataPåfyldning();
+        Destillering d = lavDestillering();
+        Controller.registrerPåfyldning(LocalDate.of(2021, 2, 28), 130, 63, fad, d);
+        Blanding blanding = lavBlanding();
+        Controller.tilføjFadTilBlanding(blanding, fad, 30);
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.registrerPåfyldning(
+                        LocalDate.of(2026, 11, 2), 31, 63, fad, d)
+        );
+
+        assertEquals("Fadet har kun plads til 30.0 liter",
+                exception.getMessage());
+        assertEquals(1, Controller.getPåfyldninger().size());
+    }
+
 
     //opretLager()
 
@@ -1660,6 +1694,17 @@ class ControllerTest {
                 exception.getMessage());
     }
 
+    @Test
+    void findFadeEfterTidligereIndhold_TC6() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Controller.findFadeEfterTidligereIndhold(null)
+        );
+
+        assertEquals("Ugyldigt søgeord indtastet",
+                exception.getMessage());
+    }
+
 
     //findFadeKlarTilTapning()
 
@@ -1770,6 +1815,31 @@ class ControllerTest {
         assertFalse(resultat.contains(f1));
         assertFalse(resultat.contains(f2));
         assertFalse(resultat.contains(f5));
+    }
+
+    @Test
+    void findFadeKlarTilTapning_TC8() {
+        Destillering d = lavDestillering();
+        Fad fad = lavKlartFad(d, 100);
+        Blanding blanding = lavBlanding();
+        Controller.tilføjFadTilBlanding(blanding, fad, 100);
+
+        ArrayList<Fad> resultat = Controller.findFadeKlarTilTapning();
+
+        assertTrue(resultat.isEmpty());
+    }
+
+    @Test
+    void findFadeKlarTilTapning_TC9() {
+        Destillering d = lavDestillering();
+        Fad fad = lavKlartFad(d, 100);
+        Blanding blanding = lavBlanding();
+        Controller.tilføjFadTilBlanding(blanding, fad, 60);
+
+        ArrayList<Fad> resultat = Controller.findFadeKlarTilTapning();
+
+        assertEquals(1, resultat.size());
+        assertTrue(resultat.contains(fad));
     }
 
 
@@ -3174,4 +3244,4 @@ class ControllerTest {
                 exception.getMessage());
     }
 
-}
+}

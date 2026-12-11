@@ -231,4 +231,95 @@ class LagerTest {
 
         assertTrue(resultat.isEmpty());
     }
+
+    //findReol()
+
+    @Test
+    void findReol_TC1() {
+        lager.opretReol(1, 2, 3);
+        lager.opretReol(2, 2, 2);
+
+        Reol resultat = lager.findReol(1);
+
+        assertNotNull(resultat);
+        assertEquals(1, resultat.getReolNr());
+    }
+
+    @Test
+    void findReol_TC2() {
+        lager.opretReol(1, 2, 3);
+        lager.opretReol(2, 2, 2);
+
+        Reol resultat = lager.findReol(2);
+
+        assertNotNull(resultat);
+        assertEquals(2, resultat.getReolNr());
+    }
+
+    @Test
+    void findReol_TC3() {
+        lager.opretReol(1, 2, 3);
+        lager.opretReol(2, 2, 2);
+
+        Reol resultat = lager.findReol(3);
+
+        assertNull(resultat);
+    }
+
+    @Test
+    void findReol_TC4() {
+        Reol resultat = lager.findReol(1);
+
+        assertNull(resultat);
+    }
+
+    //getHøjesteReolNr()
+
+    @Test
+    void getHøjesteReolNr_TC1() {
+        int resultat = lager.getHøjesteReolNr();
+
+        assertEquals(0, resultat);
+    }
+
+    @Test
+    void getHøjesteReolNr_TC2() {
+        lager.opretReol(2, 1, 2);
+
+        int resultat = lager.getHøjesteReolNr();
+
+        assertEquals(2, resultat);
+    }
+
+    @Test
+    void getHøjesteReolNr_TC3() {
+        lager.opretReol(1, 1, 2);
+        lager.opretReol(3, 1, 2);
+
+        int resultat = lager.getHøjesteReolNr();
+
+        assertEquals(3, resultat);
+    }
+
+    @Test
+    void getHøjesteReolNr_TC4() {
+        lager.opretReol(3, 1, 2);
+        lager.opretReol(1, 1, 2);
+
+        int resultat = lager.getHøjesteReolNr();
+
+        assertEquals(3, resultat);
+    }
+
+    //toString()
+
+    @Test
+    void toString_TC1() {
+        lager.opretReol(1, 1, 2);
+        new Fad(1, 200, "L", "Bourbon").setLagerplacering(lager.findLagerplacering(1, 1, 1));
+
+        String resultat = lager.toString();
+
+        assertEquals("Lager 1 (Havnevej 1, 2 pladser), 1 ledige pladser", resultat);
+    }
 }
