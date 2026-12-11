@@ -270,6 +270,15 @@ public class OpretBlandingPane extends FormularLeaf {
         String navn = txfNavn.getText().trim();
         String beskrivelse = txaBeskrivelse.getText().trim();
 
+        //fadene tjekkes, før blandingen gemmes
+        for (Fad fad : valgteFade.keySet()) {
+            if (!fad.erKlarTilTapning(dato)) {
+                GuiAlert.visFejl("Blanding kunne ikke oprettes",
+                        "Fad nr. " + fad.getFadId() + " har ikke lagret i mindst 3 år");
+                return;
+            }
+        }
+
         try {
             Blanding blanding = Controller.opretBlanding(dato, navn, alkoProcent,
                     vandLiter, vandkilde, beskrivelse);

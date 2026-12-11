@@ -72,7 +72,7 @@ class LagerTest {
                 () -> lager.opretReol(1, 0, 3)
         );
 
-        assertEquals("Antal hylder og pladser skal være større end 0",
+        assertEquals("Antal reoler, hylder og pladser skal være større end 0",
                 exception.getMessage());
         assertEquals(0, lager.getAntalPladser());
     }
@@ -84,7 +84,7 @@ class LagerTest {
                 () -> lager.opretReol(1, -1, 3)
         );
 
-        assertEquals("Antal hylder og pladser skal være større end 0",
+        assertEquals("Antal reoler, hylder og pladser skal være større end 0",
                 exception.getMessage());
         assertEquals(0, lager.getAntalPladser());
     }
@@ -96,7 +96,7 @@ class LagerTest {
                 () -> lager.opretReol(1, 2, 0)
         );
 
-        assertEquals("Antal hylder og pladser skal være større end 0",
+        assertEquals("Antal reoler, hylder og pladser skal være større end 0",
                 exception.getMessage());
         assertEquals(0, lager.getAntalPladser());
     }
@@ -108,7 +108,7 @@ class LagerTest {
                 () -> lager.opretReol(1, 2, -1)
         );
 
-        assertEquals("Antal hylder og pladser skal være større end 0",
+        assertEquals("Antal reoler, hylder og pladser skal være større end 0",
                 exception.getMessage());
         assertEquals(0, lager.getAntalPladser());
     }
