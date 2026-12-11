@@ -40,25 +40,26 @@ public class App {
 
         //testdata til guided tour
         Mark mosevang = Controller.opretMark("Mosevang");
-        MaltBatch irina = Controller.opretMaltBatch("Irina", LocalDate.of(2020, 8, 20), mosevang);
+        MaltBatch irina = Controller.opretMaltBatch("Irina", LocalDate.of(2021, 8, 20), mosevang);
         Medarbejder thomas = Controller.opretMedarbejder("Thomas");
 
-        Fad fad3 = Controller.opretFad(130, "Casknolia", "Rødvin");
+        Fad fad3 = Controller.opretFad(130, "Casknolia", "Bourbon");
         Fad fad4 = Controller.opretFad(200, "Casknolia", "Oloroso sherry");
         Controller.placerFad(fad3, lager, 3, 1, 1);
         Controller.placerFad(fad4, lager, 3, 1, 2);
 
-        Destillering nm2 = Controller.registrerDestillering(LocalDate.of(2021, 3, 10),
-                LocalDate.of(2021, 3, 12), 200, 68, "Tørv", "", irina, thomas);
-        Destillering nm3 = Controller.registrerDestillering(LocalDate.of(2021, 4, 5),
-                LocalDate.of(2021, 4, 7), 400, 67.5, "", "", irina, medarbejder);
-        Controller.registrerPåfyldning(LocalDate.of(2021, 3, 15), 50, 63, fad3, nm2);
-        Controller.registrerPåfyldning(LocalDate.of(2021, 4, 10), 75, 63, fad3, nm3);
-        Controller.registrerPåfyldning(LocalDate.of(2021, 4, 10), 150, 63, fad4, nm3);
+        Destillering nm2 = Controller.registrerDestillering(LocalDate.of(2022, 3, 1),
+                LocalDate.of(2022, 3, 3), 300, 68, "Tørv", "", irina, thomas);
+        Destillering nm3 = Controller.registrerDestillering(LocalDate.of(2022, 3, 5),
+                LocalDate.of(2022, 3, 7), 200, 67.5, "", "", irina, medarbejder);
+        Controller.registrerPåfyldning(LocalDate.of(2022, 3, 12), 50, 63, fad3, nm2);
+        Controller.registrerPåfyldning(LocalDate.of(2022, 3, 12), 75, 63, fad3, nm3);
+        Controller.registrerPåfyldning(LocalDate.of(2022, 3, 14), 150, 63, fad4, nm2);
 
-        Blanding tredje = Controller.opretBlanding(LocalDate.of(2026, 11, 20), "Tredje udgivelse", 46, 40, "Begravet dal", "");
+        Blanding tredje = Controller.opretBlanding(LocalDate.of(2026, 11, 20), "Tredje udgivelse", 48, 40,
+                "Begravet dal", "Single malt fra et bourbonfad og et sherryfad");
         Controller.tilføjFadTilBlanding(tredje, fad3, 125);
         Controller.tilføjFadTilBlanding(tredje, fad4, 100);
-        Controller.opretWhisky(tredje, LocalDate.of(2026, 11, 20), 20, 0.7);
+        Controller.opretWhisky(tredje, LocalDate.of(2026, 11, 22), 20, 0.7);
     }
 }
