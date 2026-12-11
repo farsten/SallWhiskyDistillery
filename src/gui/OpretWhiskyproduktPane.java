@@ -26,10 +26,10 @@ public class OpretWhiskyproduktPane extends FormularLeaf {
         add(lblOpretWhisky, 0, 0, 2, 1);
 
         //Label for dato, blanding, flaskens størrelse og antal flasker
-        Label lblDato = new Label("Dato for tapning");
-        Label lblBlanding = new Label("Vælg blanding");
-        Label lblFlaskeKapacitet = new Label("Ml for flaske");
-        Label lblAntalFlaskerProduceres = new Label("Antal flasker der skal produceres");
+        Label lblDato = new Label("Dato for tapning   (*)");
+        Label lblBlanding = new Label("Vælg blanding   (*)");
+        Label lblFlaskeKapacitet = new Label("Ml for flaske   (*)");
+        Label lblAntalFlaskerProduceres = new Label("Antal flasker der skal produceres   (*)");
 
 
         add(lblDato, 2, 2);

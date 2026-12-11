@@ -90,6 +90,7 @@ public class SøgFadePane extends FormularLeaf {
         } catch (IllegalArgumentException e) {
             GuiAlert.visFejl("Søgningen kunne ikke udføres", e.getMessage());
         }
+        ryd(txfTidligereIndhold);
     }
 
     public void klarTilTapningAction() {
