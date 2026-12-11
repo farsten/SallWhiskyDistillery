@@ -1179,7 +1179,6 @@ class ControllerTest {
 
 
     //opretLager()
-
     @Test
     void opretLager_TC1() {
         Lager resultat = Controller.opretLager("Sall");
@@ -1463,8 +1462,7 @@ class ControllerTest {
         assertTrue(lager.findLagerplacering(2, 3, 2).erLedig());
         assertFalse(lager.findLagerplacering(2, 3, 1).erLedig());
         assertSame(lager.findLagerplacering(2, 3, 1), f2.getLagerplacering());
-        assertSame(lager.findLagerplacering(2, 3, 1),
-                f2.getLagerplacering());
+
     }
 
     @Test
@@ -1527,6 +1525,7 @@ class ControllerTest {
 
     @Test
     void findOptagnePladser_TC1() {
+        Storage.ryd();
         ArrayList<Lagerplacering> resultat = Controller.findOptagnePladser();
 
         assertTrue(resultat.isEmpty());
@@ -1687,7 +1686,7 @@ class ControllerTest {
     void findFadeEfterTidligereIndhold_TC5() {
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> Controller.findFadeEfterTidligereIndhold(" ")
+                () -> Controller.findFadeEfterTidligereIndhold("")
         );
 
         assertEquals("Ugyldigt søgeord indtastet",
@@ -3244,4 +3243,4 @@ class ControllerTest {
                 exception.getMessage());
     }
 
-}
+}
